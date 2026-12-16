@@ -53,6 +53,11 @@ pub fn execute(ctx: &mut CommandContext<'_>, cmd: &BotCommand) -> usize {
             *ctx.active_skill_set = normalized;
             *ctx.skill_cursor = 0;
         }
+        BotCommand::CancelAutoAttack => {
+            if ctx.flash.call_bool("hasTarget", &[]).unwrap_or(false) {
+                let _ = ctx.flash.call_bool("cancelAutoAttack", &[]);
+            }
+        }
         BotCommand::CancelTarget => {
             let _ = ctx.flash.call_bool("cancelTarget", &[]);
             let snap = ctx.bot.player_snapshot();
@@ -118,6 +123,16 @@ pub fn execute(ctx: &mut CommandContext<'_>, cmd: &BotCommand) -> usize {
                 hunt_monster_cell_if_needed(ctx, &m, "Spawn");
             }
             kill_once(ctx, &m);
+        }
+        BotCommand::KillMany { monster, kills } => {
+            let m = ctx.resolve(monster);
+            for _ in 0..(*kills).max(1) {
+                if !ctx.is_running() {
+                    break;
+                }
+                kill_once(ctx, &m);
+                ctx.sleep(500);
+            }
         }
         BotCommand::KillFor {
             monster,

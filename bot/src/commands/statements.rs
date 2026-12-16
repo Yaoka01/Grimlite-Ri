@@ -243,15 +243,142 @@ pub fn evaluate(ctx: &mut CommandContext<'_>, kind: &StatementKind, v1: &str, v2
         }
         StatementKind::VarEqualVar => v1.eq_ignore_ascii_case(v2),
         StatementKind::VarNotEqualVar => !v1.eq_ignore_ascii_case(v2),
+        // `CmdUpdateVar` is a pure assignment, not a conditional: it always
+        // sets the variable (creating it if `CmdSetVar` never ran) and always
+        // returns true so the next command is never skipped.
         StatementKind::UpdateVar => {
-            if ctx.vars.strings.contains_key(v1) {
-                ctx.vars.strings.insert(v1.to_string(), v2.to_string());
-                true
-            } else {
-                false
+            ctx.vars.strings.insert(v1.to_string(), v2.to_string());
+            true
+        }
+        // Grimlite Rev statements
+        StatementKind::AvailableMonstersGreaterThan => monsters_in_cell_count(ctx) > n1,
+        StatementKind::AvailableMonstersLessThan => monsters_in_cell_count(ctx) < n1,
+        StatementKind::VisibleMonstersGreaterThan => visible_monsters_count(ctx) > n1,
+        StatementKind::VisibleMonstersLessThan => visible_monsters_count(ctx) < n1,
+        StatementKind::HealthPercentageGreaterThan => health_pct(&snap) > n1,
+        StatementKind::HealthPercentageLessThan => health_pct(&snap) < n1,
+        StatementKind::PlayerEquippedClass => player_class_is(ctx, v1, v2),
+        StatementKind::PlayerNotEquippedClass => !player_class_is(ctx, v1, v2),
+        StatementKind::PlayerInCombat => player_in_combat(ctx, v1),
+        StatementKind::PlayerNotInCombat => !player_in_combat(ctx, v1),
+        StatementKind::SkillIsAvailable => skill_available(ctx, v1),
+        StatementKind::SkillIsNotAvailable => !skill_available(ctx, v1),
+        StatementKind::PlayersInCellGreaterThan => players_in_cell_count(ctx, v1) > n2,
+        StatementKind::PlayersInCellLessThan => players_in_cell_count(ctx, v1) < n2,
+        StatementKind::PlayerAuraIsActive => aura_value(ctx, true, v1) != 0,
+        StatementKind::PlayerAuraIsNotActive => aura_value(ctx, true, v1) == 0,
+        StatementKind::TargetAuraIsActive => aura_value(ctx, false, v1) != 0,
+        StatementKind::TargetAuraIsNotActive => aura_value(ctx, false, v1) == 0,
+        StatementKind::PlayerAuraStringValIs => {
+            aura_value(ctx, true, v1).to_string().eq_ignore_ascii_case(v2.trim())
+        }
+        StatementKind::PlayerAuraStringValIsNot => {
+            !aura_value(ctx, true, v1).to_string().eq_ignore_ascii_case(v2.trim())
+        }
+        StatementKind::TargetAuraStringValIs => {
+            aura_value(ctx, false, v1).to_string().eq_ignore_ascii_case(v2.trim())
+        }
+        StatementKind::TargetAuraStringValIsNot => {
+            !aura_value(ctx, false, v1).to_string().eq_ignore_ascii_case(v2.trim())
+        }
+        StatementKind::PlayerAuraNotEquals => aura_value(ctx, true, v1) != n2,
+        StatementKind::TargetAuraNotEquals => aura_value(ctx, false, v1) != n2,
+        // Pure assignment like UpdateVar: store equipped class into the
+        // named variable, never skip the next command.
+        StatementKind::GetClassWithVar => {
+            let class = equipped_class(ctx);
+            if !v1.trim().is_empty() {
+                ctx.vars.strings.insert(v1.trim().to_string(), class);
             }
+            true
         }
     }
+}
+
+fn health_pct(snap: &crate::state::PlayerSnapshot) -> i32 {
+    if snap.max_hp > 0 {
+        (snap.hp * 100) / snap.max_hp
+    } else {
+        0
+    }
+}
+
+fn monsters_in_cell_count(ctx: &CommandContext<'_>) -> i32 {
+    if let Ok(mons) = ctx.flash.call_json::<Vec<Value>>("getMonstersInCell", &[]) {
+        return mons.len() as i32;
+    }
+    visible_monsters_count(ctx)
+}
+
+fn equipped_class(ctx: &CommandContext<'_>) -> String {
+    ctx.flash
+        .call_str(
+            "getGameObject",
+            &[FlashArg::from("world.myAvatar.objData.strClassName")],
+        )
+        .map(|s| s.trim().trim_matches('"').to_string())
+        .unwrap_or_default()
+}
+
+fn player_class_is(ctx: &CommandContext<'_>, v1: &str, v2: &str) -> bool {
+    // Rev: CheckPlayerClass(player, class). Some scripts only fill Value1
+    // with the class name for the self player.
+    let snap = ctx.bot.player_snapshot();
+    let (player, class) = if v2.trim().is_empty() {
+        (snap.username.as_str(), v1.trim())
+    } else {
+        (v1.trim(), v2.trim())
+    };
+    if player.is_empty()
+        || player.eq_ignore_ascii_case(&snap.username)
+        || player.eq_ignore_ascii_case("self")
+    {
+        return equipped_class(ctx).eq_ignore_ascii_case(class);
+    }
+    let Ok(tree) = ctx
+        .flash
+        .call_json::<Value>("getGameObject", &[FlashArg::from("world.uoTree")])
+    else {
+        return false;
+    };
+    tree.get(&player.to_lowercase())
+        .and_then(|u| u.get("strClassName"))
+        .and_then(Value::as_str)
+        .is_some_and(|c| c.eq_ignore_ascii_case(class))
+}
+
+fn player_in_combat(ctx: &CommandContext<'_>, v1: &str) -> bool {
+    let snap = ctx.bot.player_snapshot();
+    let player = v1.trim();
+    if player.is_empty()
+        || player.eq_ignore_ascii_case(&snap.username)
+        || player.eq_ignore_ascii_case("self")
+    {
+        return ctx.is_in_combat();
+    }
+    let Ok(tree) = ctx
+        .flash
+        .call_json::<Value>("getGameObject", &[FlashArg::from("world.uoTree")])
+    else {
+        return false;
+    };
+    tree.get(&player.to_lowercase())
+        .and_then(|u| u.get("intState"))
+        .and_then(Value::as_i64)
+        .is_some_and(|state| state == 2)
+}
+
+fn skill_available(ctx: &CommandContext<'_>, v1: &str) -> bool {
+    // Rev passes the skill index/name string; host skillAvailable returns int.
+    let index = v1.split(':').next().unwrap_or("").trim();
+    if index.is_empty() {
+        return false;
+    }
+    // Host returns milliseconds until the skill is ready (0 = available).
+    ctx.flash
+        .call_int("skillAvailable", &[FlashArg::from(index)])
+        .map(|v| v <= 0)
+        .unwrap_or(false)
 }
 
 fn has_house_item(ctx: &CommandContext<'_>, name: &str, qty: i32) -> bool {

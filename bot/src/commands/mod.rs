@@ -185,10 +185,13 @@ pub fn execute_command(ctx: &mut CommandContext<'_>, cmd: &BotCommand) -> usize 
         | BotCommand::UseSkill { .. }
         | BotCommand::SkillSet { .. }
         | BotCommand::Rest { .. }
-        | BotCommand::CancelTarget => combat::execute(ctx, cmd),
+        | BotCommand::CancelTarget
+        | BotCommand::CancelAutoAttack
+        | BotCommand::KillMany { .. } => combat::execute(ctx, cmd),
 
         // Map
         BotCommand::Join { .. }
+        | BotCommand::Join2 { .. }
         | BotCommand::MoveToCell { .. }
         | BotCommand::Walk { .. }
         | BotCommand::SetSpawn
@@ -202,11 +205,20 @@ pub fn execute_command(ctx: &mut CommandContext<'_>, cmd: &BotCommand) -> usize 
         | BotCommand::Equip { .. }
         | BotCommand::BankTransfer { .. }
         | BotCommand::MapItem { .. }
-        | BotCommand::Whitelist { .. } => item::execute(ctx, cmd),
+        | BotCommand::Whitelist { .. }
+        | BotCommand::BankSwap { .. }
+        | BotCommand::BuyById { .. }
+        | BotCommand::EquipSet { .. }
+        | BotCommand::UseBoost { .. }
+        | BotCommand::LoadShop2 { .. }
+        | BotCommand::MapItem2 { .. }
+        | BotCommand::BuyBack { .. } => item::execute(ctx, cmd),
 
         // Quest
         BotCommand::AcceptQuest { .. }
+        | BotCommand::AcceptQuest2 { .. }
         | BotCommand::CompleteQuest { .. }
+        | BotCommand::CompleteQuest2 { .. }
         | BotCommand::AddQuestList { .. }
         | BotCommand::RemoveQuestList { .. } => quest::execute(ctx, cmd),
 

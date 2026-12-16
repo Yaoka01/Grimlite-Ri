@@ -796,6 +796,12 @@ fn render_command_fields(ui: &mut Ui, cmd: &mut BotCommand, unknown_json: &mut S
                 ui.label(RichText::new("No editable parameters for this command.").weak());
                 ui.end_row();
             }
+            // Cross-version commands (Grimoire/Rev/Li compat): shown via
+            // their Display text; parameters stay as loaded from the file.
+            other => {
+                ui.label(RichText::new(format!("{other}")).weak());
+                ui.end_row();
+            }
         });
 }
 

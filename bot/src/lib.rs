@@ -26,7 +26,7 @@ use crate::maid::MaidEngine;
 use crate::options::{BotOptions, OptionsStore};
 use crate::plugins::PluginManager;
 use crate::runner::BotRunner;
-use crate::spammer::PacketSpammer;
+use crate::spammer::{BackgroundPacketTasks, PacketSpammer};
 use crate::state::{GameState, PlayerSnapshot, StatePacketInterceptor};
 use crate::tamper::TamperEngine;
 use parking_lot::{Mutex, RwLock};
@@ -46,6 +46,7 @@ pub struct Bot {
     pub options: Arc<OptionsStore>,
     pub tamper: Arc<TamperEngine>,
     pub spammer: Arc<PacketSpammer>,
+    pub background_packets: Arc<BackgroundPacketTasks>,
     pub runner: Arc<BotRunner>,
     pub quest_coordinator: Arc<QuestCoordinator>,
     pub auto_attack: Arc<AutoAttack>,
@@ -95,6 +96,7 @@ impl Bot {
             options: Arc::new(OptionsStore::default()),
             tamper,
             spammer: Arc::new(PacketSpammer::default()),
+            background_packets: Arc::new(BackgroundPacketTasks::default()),
             runner: Arc::new(BotRunner::default()),
             quest_coordinator: Arc::new(QuestCoordinator::default()),
             auto_attack: Arc::new(AutoAttack::default()),
@@ -418,11 +420,29 @@ impl Bot {
         } else {
             name.to_string()
         };
-        self.logs.push_debug(format!(
-            "[Bot] Loaded `{display_name}` ({} commands, {} drops)",
-            cfg.commands.len(),
-            cfg.drops.len()
-        ));
+        // Report detected script family + unknown count so every front-end
+        // (GUI, headless) shows the same compatibility result on load.
+        let analysis = BotConfig::analyze_gbot_json(raw).ok();
+        match &analysis {
+            Some(a) => self.logs.push_debug(format!(
+                "[Bot] Loaded `{display_name}` ({} commands, {} drops, versi {}, {} dikenal, {} unknown{})",
+                cfg.commands.len(),
+                cfg.drops.len(),
+                a.version,
+                a.known,
+                a.unknown,
+                if a.unknown_types.is_empty() {
+                    String::new()
+                } else {
+                    format!(": {}", a.unknown_types.join(", "))
+                }
+            )),
+            None => self.logs.push_debug(format!(
+                "[Bot] Loaded `{display_name}` ({} commands, {} drops)",
+                cfg.commands.len(),
+                cfg.drops.len()
+            )),
+        }
         let prev_hide = self.options.get().hide_players;
         let applied = self.options.sync_from_bot_config(&cfg);
         if applied.hide_players != prev_hide
@@ -506,6 +526,7 @@ impl Bot {
     pub fn stop_bot(&self) {
         let was_running = self.runner.is_running();
         self.runner.stop();
+        self.background_packets.stop_all();
         if was_running && self.is_logged_in() {
             let snap = self.state.snapshot();
             let cell = snap.cell;

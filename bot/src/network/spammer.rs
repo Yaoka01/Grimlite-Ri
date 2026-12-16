@@ -2,6 +2,9 @@
 
 use crate::capture::CaptureProxy;
 use crate::log::LogBuffer;
+use crate::state::GameState;
+use parking_lot::Mutex;
+use std::collections::HashMap;
 use parking_lot::RwLock;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
@@ -121,5 +124,79 @@ impl PacketSpammer {
 
     pub fn stop(&self) {
         self.running.store(false, Ordering::Release);
+    }
+}
+
+/// Registry of classic `CmdBackgroundPacket` repeaters, keyed by script label.
+/// Each task re-sends its packet every `delay_ms` until stopped by label,
+/// replaced by a newer task with the same label, or the bot stops running.
+#[derive(Default)]
+pub struct BackgroundPacketTasks {
+    tasks: Mutex<HashMap<String, Arc<AtomicBool>>>,
+}
+
+impl BackgroundPacketTasks {
+    pub fn start(
+        &self,
+        label: &str,
+        packet: String,
+        delay_ms: u64,
+        capture: Arc<CaptureProxy>,
+        state: Arc<GameState>,
+        logs: Arc<LogBuffer>,
+        bot_running: Arc<AtomicBool>,
+    ) {
+        self.stop(label);
+        let alive = Arc::new(AtomicBool::new(true));
+        self.tasks
+            .lock()
+            .insert(label.to_string(), alive.clone());
+        // Floor avoids a packet flood from a script delay of 0; classic scripts use 500 ms.
+        let wait = delay_ms.max(50);
+        let label = label.to_string();
+        let _ = std::thread::Builder::new()
+            .name("grimlite-bg-packet".into())
+            .spawn(move || {
+                while alive.load(Ordering::Acquire) && bot_running.load(Ordering::Acquire) {
+                    let snap = state.snapshot();
+                    let room_id = state.room_id().to_string();
+                    let text = crate::commands::misc::clean_packet_text(&packet)
+                        .replace("{ROOM_ID}", &room_id)
+                        .replace("{ROOM_NUMBER}", &room_id)
+                        .replace("PLAYERNAME", &snap.username)
+                        .replace("{GETMAP}", &snap.map);
+                    if let Err(e) = capture.send_to_server(&text) {
+                        logs.push_debug(format!("[BackgroundPacket {label}] {e}"));
+                        break;
+                    }
+                    let mut slept = 0u64;
+                    while slept < wait
+                        && alive.load(Ordering::Acquire)
+                        && bot_running.load(Ordering::Acquire)
+                    {
+                        let step = (wait - slept).min(50);
+                        std::thread::sleep(Duration::from_millis(step));
+                        slept += step;
+                    }
+                }
+            });
+    }
+
+    pub fn stop(&self, label: &str) {
+        if let Some(alive) = self.tasks.lock().remove(label) {
+            alive.store(false, Ordering::Release);
+        }
+    }
+
+    pub fn stop_all(&self) {
+        for (_, alive) in self.tasks.lock().drain() {
+            alive.store(false, Ordering::Release);
+        }
+    }
+
+    pub fn active_labels(&self) -> Vec<String> {
+        let mut labels: Vec<String> = self.tasks.lock().keys().cloned().collect();
+        labels.sort();
+        labels
     }
 }
