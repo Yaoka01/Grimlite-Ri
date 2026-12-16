@@ -122,6 +122,28 @@ pub fn execute(ctx: &mut CommandContext<'_>, cmd: &BotCommand) -> usize {
         } => {
             complete_quest(ctx, *quest_id, *item_id, *qty);
         }
+        BotCommand::AcceptQuest2 { quest_id } => {
+            let resolved = ctx.resolve(quest_id);
+            match parse_resolved_quest_id(&resolved) {
+                Some(id) => accept_quest(ctx, id),
+                None => ctx.bot.logs.push_debug(format!(
+                    "[Quest] AcceptQuest2 skipped: invalid quest id `{resolved}` (raw `{quest_id}`)"
+                )),
+            }
+        }
+        BotCommand::CompleteQuest2 { quest_id, item_id } => {
+            let resolved = ctx.resolve(quest_id);
+            match parse_resolved_quest_id(&resolved) {
+                Some(id) => {
+                    let resolved_item = ctx.resolve(item_id);
+                    let item = parse_resolved_quest_id(&resolved_item).unwrap_or(-1);
+                    complete_quest(ctx, id, item, 1);
+                }
+                None => ctx.bot.logs.push_debug(format!(
+                    "[Quest] CompleteQuest2 skipped: invalid quest id `{resolved}` (raw `{quest_id}`)"
+                )),
+            }
+        }
         BotCommand::AddQuestList { quest_id, item_id } => {
             if *quest_id > 0 {
                 // Accept first before publishing to the background auto-quest list so the
@@ -144,6 +166,14 @@ pub fn execute(ctx: &mut CommandContext<'_>, cmd: &BotCommand) -> usize {
         _ => {}
     }
     ctx.idx + 1
+}
+
+/// Parses a runtime-resolved classic quest/item id (`CmdAcceptQuest2`/`CmdCompleteQuest2`).
+/// Returns `None` for empty, unresolved (`[QuestID]`), non-numeric, or non-positive values
+/// so the caller can skip with a clear log instead of acting on quest 0.
+pub fn parse_resolved_quest_id(resolved: &str) -> Option<i32> {
+    let id: i32 = resolved.trim().parse().ok()?;
+    (id > 0).then_some(id)
 }
 
 /// Returns `true` when the player is logged in, alive, and not transitioning maps.
@@ -865,4 +895,14 @@ mod tests {
             "expected quests accepted before first command, got: {events:?}"
         );
     }
+    #[test]
+    fn parse_resolved_quest_id_values() {
+        assert_eq!(parse_resolved_quest_id("7980"), Some(7980));
+        assert_eq!(parse_resolved_quest_id(" 7165 "), Some(7165));
+        assert_eq!(parse_resolved_quest_id("[QuestID]"), None);
+        assert_eq!(parse_resolved_quest_id(""), None);
+        assert_eq!(parse_resolved_quest_id("0"), None);
+        assert_eq!(parse_resolved_quest_id("-3"), None);
+    }
+
 }

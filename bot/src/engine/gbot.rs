@@ -127,6 +127,37 @@ pub struct BotConfig {
     pub exit_combat_before_quest: bool,
     #[serde(default = "default_true")]
     pub skip_delay_index_if: bool,
+    // Cross-version root fields (Grimoire classic / Grimlite Rev / Grimlite Li).
+    #[serde(default)]
+    pub rest_hp: i32,
+    #[serde(default)]
+    pub rest_mp: i32,
+    #[serde(default)]
+    pub rest_if_hp: bool,
+    #[serde(default)]
+    pub rest_if_mp: bool,
+    #[serde(default)]
+    pub wait_for_skill: bool,
+    #[serde(default)]
+    pub wait_for_all_skills: bool,
+    #[serde(default)]
+    pub unbank_on_start: bool,
+    #[serde(default)]
+    pub enable_reject_all: bool,
+    #[serde(default)]
+    pub drop_delay: u64,
+    #[serde(default)]
+    pub afk: bool,
+    #[serde(default)]
+    pub auto_save_state: bool,
+    #[serde(default)]
+    pub notify_item_on_pickup: bool,
+    #[serde(default)]
+    pub relog_upon_quest_failure: bool,
+    #[serde(default)]
+    pub relog_upon_item_buy_failure: bool,
+    #[serde(deserialize_with = "deserialize_net_list", default)]
+    pub notify_upon_drop: Vec<String>,
 }
 
 impl Default for BotConfig {
@@ -170,6 +201,21 @@ impl Default for BotConfig {
             exit_combat_before_rest: true,
             exit_combat_before_quest: false,
             skip_delay_index_if: true,
+            rest_hp: 0,
+            rest_mp: 0,
+            rest_if_hp: false,
+            rest_if_mp: false,
+            wait_for_skill: false,
+            wait_for_all_skills: false,
+            unbank_on_start: false,
+            enable_reject_all: false,
+            drop_delay: 0,
+            afk: false,
+            auto_save_state: false,
+            notify_item_on_pickup: false,
+            relog_upon_quest_failure: false,
+            relog_upon_item_buy_failure: false,
+            notify_upon_drop: Vec::new(),
         }
     }
 }
@@ -177,7 +223,39 @@ impl Default for BotConfig {
 impl BotConfig {
     pub fn from_gbot_json(json: &str) -> Result<Self, serde_json::Error> {
         let trimmed = json.trim_start_matches('\u{feff}');
-        serde_json::from_str(trimmed)
+        // Cross-version tolerance: clients serialize some root fields with
+        // different JSON types (Li's string `RelogUponItemBuyFailure`,
+        // numeric strings, "true"/"false", 0/1). Normalize known root
+        // fields before strict deserialization so one mismatched field
+        // never rejects the whole script.
+        let mut root: Value = serde_json::from_str(trimmed)?;
+        normalize_gbot_root(&mut root);
+        serde_json::from_value(root)
+    }
+
+    /// Detects which client family a `.gbot` most likely came from and
+    /// counts known vs unknown commands (heuristic based on
+    /// version-exclusive command types and root fields).
+    pub fn analyze_gbot_json(json: &str) -> Result<GbotAnalysis, serde_json::Error> {
+        let cfg = Self::from_gbot_json(json)?;
+        let root: Value = serde_json::from_str(json.trim_start_matches('\u{feff}'))?;
+        let mut unknown_types: Vec<String> = Vec::new();
+        let mut unknown = 0usize;
+        for cmd in &cfg.commands {
+            if let BotCommand::Unknown { type_name, .. } = cmd {
+                unknown += 1;
+                if !unknown_types.contains(type_name) {
+                    unknown_types.push(type_name.clone());
+                }
+            }
+        }
+        Ok(GbotAnalysis {
+            version: detect_gbot_version(&root, &cfg),
+            total: cfg.commands.len(),
+            known: cfg.commands.len() - unknown,
+            unknown,
+            unknown_types,
+        })
     }
 
     /// Serializes into Grimlite-Li compatible `.gbot` JSON (`$type` + `$values`).
@@ -292,6 +370,112 @@ impl BotConfig {
         });
         serde_json::to_string_pretty(&root)
     }
+}
+
+
+/// Result of [`BotConfig::analyze_gbot_json`].
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct GbotAnalysis {
+    pub version: &'static str,
+    pub total: usize,
+    pub known: usize,
+    pub unknown: usize,
+    pub unknown_types: Vec<String>,
+}
+
+fn normalize_gbot_root(root: &mut Value) {
+    let Some(obj) = root.as_object_mut() else {
+        return;
+    };
+    const BOOL_FIELDS: &[&str] = &[
+        "ExitCombatBeforeRest", "ExitCombatBeforeQuest", "EnablePickup",
+        "EnableRejection", "EnablePickupAll", "EnablePickupAcTagged",
+        "EnableRejectAll", "AutoRelogin", "AutoReloginAny",
+        "RelogRetryUponFailure", "WaitForSkill", "WaitForAllSkills",
+        "SkipDelayIndexIf", "InfiniteAttackRange", "ProvokeMonsters",
+        "EnemyMagnet", "LagKiller", "HidePlayers", "SkipCutscenes",
+        "DisableAnimations", "WalkSpeedEnabled", "AntiCounter",
+        "FollowCheck", "RestartUponDeath", "RestartOnAFK", "RestartOnAfk",
+        "InventOnStart", "BankOnStop", "UnbankOnStart", "RestIfHp",
+        "RestIfMp", "AFK", "AutoSaveState", "NotifyItemOnPickup",
+        "RelogUponQuestFailure", "RelogUponItemBuyFailure",
+    ];
+    const INT_FIELDS: &[&str] = &[
+        "SkillDelay", "BotDelay", "RelogDelay", "WalkSpeed", "RestHp",
+        "RestMp", "DropDelay",
+    ];
+    for field in BOOL_FIELDS {
+        if let Some(v) = obj.get_mut(*field) {
+            let b = match &*v {
+                Value::Bool(b) => Some(*b),
+                Value::Number(n) => n.as_i64().map(|n| n != 0),
+                Value::String(s) => match s.trim().to_ascii_lowercase().as_str() {
+                    "true" | "1" | "yes" => Some(true),
+                    "false" | "0" | "no" | "" => Some(false),
+                    _ => None,
+                },
+                _ => None,
+            };
+            if let Some(b) = b {
+                *v = Value::Bool(b);
+            }
+        }
+    }
+    for field in INT_FIELDS {
+        if let Some(v) = obj.get_mut(*field)
+            && let Value::String(s) = &*v
+            && let Ok(n) = s.trim().parse::<i64>()
+        {
+            *v = Value::Number(n.into());
+        }
+    }
+}
+
+fn detect_gbot_version(root: &Value, cfg: &BotConfig) -> &'static str {
+    let mut types: Vec<String> = Vec::new();
+    if let Some(cmds) = root.get("Commands") {
+        let arr = match cmds {
+            Value::Array(a) => Some(a.clone()),
+            Value::Object(map) => match map.get("$values") {
+                Some(Value::Array(a)) => Some(a.clone()),
+                _ => None,
+            },
+            _ => None,
+        };
+        if let Some(arr) = arr {
+            for c in &arr {
+                if let Some(t) = c.get("$type").and_then(Value::as_str) {
+                    let short = t.split(',').next().unwrap_or("").rsplit('.').next().unwrap_or("");
+                    types.push(short.to_string());
+                }
+            }
+        }
+    }
+    let has = |names: &[&str]| types.iter().any(|t| names.contains(&t.as_str()));
+    // Li-exclusive (jib-akbr/Grimlite-Li source inventory).
+    if has(&[
+        "CmdShortHunt", "CmdQuestHunt", "CmdBackgroundPacket",
+        "CmdBackgroundPacket2", "CmdMoveToCell2", "CmdInt2", "CmdTravel",
+        "CmdLoadTravel", "CmdTauntcycle", "CmdDelayedAnims", "CmdPing",
+        "CmdPacketDelay", "CmdPacketSpammer", "CmdSpecialHandler",
+    ]) {
+        return "Grimlite Li";
+    }
+    // Rev-exclusive (GentleGanku/GrimliteRev source inventory).
+    if has(&[
+        "CmdJoin2", "CmdAcceptQuest2", "CmdCompleteQuest2", "CmdPacket2",
+        "CmdBotDelay2", "CmdUseSkill2", "CmdBuy2", "CmdBuyByID",
+        "CmdBuyFastByID", "CmdPacketlist2", "CmdUseBoost",
+        "CmdToggleProvokeInMap", "CmdLoadMapSwf", "CmdSetClientLevel",
+        "CmdHealthPercentageGreaterThan", "CmdSkillIsAvailable",
+        "CmdPlayerEquippedClass", "CmdGetClassWithVar",
+    ]) || cfg.enable_reject_all
+        || cfg.auto_save_state
+    {
+        return "Grimlite Rev";
+    }
+    let _ = root;
+    "Grimoire / Grimlite Ri"
 }
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
@@ -413,6 +597,32 @@ pub enum StatementKind {
     VarEqualVar,
     VarNotEqualVar,
     UpdateVar,
+    // Grimlite Rev statements
+    AvailableMonstersGreaterThan,
+    AvailableMonstersLessThan,
+    VisibleMonstersGreaterThan,
+    VisibleMonstersLessThan,
+    HealthPercentageGreaterThan,
+    HealthPercentageLessThan,
+    PlayerEquippedClass,
+    PlayerNotEquippedClass,
+    PlayerInCombat,
+    PlayerNotInCombat,
+    SkillIsAvailable,
+    SkillIsNotAvailable,
+    PlayersInCellGreaterThan,
+    PlayersInCellLessThan,
+    PlayerAuraIsActive,
+    PlayerAuraIsNotActive,
+    TargetAuraIsActive,
+    TargetAuraIsNotActive,
+    PlayerAuraStringValIs,
+    PlayerAuraStringValIsNot,
+    TargetAuraStringValIs,
+    TargetAuraStringValIsNot,
+    PlayerAuraNotEquals,
+    TargetAuraNotEquals,
+    GetClassWithVar,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -471,6 +681,14 @@ pub enum BotCommand {
         cell: String,
         pad: String,
     },
+    /// Classic `CmdJoin2`: `map`/`room` may contain `[var]` placeholders resolved at runtime;
+    /// executed as joining `map-room` (private room) when `room` resolves non-empty.
+    Join2 {
+        map: String,
+        room: String,
+        cell: String,
+        pad: String,
+    },
     MoveToCell {
         cell: String,
         pad: String,
@@ -522,10 +740,20 @@ pub enum BotCommand {
     AcceptQuest {
         quest_id: i32,
     },
+    /// Classic `CmdAcceptQuest2`: raw quest id string (may be `[QuestID]`), resolved at runtime.
+    AcceptQuest2 {
+        quest_id: String,
+    },
     CompleteQuest {
         quest_id: i32,
         item_id: i32,
         qty: i32,
+    },
+    /// Classic `CmdCompleteQuest2`: raw quest/item id strings resolved at runtime
+    /// (empty `item_id` means no reward item selection).
+    CompleteQuest2 {
+        quest_id: String,
+        item_id: String,
     },
     AddQuestList {
         quest_id: i32,
@@ -554,6 +782,23 @@ pub enum BotCommand {
         to_client: bool,
         spam_times: i32,
         delay_ms: u64,
+    },
+    /// Classic `CmdPacket2`: single server packet, then wait `delay_ms`.
+    Packet2 {
+        packet: String,
+        delay_ms: u64,
+    },
+    /// Classic `CmdBackgroundPacket`: repeat `packet` every `delay_ms` on a background
+    /// task keyed by `label` until a matching stop command (`stop: true`) or bot stop.
+    BackgroundPacket {
+        label: String,
+        packet: String,
+        delay_ms: u64,
+        stop: bool,
+    },
+    /// Classic `CmdBotDelay2`: set the runtime bot delay (raw string, may contain `[var]`).
+    BotDelay {
+        delay: String,
     },
     Int {
         name: String,
@@ -601,6 +846,10 @@ pub enum BotCommand {
         mode: SpecialMode,
     },
     Stop,
+    /// Classic `CmdStopBotWithMessage`: log `message`, then stop the bot.
+    StopWithMessage {
+        message: String,
+    },
     Restart,
     Blank {
         text: String,
@@ -611,6 +860,76 @@ pub enum BotCommand {
         kind: StatementKind,
         value1: String,
         value2: String,
+    },
+
+    // Cross-version commands (Grimoire classic / Grimlite Rev / Grimlite Li)
+    CancelAutoAttack,
+    /// Grimoire classic example-plugin command: kill monster N times.
+    KillMany {
+        monster: String,
+        kills: i32,
+    },
+    BankSwap {
+        bank_item: String,
+        inventory_item: String,
+    },
+    BuyById {
+        item_id: String,
+        shop_id: String,
+        shop_item_id: String,
+        fast: bool,
+    },
+    EquipSet {
+        set_name: String,
+    },
+    UseBoost {
+        item_name: String,
+    },
+    Follow {
+        player_name: String,
+    },
+    ChangeCosmetic {
+        guild: bool,
+        text: String,
+    },
+    PacketDelay {
+        packet: String,
+        to_client: bool,
+        delay_ms: u64,
+    },
+    PacketSpamToggle {
+        /// `Some(true)` start, `Some(false)` stop, `None` toggle.
+        enabled: Option<bool>,
+        packet: String,
+        delay_ms: u64,
+    },
+    LoadShop2 {
+        shop_id: String,
+    },
+    MapItem2 {
+        item_id: String,
+    },
+    Int2 {
+        name: String,
+        value: String,
+    },
+    MoveToCell2 {
+        cell: String,
+        pad: String,
+        target: String,
+        stop: bool,
+        max_cell: i32,
+    },
+    BuyBack {
+        item_name: String,
+        page_cap: i32,
+    },
+    TauntCycle {
+        start: bool,
+        cycle: i32,
+        target: String,
+        second: i32,
+        order: i32,
     },
 
     // Unrecognized command preserved without failing `.gbot` load
@@ -736,6 +1055,18 @@ impl BotCommand {
                 "Cell": cell,
                 "Pad": pad,
             }),
+            Self::Join2 {
+                map,
+                room,
+                cell,
+                pad,
+            } => json!({
+                "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+                "Map": map,
+                "Room": room,
+                "Cell": cell,
+                "Pad": pad,
+            }),
             Self::MoveToCell { cell, pad } => json!({
                 "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
                 "Cell": cell,
@@ -796,7 +1127,9 @@ impl BotCommand {
             Self::Whitelist { item_name, add } => json!({
                 "$type": "Grimoire.Botting.Commands.Item.CmdWhitelist, Grimoire",
                 "ItemName": item_name,
+                "Item": item_name,
                 "state": if *add { 0 } else { 1 },
+                "State": if *add { 0 } else { 1 },
             }),
             Self::AcceptQuest { quest_id } => json!({
                 "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest, Grimoire",
@@ -804,6 +1137,10 @@ impl BotCommand {
                     "$type": "Grimoire.Game.Data.Quest, Grimoire",
                     "QuestID": quest_id,
                 },
+            }),
+            Self::AcceptQuest2 { quest_id } => json!({
+                "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+                "QuestID": quest_id,
             }),
             Self::CompleteQuest {
                 quest_id,
@@ -817,6 +1154,11 @@ impl BotCommand {
                     "ItemId": item_id,
                 },
                 "CompleteTry": qty,
+            }),
+            Self::CompleteQuest2 { quest_id, item_id } => json!({
+                "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+                "QuestID": quest_id,
+                "ItemID": item_id,
             }),
             Self::AddQuestList { quest_id, item_id } => json!({
                 "$type": "Grimoire.Botting.Commands.Quest.CmdAddQuestList, Grimoire",
@@ -855,6 +1197,27 @@ impl BotCommand {
                 "Client": to_client,
                 "SpamTimes": spam_times,
                 "Delay": delay_ms,
+            }),
+            Self::Packet2 { packet, delay_ms } => json!({
+                "$type": "Grimoire.Botting.Commands.Misc.CmdPacket2, Grimoire",
+                "Packet": packet,
+                "Delay": delay_ms,
+            }),
+            Self::BackgroundPacket {
+                label,
+                packet,
+                delay_ms,
+                stop,
+            } => json!({
+                "$type": "Grimoire.Botting.Commands.Misc.CmdBackgroundPacket, Grimoire",
+                "Label": label,
+                "Packet": packet,
+                "Delay": delay_ms,
+                "ActionW": if *stop { 1 } else { 0 },
+            }),
+            Self::BotDelay { delay } => json!({
+                "$type": "Grimoire.Botting.Commands.Misc.CmdBotDelay2, Grimoire",
+                "Delay": delay,
             }),
             Self::Int { name, value, op } => json!({
                 "$type": "Grimoire.Botting.Commands.Misc.CmdInt, Grimoire",
@@ -929,6 +1292,10 @@ impl BotCommand {
             Self::Stop => json!({
                 "$type": "Grimoire.Botting.Commands.Misc.CmdStop, Grimoire",
             }),
+            Self::StopWithMessage { message } => json!({
+                "$type": "Grimoire.Botting.Commands.Misc.CmdStopBotWithMessage, Grimoire",
+                "Message": message,
+            }),
             Self::Restart => json!({
                 "$type": "Grimoire.Botting.Commands.Misc.CmdRestart, Grimoire",
             }),
@@ -941,9 +1308,106 @@ impl BotCommand {
                 value1,
                 value2,
             } => json!({
-                "$type": format!("Grimoire.Botting.Commands.Misc.Statements.Cmd{kind:?}, Grimoire"),
+                "$type": format!(
+                    "Grimoire.Botting.Commands.Misc.Statements.{}, Grimoire",
+                    match kind {
+                        StatementKind::PlayerAuraNotEquals => "CmdPlayerAuraValIsNot",
+                        StatementKind::TargetAuraNotEquals => "CmdTargetAuraValIsNot",
+                        other => {
+                            // Leak-free: Debug name equals the C# class suffix
+                            // for every other statement kind.
+                            Box::leak(format!("Cmd{other:?}").into_boxed_str()) as &str
+                        }
+                    }
+                ),
                 "Value1": value1,
                 "Value2": value2,
+            }),
+            Self::KillMany { monster, kills } => json!({
+                "$type": "Grimoire.Botting.Commands.Combat.CmdKillMany, Grimoire",
+                "Monster": monster,
+                "Kills": kills,
+            }),
+            Self::CancelAutoAttack => json!({
+                "$type": "Grimoire.Botting.Commands.Combat.CmdCancelAutoAttack, Grimoire",
+            }),
+            Self::BankSwap { bank_item, inventory_item } => json!({
+                "$type": "Grimoire.Botting.Commands.Item.CmdBankSwap, Grimoire",
+                "BankItemName": bank_item,
+                "InventoryItemName": inventory_item,
+            }),
+            Self::BuyById { item_id, shop_id, shop_item_id, fast } => json!({
+                "$type": if *fast {
+                    "Grimoire.Botting.Commands.Item.CmdBuyFastByID, Grimoire"
+                } else {
+                    "Grimoire.Botting.Commands.Item.CmdBuyByID, Grimoire"
+                },
+                "ItemID": item_id,
+                "ShopID": shop_id,
+                "ShopItemID": shop_item_id,
+            }),
+            Self::EquipSet { set_name } => json!({
+                "$type": "Grimoire.Botting.Commands.Item.CmdEquipSet, Grimoire",
+                "ItemName": set_name,
+            }),
+            Self::UseBoost { item_name } => json!({
+                "$type": "Grimoire.Botting.Commands.Item.CmdUseBoost, Grimoire",
+                "ItemName": item_name,
+            }),
+            Self::Follow { player_name } => json!({
+                "$type": "Grimoire.Botting.Commands.Combat.CmdFollow, Grimoire",
+                "PlayerName": player_name,
+            }),
+            Self::ChangeCosmetic { guild, text } => json!({
+                "$type": "Grimoire.Botting.Commands.Misc.CmdChange, Grimoire",
+                "Guild": guild,
+                "Text": text,
+            }),
+            Self::PacketDelay { packet, to_client, delay_ms } => json!({
+                "$type": "Grimoire.Botting.Commands.Misc.CmdPacketDelay, Grimoire",
+                "Packet": packet,
+                "Client": to_client,
+                "Delay": delay_ms,
+            }),
+            Self::PacketSpamToggle { enabled, packet, delay_ms } => json!({
+                "$type": "Grimoire.Botting.Commands.Item.CmdPacketlist2, Grimoire",
+                "Type": match enabled { Some(true) => 1, Some(false) => 0, None => 2 },
+                "Packet": packet,
+                "Delay": delay_ms,
+            }),
+            Self::LoadShop2 { shop_id } => json!({
+                "$type": "Grimoire.Botting.Commands.Item.CmdLoad2, Grimoire",
+                "ShopId": shop_id,
+            }),
+            Self::MapItem2 { item_id } => json!({
+                "$type": "Grimoire.Botting.Commands.Item.CmdMapItem2, Grimoire",
+                "ItemId": item_id,
+            }),
+            Self::Int2 { name, value } => json!({
+                "$type": "Grimoire.Botting.Commands.Misc.CmdInt2, Grimoire",
+                "IntKey": name,
+                "Value": value,
+            }),
+            Self::MoveToCell2 { cell, pad, target, stop, max_cell } => json!({
+                "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell2, Grimoire",
+                "Cell": cell,
+                "Pad": pad,
+                "target": target,
+                "stop": stop,
+                "maxcell": max_cell,
+            }),
+            Self::BuyBack { item_name, page_cap } => json!({
+                "$type": "Grimoire.Botting.Commands.Item.CmdBuyBack, Grimoire",
+                "ItemName": item_name,
+                "PageNumberCap": page_cap,
+            }),
+            Self::TauntCycle { start, cycle, target, second, order } => json!({
+                "$type": "Grimoire.Botting.Commands.Misc.CmdTauntcycle, Grimoire",
+                "type": if *start { 0 } else { 1 },
+                "cycle": cycle,
+                "target": target,
+                "second": second,
+                "order": order,
             }),
             Self::Unknown { raw, .. } => raw.clone(),
         }
@@ -1008,6 +1472,18 @@ impl fmt::Display for BotCommand {
             Self::Rest { full } => write!(f, "Rest{}", if *full { " (full)" } else { "" }),
             Self::CancelTarget => write!(f, "Leave combat"),
             Self::Join { map, cell, pad } => write!(f, "Join {map}, {cell}, {pad}"),
+            Self::Join2 {
+                map,
+                room,
+                cell,
+                pad,
+            } => {
+                if room.is_empty() {
+                    write!(f, "Join {map}, {cell}, {pad}")
+                } else {
+                    write!(f, "Join {map}-{room}, {cell}, {pad}")
+                }
+            }
             Self::MoveToCell { cell, pad } => write!(f, "Move to cell {cell}, {pad}"),
             Self::Walk { x, y } => write!(f, "Walk to ({x}, {y})"),
             Self::SetSpawn => write!(f, "Set spawn point"),
@@ -1052,6 +1528,7 @@ impl fmt::Display for BotCommand {
                 )
             }
             Self::AcceptQuest { quest_id } => write!(f, "Accept quest {quest_id}"),
+            Self::AcceptQuest2 { quest_id } => write!(f, "Accept quest {quest_id}"),
             Self::CompleteQuest {
                 quest_id,
                 item_id,
@@ -1066,6 +1543,13 @@ impl fmt::Display for BotCommand {
                     write!(f, "Complete quest [{q_str}]: {quest_id} (item {item_id})")
                 } else {
                     write!(f, "Complete quest [{q_str}]: {quest_id}")
+                }
+            }
+            Self::CompleteQuest2 { quest_id, item_id } => {
+                if item_id.trim().is_empty() {
+                    write!(f, "Complete quest: {quest_id}")
+                } else {
+                    write!(f, "Complete quest: {quest_id} (item {item_id})")
                 }
             }
             Self::AddQuestList { quest_id, item_id } => {
@@ -1099,6 +1583,25 @@ impl fmt::Display for BotCommand {
                     write!(f, "Send {dir} packet: {packet}")
                 }
             }
+            Self::Packet2 { packet, delay_ms } => {
+                write!(f, "Send server packet (delay {delay_ms} ms): {packet}")
+            }
+            Self::BackgroundPacket {
+                label,
+                packet,
+                delay_ms,
+                stop,
+            } => {
+                if *stop {
+                    write!(f, "Stop background packet [{label}]")
+                } else {
+                    write!(
+                        f,
+                        "Background packet [{label}] every {delay_ms} ms: {packet}"
+                    )
+                }
+            }
+            Self::BotDelay { delay } => write!(f, "Bot delay: {delay} ms"),
             Self::Int { name, value, op } => match op {
                 IntOp::Set => write!(f, "Int {name} = {value}"),
                 IntOp::Add => write!(f, "Int {name} += {value}"),
@@ -1152,6 +1655,7 @@ impl fmt::Display for BotCommand {
                 write!(f, "{prefix}: {zone}")
             }
             Self::Stop => write!(f, "Stop bot"),
+            Self::StopWithMessage { message } => write!(f, "Stop bot: {message}"),
             Self::Restart => write!(f, "Restart bot"),
             Self::Blank { text } => write!(f, "{text}"),
             Self::Statement {
@@ -1163,6 +1667,52 @@ impl fmt::Display for BotCommand {
                     write!(f, "If {kind:?}: {value1}")
                 } else {
                     write!(f, "If {kind:?}: {value1}, {value2}")
+                }
+            }
+            Self::CancelAutoAttack => write!(f, "Cancel auto attack"),
+            Self::KillMany { monster, kills } => write!(f, "Kill {monster} {kills} times"),
+            Self::BankSwap { bank_item, inventory_item } => {
+                write!(f, "Bank swap: {bank_item} <-> {inventory_item}")
+            }
+            Self::BuyById { item_id, shop_id, shop_item_id, fast } => write!(
+                f,
+                "Buy{} by ID: {item_id} (shop {shop_id}, shop item {shop_item_id})",
+                if *fast { " fast" } else { "" }
+            ),
+            Self::EquipSet { set_name } => write!(f, "Equip set: {set_name}"),
+            Self::UseBoost { item_name } => write!(f, "Use boost: {item_name}"),
+            Self::Follow { player_name } => write!(f, "Follow player: {player_name}"),
+            Self::ChangeCosmetic { guild, text } => {
+                write!(f, "{}: {text}", if *guild { "Guild" } else { "Name" })
+            }
+            Self::PacketDelay { packet, to_client, delay_ms } => write!(
+                f,
+                "Send delayed {} packet ({delay_ms} ms): {packet}",
+                if *to_client { "client" } else { "server" }
+            ),
+            Self::PacketSpamToggle { enabled, packet, delay_ms } => match enabled {
+                Some(true) => write!(f, "Spam packet ON ({delay_ms} ms): {packet}"),
+                Some(false) => write!(f, "Spam packet OFF"),
+                None => write!(f, "Spam packet toggle: {packet}"),
+            },
+            Self::LoadShop2 { shop_id } => write!(f, "Load shop {shop_id}"),
+            Self::MapItem2 { item_id } => write!(f, "Get map item {item_id}"),
+            Self::Int2 { name, value } => write!(f, "Set int [{name}] = {value}"),
+            Self::MoveToCell2 { cell, target, stop, .. } => {
+                if *stop {
+                    write!(f, "Stop cell jump")
+                } else if !target.trim().is_empty() && target.trim() != "*" {
+                    write!(f, "Jump and find: {target}")
+                } else {
+                    write!(f, "Jump between cells: {}", cell.replace(',', "|"))
+                }
+            }
+            Self::BuyBack { item_name, .. } => write!(f, "Buy back: {item_name}"),
+            Self::TauntCycle { start, cycle, target, second, .. } => {
+                if *start {
+                    write!(f, "Start taunt cycle: {cycle}T [{target}] every {second}s")
+                } else {
+                    write!(f, "Stop taunt cycle")
                 }
             }
             Self::Unknown { type_name, .. } => write!(f, "[Unsupported: {type_name}]"),
@@ -1202,10 +1752,43 @@ fn int_field(v: &Value, keys: &[&str], default: i32) -> i32 {
 
 fn bool_field(v: &Value, keys: &[&str], default: bool) -> bool {
     for k in keys {
-        if let Some(val) = v.get(*k)
-            && let Some(b) = val.as_bool()
-        {
-            return b;
+        if let Some(val) = v.get(*k) {
+            match val {
+                Value::Bool(b) => return *b,
+                Value::Number(n) => {
+                    if let Some(n) = n.as_i64() {
+                        return n != 0;
+                    }
+                }
+                Value::String(s) => match s.trim().to_ascii_lowercase().as_str() {
+                    "true" | "1" | "yes" => return true,
+                    "false" | "0" | "no" => return false,
+                    _ => {}
+                },
+                _ => {}
+            }
+        }
+    }
+    default
+}
+
+/// Reads a C# enum field serialized either as an integer (Newtonsoft
+/// default) or as its name string, mapping names via `names` (index order).
+fn enum_field(v: &Value, keys: &[&str], names: &[&str], default: i32) -> i32 {
+    for k in keys {
+        if let Some(val) = v.get(*k) {
+            if let Some(n) = val.as_i64() {
+                return n as i32;
+            }
+            if let Some(s) = val.as_str() {
+                let s = s.trim();
+                if let Ok(n) = s.parse::<i32>() {
+                    return n;
+                }
+                if let Some(pos) = names.iter().position(|n| n.eq_ignore_ascii_case(s)) {
+                    return pos as i32;
+                }
+            }
         }
     }
     default
@@ -1278,6 +1861,29 @@ impl<'de> Deserialize<'de> for BotCommand {
                 wait: bool_field(&v, &["Wait"], false),
                 force: bool_field(&v, &["Force"], false),
             },
+            "CmdUseSkill2" => Self::UseSkill {
+                monster: {
+                    let m = str_field(&v, &["Monster"]);
+                    if m.is_empty() { "*".to_string() } else { m }
+                },
+                index: {
+                    let idx = str_field(&v, &["Index"]);
+                    if !idx.trim().is_empty() {
+                        idx
+                    } else {
+                        // Classic scripts may only carry `Skill: "1: Shackle"`.
+                        let skill = str_field(&v, &["Skill"]);
+                        skill
+                            .split(':')
+                            .next()
+                            .unwrap_or("")
+                            .trim()
+                            .to_string()
+                    }
+                },
+                wait: bool_field(&v, &["Wait"], false),
+                force: bool_field(&v, &["Force"], false),
+            },
             "CmdSkillSet" => Self::SkillSet {
                 name: str_field(&v, &["Name"]),
             },
@@ -1287,6 +1893,18 @@ impl<'de> Deserialize<'de> for BotCommand {
             "CmdCancelTarget" => Self::CancelTarget,
             "CmdJoin" => Self::Join {
                 map: str_field(&v, &["Map"]),
+                cell: {
+                    let c = str_field(&v, &["Cell"]);
+                    if c.is_empty() { "Enter".to_string() } else { c }
+                },
+                pad: {
+                    let p = str_field(&v, &["Pad"]);
+                    if p.is_empty() { "Spawn".to_string() } else { p }
+                },
+            },
+            "CmdJoin2" => Self::Join2 {
+                map: str_field(&v, &["Map"]),
+                room: str_field(&v, &["Room"]),
                 cell: {
                     let c = str_field(&v, &["Cell"]);
                     if c.is_empty() { "Enter".to_string() } else { c }
@@ -1315,7 +1933,7 @@ impl<'de> Deserialize<'de> for BotCommand {
             "CmdLoad" => Self::LoadShop {
                 shop_id: int_field(&v, &["ShopId"], 0),
             },
-            "CmdBuy" | "CmdBuyFast" => Self::Buy {
+            "CmdBuy" | "CmdBuyFast" | "CmdBuy2" => Self::Buy {
                 shop_id: int_field(&v, &["ShopId"], 0),
                 item_name: str_field(&v, &["ItemName"]),
                 qty: int_field(&v, &["Qty"], 1).max(1),
@@ -1337,8 +1955,10 @@ impl<'de> Deserialize<'de> for BotCommand {
                 item_id: int_field(&v, &["ItemId"], 0),
             },
             "CmdWhitelist" => Self::Whitelist {
-                item_name: str_field(&v, &["ItemName"]),
-                add: matches!(int_field(&v, &["state"], 3), 0 | 3),
+                // Classic scripts use `Item`/`State`; newer ones `ItemName`/`state`.
+                // State 0 and 3 both mean "add to whitelist" (3 = add + pickup in LOO scripts).
+                item_name: str_field(&v, &["ItemName", "Item"]),
+                add: matches!(int_field(&v, &["state", "State"], 3), 0 | 3),
             },
             "CmdAcceptQuest" => {
                 let id = v
@@ -1363,7 +1983,32 @@ impl<'de> Deserialize<'de> for BotCommand {
                     qty: if qty == 0 { 1 } else { qty },
                 }
             }
-            "CmdAddQuestList" => Self::AddQuestList {
+            "CmdAcceptQuest2" => Self::AcceptQuest2 {
+                quest_id: {
+                    let raw = str_field(&v, &["QuestID", "QuestId", "Id"]);
+                    if raw.is_empty() {
+                        v.get("Quest")
+                            .map(|q| str_field(q, &["QuestID", "Id"]))
+                            .unwrap_or_default()
+                    } else {
+                        raw
+                    }
+                },
+            },
+            "CmdCompleteQuest2" => Self::CompleteQuest2 {
+                quest_id: {
+                    let raw = str_field(&v, &["QuestID", "QuestId", "Id"]);
+                    if raw.is_empty() {
+                        v.get("Quest")
+                            .map(|q| str_field(q, &["QuestID", "Id"]))
+                            .unwrap_or_default()
+                    } else {
+                        raw
+                    }
+                },
+                item_id: str_field(&v, &["ItemID", "ItemId"]),
+            },
+            "CmdAddQuestList" | "CmdQuestlist" | "CmdQuestList" => Self::AddQuestList {
                 quest_id: int_field(&v, &["Id", "QuestID", "QuestId"], 0),
                 item_id: int_field(&v, &["ItemId", "ItemID"], -1),
             },
@@ -1393,6 +2038,24 @@ impl<'de> Deserialize<'de> for BotCommand {
                 spam_times: int_field(&v, &["SpamTimes"], 1).max(1),
                 delay_ms: int_field(&v, &["Delay"], 0).max(0) as u64,
             },
+            "CmdPacket2" => Self::Packet2 {
+                packet: str_field(&v, &["Packet"]),
+                delay_ms: int_field(&v, &["Delay"], 0).max(0) as u64,
+            },
+            "CmdBackgroundPacket" => {
+                let packet = str_field(&v, &["Packet"]);
+                Self::BackgroundPacket {
+                    label: str_field(&v, &["Label"]),
+                    // Classic stop form: `ActionW: 1` with a blank/sentinel packet.
+                    stop: int_field(&v, &["ActionW", "Action"], 0) == 1
+                        || packet.trim().eq_ignore_ascii_case("-LEAVE ME BLANK-"),
+                    packet,
+                    delay_ms: int_field(&v, &["Delay"], 500).max(0) as u64,
+                }
+            }
+            "CmdBotDelay2" | "CmdBotDelay" => Self::BotDelay {
+                delay: str_field(&v, &["Delay"]),
+            },
             "CmdInt" => {
                 let op = match int_field(&v, &["type"], 0) {
                     1 => IntOp::Add,
@@ -1419,8 +2082,19 @@ impl<'de> Deserialize<'de> for BotCommand {
                 text: str_field(&v, &["Text"]),
                 debug: bool_field(&v, &["Debug"], false),
             },
-            "CmdProvoke" | "CmdToggleProvoke" => Self::Provoke {
+            "CmdProvoke" => Self::Provoke {
                 enabled: bool_field(&v, &["Set"], true),
+            },
+            "CmdToggleProvoke" => Self::Provoke {
+                // Classic field is `Type` (0 = off, 1 = on); a missing `Type`
+                // deserializes as the C# enum default 0 = off in Grimoire.
+                enabled: if v.get("Type").is_some() {
+                    int_field(&v, &["Type"], 0) != 0
+                } else if v.get("Set").is_some() {
+                    bool_field(&v, &["Set"], false)
+                } else {
+                    false
+                },
             },
             "CmdSetFPS" => Self::SetFPS {
                 fps: int_field(&v, &["FPS"], 30),
@@ -1456,9 +2130,162 @@ impl<'de> Deserialize<'de> for BotCommand {
                 },
             },
             "CmdStop" => Self::Stop,
+            "CmdStopBotWithMessage" => Self::StopWithMessage {
+                message: str_field(&v, &["Message", "Text"]),
+            },
             "CmdRestart" => Self::Restart,
             "CmdBlank" | "CmdBlank2" | "CmdBlank3" => Self::Blank {
                 text: str_field(&v, &["Text"]),
+            },
+            // Cross-version commands (Grimoire classic / Grimlite Rev / Grimlite Li)
+            "CmdCancelAutoAttack" => Self::CancelAutoAttack,
+            "CmdKillMany" => Self::KillMany {
+                monster: str_field(&v, &["Monster"]),
+                kills: int_field(&v, &["Kills"], 1).max(1),
+            },
+            "CmdBankList" => Self::Blank {
+                // No-op in both Rev and Li sources.
+                text: "Bank Item list".to_string(),
+            },
+            "CmdBankSwap" => Self::BankSwap {
+                bank_item: str_field(&v, &["BankItemName"]),
+                inventory_item: str_field(&v, &["InventoryItemName"]),
+            },
+            "CmdBuyByID" => Self::BuyById {
+                item_id: str_field(&v, &["ItemID", "ItemId"]),
+                shop_id: str_field(&v, &["ShopID", "ShopId"]),
+                shop_item_id: str_field(&v, &["ShopItemID", "ShopItemId"]),
+                fast: false,
+            },
+            "CmdBuyFastByID" => Self::BuyById {
+                item_id: str_field(&v, &["ItemID", "ItemId"]),
+                shop_id: str_field(&v, &["ShopID", "ShopId"]),
+                shop_item_id: str_field(&v, &["ShopItemID", "ShopItemId"]),
+                fast: true,
+            },
+            "CmdBuyBack" => Self::BuyBack {
+                item_name: str_field(&v, &["ItemName"]),
+                page_cap: int_field(&v, &["PageNumberCap"], 0),
+            },
+            "CmdChange" => Self::ChangeCosmetic {
+                guild: bool_field(&v, &["Guild"], false),
+                text: str_field(&v, &["Text"]),
+            },
+            "CmdEquipSet" => Self::EquipSet {
+                set_name: str_field(&v, &["ItemName", "Name"]),
+            },
+            "CmdFollow" => Self::Follow {
+                player_name: str_field(&v, &["PlayerName", "Name"]),
+            },
+            "CmdLoad2" | "CmdLoadTravel" => Self::LoadShop2 {
+                shop_id: str_field(&v, &["ShopId", "ShopID"]),
+            },
+            "CmdLoadMapSwf" => Self::LoadMap {
+                swf: str_field(&v, &["Name", "Swf", "Map", "File"]),
+            },
+            "CmdMapItem2" => Self::MapItem2 {
+                item_id: str_field(&v, &["ItemId", "ItemID"]),
+            },
+            "CmdPacketDelay" => Self::PacketDelay {
+                packet: str_field(&v, &["Packet"]),
+                to_client: bool_field(&v, &["Client"], false),
+                delay_ms: int_field(&v, &["Delay"], 0).max(0) as u64,
+            },
+            "CmdPacketlist2" => Self::PacketSpamToggle {
+                enabled: match enum_field(&v, &["Type"], &["Off", "On"], 2) {
+                    0 => Some(false),
+                    1 => Some(true),
+                    _ => None,
+                },
+                packet: str_field(&v, &["Packet"]),
+                delay_ms: int_field(&v, &["Delay"], 500).max(0) as u64,
+            },
+            "CmdPacketlist" => Self::PacketSpamToggle {
+                // Li compat shim for Rev: State On/Off/Add/Remove/Clear/SetDelay.
+                enabled: match enum_field(
+                    &v,
+                    &["State", "state"],
+                    &["On", "Off", "Add", "Remove", "Clear", "SetDelay"],
+                    0,
+                ) {
+                    1 | 3 | 4 => Some(false),
+                    _ => Some(true),
+                },
+                packet: str_field(&v, &["Packet"]),
+                delay_ms: int_field(&v, &["Delay"], 500).max(0) as u64,
+            },
+            "CmdPacketSpammer" => Self::PacketSpamToggle {
+                // Li: type Add/Remove/Start/Stop/Clear/Restart/SetDelay.
+                enabled: match enum_field(
+                    &v,
+                    &["type", "Type"],
+                    &["Add", "Remove", "Start", "Stop", "Clear", "Restart", "SetDelay"],
+                    2,
+                ) {
+                    1 | 3 | 4 => Some(false),
+                    _ => Some(true),
+                },
+                packet: str_field(&v, &["Packet"]),
+                delay_ms: int_field(&v, &["Delay"], 500).max(0) as u64,
+            },
+            "CmdBackgroundPacket2" => Self::BackgroundPacket {
+                label: str_field(&v, &["Label"]),
+                packet: str_field(&v, &["Packet"]),
+                delay_ms: int_field(&v, &["Delay"], 500).max(0) as u64,
+                stop: enum_field(&v, &["ActionW", "Action"], &["ADD", "STOP"], 0) == 1,
+            },
+            "CmdPing" => Self::Beep {
+                times: int_field(&v, &["Count"], 10).max(1),
+            },
+            "CmdSetClientLevel" => Self::Blank {
+                // Client-level cheat has no equivalent here; Li shim is a no-op.
+                text: "Set client level to max".to_string(),
+            },
+            "CmdTauntcycle" => Self::TauntCycle {
+                start: enum_field(&v, &["type", "Type"], &["Start", "Stop"], 0) == 0,
+                cycle: int_field(&v, &["cycle", "Cycle"], 2),
+                target: {
+                    let t = str_field(&v, &["target", "Target"]);
+                    if t.is_empty() { "*".to_string() } else { t }
+                },
+                second: int_field(&v, &["second", "Second"], 14),
+                order: int_field(&v, &["order", "Order"], -1),
+            },
+            "CmdToggleProvokeInMap" => Self::Provoke {
+                enabled: int_field(&v, &["Type"], 1) != 0,
+            },
+            "CmdTravel" => Self::Join {
+                map: str_field(&v, &["Map"]),
+                cell: {
+                    let c = str_field(&v, &["Cell"]);
+                    if c.is_empty() { "Enter".to_string() } else { c }
+                },
+                pad: {
+                    let p = str_field(&v, &["Pad"]);
+                    if p.is_empty() { "Spawn".to_string() } else { p }
+                },
+            },
+            "CmdUseBoost" => Self::UseBoost {
+                item_name: str_field(&v, &["ItemName"]),
+            },
+            "CmdInt2" => Self::Int2 {
+                name: str_field(&v, &["IntKey", "Int"]),
+                value: str_field(&v, &["Value"]),
+            },
+            "CmdMoveToCell2" => Self::MoveToCell2 {
+                cell: str_field(&v, &["Cell"]),
+                pad: str_field(&v, &["Pad"]),
+                target: {
+                    let t = str_field(&v, &["target", "Target"]);
+                    if t.is_empty() { "*".to_string() } else { t }
+                },
+                stop: bool_field(&v, &["stop", "Stop"], false),
+                max_cell: int_field(&v, &["maxcell", "MaxCell"], 5),
+            },
+            "CmdDelayedAnims" => Self::Statement {
+                kind: StatementKind::SpecialAnims,
+                value1: str_field(&v, &["Value1"]),
+                value2: str_field(&v, &["Value2"]),
             },
             other => {
                 if let Some(kind) = parse_statement_kind(other) {
@@ -1565,6 +2392,40 @@ fn parse_statement_kind(name: &str) -> Option<StatementKind> {
         "CmdVarEqualVar" => S::VarEqualVar,
         "CmdVarNotEqualVar" => S::VarNotEqualVar,
         "CmdUpdateVar" => S::UpdateVar,
+        // Grimlite Rev statements
+        "CmdAvailableMonstersGreaterThan" => S::AvailableMonstersGreaterThan,
+        "CmdAvailableMonstersLessThan" => S::AvailableMonstersLessThan,
+        "CmdVisibleMonstersGreaterThan" => S::VisibleMonstersGreaterThan,
+        "CmdVisibleMonstersLessThan" => S::VisibleMonstersLessThan,
+        "CmdHealthPercentageGreaterThan" => S::HealthPercentageGreaterThan,
+        "CmdHealthPercentageLessThan" => S::HealthPercentageLessThan,
+        "CmdPlayerEquippedClass" => S::PlayerEquippedClass,
+        "CmdPlayerNotEquippedClass" => S::PlayerNotEquippedClass,
+        "CmdPlayerInCombat" => S::PlayerInCombat,
+        "CmdPlayerNotInCombat" => S::PlayerNotInCombat,
+        "CmdSkillIsAvailable" => S::SkillIsAvailable,
+        "CmdSkillIsNotAvailable" => S::SkillIsNotAvailable,
+        "CmdPlayersInCellGreaterThan" => S::PlayersInCellGreaterThan,
+        "CmdPlayersInCellLessThan" => S::PlayersInCellLessThan,
+        "CmdPlayersInMyCellGreaterThan" => S::PlayerInMyCellGreaterThan,
+        "CmdPlayersInMyCellLessThan" => S::PlayerInMyCellLessThan,
+        "CmdPlayerAuraIsActive" => S::PlayerAuraIsActive,
+        "CmdPlayerAuraIsNotActive" => S::PlayerAuraIsNotActive,
+        "CmdTargetAuraIsActive" => S::TargetAuraIsActive,
+        "CmdTargetAuraIsNotActive" => S::TargetAuraIsNotActive,
+        "CmdPlayerAuraStringValIs" => S::PlayerAuraStringValIs,
+        "CmdPlayerAuraStringValIsNot" => S::PlayerAuraStringValIsNot,
+        "CmdTargetAuraStringValIs" => S::TargetAuraStringValIs,
+        "CmdTargetAuraStringValIsNot" => S::TargetAuraStringValIsNot,
+        "CmdPlayerAuraValIs" => S::PlayerAuraEquals,
+        "CmdPlayerAuraValIsGreaterThan" => S::PlayerAuraGreaterThan,
+        "CmdPlayerAuraValIsLessThan" => S::PlayerAuraLessThan,
+        "CmdPlayerAuraValIsNot" => S::PlayerAuraNotEquals,
+        "CmdTargetAuraValIs" => S::TargetAuraEquals,
+        "CmdTargetAuraValIsGreaterThan" => S::TargetAuraGreaterThan,
+        "CmdTargetAuraValIsLessThan" => S::TargetAuraLessThan,
+        "CmdTargetAuraValIsNot" => S::TargetAuraNotEquals,
+        "CmdGetClassWithVar" => S::GetClassWithVar,
         _ => return None,
     })
 }
@@ -1958,6 +2819,446 @@ mod tests {
         let reparsed = BotConfig::from_gbot_json(&serialized).expect("reparse load bot");
         assert_eq!(reparsed.commands.len(), 2);
         assert!(matches!(reparsed.commands[1], BotCommand::Return));
+    }
+
+    /// One representative command per type used by the classic
+    /// `Lord of Order v2` script (41 distinct `$type`s, 3429 commands).
+    #[test]
+    fn parses_classic_lord_of_order_command_types() {
+        let commands = [
+            // (json, expected debug prefix)
+            (r#"{"$type":"Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire","QuestID":"[QuestID]"}"#, "AcceptQuest2"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Item.CmdBankTransfer, Grimoire","ItemName":"[ItemDropName]","TransferFromBank":true}"#, "BankTransfer"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Misc.CmdBlank2, Grimoire","Text":""}"#, "Blank"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Misc.CmdBlank3, Grimoire","Text":"","R":220,"G":220,"B":220}"#, "Blank"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Misc.CmdBotDelay2, Grimoire","Delay":"10"}"#, "BotDelay"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Item.CmdBuy2, Grimoire","ShopId":"1221","ItemName":"Dreadrock Donation Receipt"}"#, "Buy"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire","Value1":"Enter","Value2":""}"#, "Statement"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Misc.CmdClientMessage, Grimoire","Messages":"hi","IsWarning":false}"#, "ClientMessage"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire","QuestID":"[QuestID]","ItemID":""}"#, "CompleteQuest2"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire","Delay":500}"#, "Delay"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Item.CmdEquip, Grimoire","ItemName":"[PlayerClass1]"}"#, "Equip"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Misc.Statements.CmdFactionRankLessThan, Grimoire","Value1":"Chaos","Value2":"10"}"#, "Statement"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Misc.Statements.CmdGoldLessThan, Grimoire","Value1":"[GoldCount]","Value2":""}"#, "Statement"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire","Label":"CHECK"}"#, "GotoLabel"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Misc.Statements.CmdInBank, Grimoire","Value1":"Item","Value2":"1"}"#, "Statement"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Misc.Statements.CmdInInventory, Grimoire","Value1":"Item","Value2":"1"}"#, "Statement"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Misc.Statements.CmdInTemp, Grimoire","Value1":"Item","Value2":"1"}"#, "Statement"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Misc.CmdIndex, Grimoire","Type":1,"Index":19}"#, "Index"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Misc.CmdInt, Grimoire","Int":"goldfarm"}"#, "Int"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Misc.Statements.CmdIntIs, Grimoire","Value1":"goldfarm","Value2":"0"}"#, "Statement"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire","Map":"[MapName]","Room":"[Room No.]","Cell":"Enter","Pad":"Right"}"#, "Join2"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Combat.CmdKill, Grimoire","Monster":"[MonsterName]"}"#, "Kill"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire","Name":"CHECK"}"#, "Label"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire","Value1":"[MapName]","Value2":""}"#, "Statement"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire","Cell":"Enter","Pad":"Spawn"}"#, "MoveToCell"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Misc.Statements.CmdNotEquipped, Grimoire","Value1":"[PlayerClass1]","Value2":""}"#, "Statement"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Misc.Statements.CmdNotInInventory, Grimoire","Value1":"Item","Value2":"1"}"#, "Statement"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Misc.Statements.CmdNotInTemp, Grimoire","Value1":"Item","Value2":"1"}"#, "Statement"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Misc.CmdPacket2, Grimoire","Packet":"%xt%zm%getMapItem%1%8206%\\n","Delay":500}"#, "Packet2"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire","Value1":"7980","Value2":""}"#, "Statement"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Misc.Statements.CmdQuestCompleted, Grimoire","Value1":"7980","Value2":""}"#, "Statement"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire","Value1":"7980","Value2":""}"#, "Statement"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire","Value1":"7980","Value2":""}"#, "Statement"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotInProgress, Grimoire","Value1":"7980","Value2":""}"#, "Statement"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Quest.CmdQuestlist, Grimoire","QuestID":"7980"}"#, "AddQuestList"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Misc.Statements.CmdSetVar, Grimoire","Value1":"Room No.","Value2":"1e99"}"#, "SetVar"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Misc.CmdStopBotWithMessage, Grimoire","Message":"Quest done!"}"#, "StopWithMessage"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Misc.CmdToggleProvoke, Grimoire","Type":1}"#, "Provoke"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Misc.Statements.CmdUpdateVar, Grimoire","Value1":"QuestID","Value2":"7165"}"#, "Statement"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire","Monster":"[MonsterName]","Skill":"1: Shackle","Index":"1","SafeHp":100,"SafeMp":100}"#, "UseSkill"),
+            (r#"{"$type":"Grimoire.Botting.Commands.Item.CmdWhitelist, Grimoire","Item":"[ItemDropName]","State":3}"#, "Whitelist"),
+        ];
+        assert_eq!(commands.len(), 41);
+        let values: Vec<&str> = commands.iter().map(|(json, _)| *json).collect();
+        let sample = format!(
+            r#"{{"Commands":{{"$values":[{}]}}}}"#,
+            values.join(",")
+        );
+        let cfg = BotConfig::from_gbot_json(&sample).expect("parse classic types");
+        assert_eq!(cfg.commands.len(), 41);
+        for (cmd, (_, expected)) in cfg.commands.iter().zip(commands.iter()) {
+            assert!(
+                !matches!(cmd, BotCommand::Unknown { .. }),
+                "unexpected Unknown for {expected}: {cmd:?}"
+            );
+            assert!(
+                format!("{cmd:?}").starts_with(expected),
+                "expected {expected}, got {cmd:?}"
+            );
+        }
+        // Field-level checks for the classic variants.
+        assert!(matches!(
+            &cfg.commands[0],
+            BotCommand::AcceptQuest2 { quest_id } if quest_id == "[QuestID]"
+        ));
+        assert!(matches!(
+            &cfg.commands[5],
+            BotCommand::Buy { shop_id: 1221, item_name, .. } if item_name == "Dreadrock Donation Receipt"
+        ));
+        assert!(matches!(
+            &cfg.commands[20],
+            BotCommand::Join2 { map, room, cell, pad }
+                if map == "[MapName]" && room == "[Room No.]" && cell == "Enter" && pad == "Right"
+        ));
+        assert!(matches!(
+            &cfg.commands[34],
+            BotCommand::AddQuestList { quest_id: 7980, .. }
+        ));
+        assert!(matches!(
+            &cfg.commands[37],
+            BotCommand::Provoke { enabled: true }
+        ));
+        assert!(matches!(
+            &cfg.commands[39],
+            BotCommand::UseSkill { monster, index, .. }
+                if monster == "[MonsterName]" && index == "1"
+        ));
+        assert!(matches!(
+            &cfg.commands[40],
+            BotCommand::Whitelist { item_name, add: true } if item_name == "[ItemDropName]"
+        ));
+        // Round-trip: classic variants serialize back to their classic $types.
+        let exported = cfg.to_gbot_json().expect("serialize classic types");
+        for classic in [
+            "CmdJoin2",
+            "CmdAcceptQuest2",
+            "CmdCompleteQuest2",
+            "CmdPacket2",
+            "CmdBotDelay2",
+            "CmdStopBotWithMessage",
+        ] {
+            assert!(exported.contains(classic), "missing {classic} in export");
+        }
+        let reparsed = BotConfig::from_gbot_json(&exported).expect("reparse classic types");
+        assert_eq!(reparsed.commands.len(), 41);
+        assert!(
+            reparsed
+                .commands
+                .iter()
+                .all(|c| !matches!(c, BotCommand::Unknown { .. }))
+        );
+    }
+
+    #[test]
+    fn toggle_provoke_type_zero_and_absent_mean_off() {
+        let sample = r#"{"Commands":{"$values":[
+            {"$type":"Grimoire.Botting.Commands.Misc.CmdToggleProvoke, Grimoire","Type":0},
+            {"$type":"Grimoire.Botting.Commands.Misc.CmdToggleProvoke, Grimoire"},
+            {"$type":"Grimoire.Botting.Commands.Misc.CmdProvoke, Grimoire"}
+        ]}}"#;
+        let cfg = BotConfig::from_gbot_json(sample).expect("parse provoke");
+        assert!(matches!(cfg.commands[0], BotCommand::Provoke { enabled: false }));
+        assert!(matches!(cfg.commands[1], BotCommand::Provoke { enabled: false }));
+        assert!(matches!(cfg.commands[2], BotCommand::Provoke { enabled: true }));
+    }
+
+    #[test]
+    fn parses_all_bundled_bot_scripts_without_unknown() {
+        let bots_dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../bots");
+        let mut files = Vec::new();
+        collect_gbot_files(&bots_dir, &mut files);
+        files.sort();
+        assert_eq!(files.len(), 68, "expected 68 bundled .gbot scripts");
+        let mut total = 0usize;
+        for file in &files {
+            let raw = std::fs::read_to_string(file)
+                .unwrap_or_else(|e| panic!("read {}: {e}", file.display()));
+            let cfg = BotConfig::from_gbot_json(&raw)
+                .unwrap_or_else(|e| panic!("parse {}: {e}", file.display()));
+            total += cfg.commands.len();
+            let unknown: Vec<String> = cfg
+                .commands
+                .iter()
+                .filter_map(|c| match c {
+                    BotCommand::Unknown { type_name, .. } => Some(type_name.clone()),
+                    _ => None,
+                })
+                .collect();
+            assert!(
+                unknown.is_empty(),
+                "{} has unsupported commands: {unknown:?}",
+                file.display()
+            );
+        }
+        assert_eq!(total, 1317);
+    }
+
+    #[test]
+    fn parses_all_grimoire_rev_li_command_types() {
+        // Inventory from GentleGanku/GrimliteRev + jib-akbr/Grimlite-Li
+        // sources (every `class Cmd*`), which together cover Grimoire
+        // classic, Grimlite Rev, Grimlite Li, and Grimlite Ri scripts.
+        const TYPES: &[&str] = &[
+                    "CmdAcceptQuest",
+                    "CmdAcceptQuest2",
+                    "CmdAddQuestList",
+                    "CmdAttack",
+                    "CmdAvailableMonstersGreaterThan",
+                    "CmdAvailableMonstersLessThan",
+                    "CmdBackgroundPacket",
+                    "CmdBackgroundPacket2",
+                    "CmdBankList",
+                    "CmdBankSwap",
+                    "CmdBankTransfer",
+                    "CmdBeep",
+                    "CmdBlank",
+                    "CmdBlank2",
+                    "CmdBlank3",
+                    "CmdBotDelay",
+                    "CmdBotDelay2",
+                    "CmdBuy",
+                    "CmdBuy2",
+                    "CmdBuyBack",
+                    "CmdBuyByID",
+                    "CmdBuyFast",
+                    "CmdBuyFastByID",
+                    "CmdCancelAutoAttack",
+                    "CmdCancelTarget",
+                    "CmdCellIs",
+                    "CmdCellIsNot",
+                    "CmdChange",
+                    "CmdClearTemp",
+                    "CmdClientMessage",
+                    "CmdCompleteQuest",
+                    "CmdCompleteQuest2",
+                    "CmdDelay",
+                    "CmdDelayedAnims",
+                    "CmdEquip",
+                    "CmdEquipSet",
+                    "CmdEquipped",
+                    "CmdFactionRankGreaterThan",
+                    "CmdFactionRankLessThan",
+                    "CmdFollow",
+                    "CmdGetClassWithVar",
+                    "CmdGetDrop",
+                    "CmdGoldGreaterThan",
+                    "CmdGoldLessThan",
+                    "CmdGotoLabel",
+                    "CmdGotoPlayer",
+                    "CmdHasTarget",
+                    "CmdHealthGreaterThan",
+                    "CmdHealthLessThan",
+                    "CmdHealthPercentageGreaterThan",
+                    "CmdHealthPercentageLessThan",
+                    "CmdInBank",
+                    "CmdInBankOrInvent",
+                    "CmdInCombat",
+                    "CmdInHouse",
+                    "CmdInInventory",
+                    "CmdInTemp",
+                    "CmdIndex",
+                    "CmdInt",
+                    "CmdInt2",
+                    "CmdIntEqualInt",
+                    "CmdIntGreaterThan",
+                    "CmdIntIs",
+                    "CmdIntIsNot",
+                    "CmdIntLessThan",
+                    "CmdIntNotEqualInt",
+                    "CmdIsMaxStack",
+                    "CmdIsMember",
+                    "CmdIsNotMaxStack",
+                    "CmdIsNotMember",
+                    "CmdItemNotPickupable",
+                    "CmdItemPickupable",
+                    "CmdJoin",
+                    "CmdJoin2",
+                    "CmdKill",
+                    "CmdKillFor",
+                    "CmdKillMany",
+                    "CmdLabel",
+                    "CmdLevelGreaterThan",
+                    "CmdLevelIs",
+                    "CmdLevelLessThan",
+                    "CmdListInInv",
+                    "CmdLoad",
+                    "CmdLoad2",
+                    "CmdLoadBot",
+                    "CmdLoadMapSwf",
+                    "CmdLoadTravel",
+                    "CmdLog",
+                    "CmdLogout",
+                    "CmdManaGreaterThan",
+                    "CmdManaLessThan",
+                    "CmdMapIs",
+                    "CmdMapIsNot",
+                    "CmdMapItem",
+                    "CmdMapItem2",
+                    "CmdMonsterHealthGreaterThan",
+                    "CmdMonsterHealthLessThan",
+                    "CmdMonsterInRoom",
+                    "CmdMonsterNotInRoom",
+                    "CmdMonstersGreaterThan",
+                    "CmdMonstersLessThan",
+                    "CmdMoveToCell",
+                    "CmdMoveToCell2",
+                    "CmdNameEquals",
+                    "CmdNotEquipped",
+                    "CmdNotHasTarget",
+                    "CmdNotInBank",
+                    "CmdNotInBankAndInvent",
+                    "CmdNotInCombat",
+                    "CmdNotInHouse",
+                    "CmdNotInInventory",
+                    "CmdNotInTemp",
+                    "CmdPacket",
+                    "CmdPacket2",
+                    "CmdPacketDelay",
+                    "CmdPacketSpammer",
+                    "CmdPacketlist",
+                    "CmdPacketlist2",
+                    "CmdPing",
+                    "CmdPlayerAuraEquals",
+                    "CmdPlayerAuraGreaterThan",
+                    "CmdPlayerAuraIsActive",
+                    "CmdPlayerAuraIsNotActive",
+                    "CmdPlayerAuraLessThan",
+                    "CmdPlayerAuraStringValIs",
+                    "CmdPlayerAuraStringValIsNot",
+                    "CmdPlayerAuraValIs",
+                    "CmdPlayerAuraValIsGreaterThan",
+                    "CmdPlayerAuraValIsLessThan",
+                    "CmdPlayerAuraValIsNot",
+                    "CmdPlayerEquippedClass",
+                    "CmdPlayerInCombat",
+                    "CmdPlayerInMyCellGreaterThan",
+                    "CmdPlayerInMyCellLessThan",
+                    "CmdPlayerInRoom",
+                    "CmdPlayerIsInCell",
+                    "CmdPlayerIsInMyCell",
+                    "CmdPlayerIsNotInCell",
+                    "CmdPlayerIsNotInMyCell",
+                    "CmdPlayerNotEquippedClass",
+                    "CmdPlayerNotInCombat",
+                    "CmdPlayerNotInRoom",
+                    "CmdPlayersGreaterThan",
+                    "CmdPlayersHPGreaterThan",
+                    "CmdPlayersHPLessThan",
+                    "CmdPlayersInCellGreaterThan",
+                    "CmdPlayersInCellLessThan",
+                    "CmdPlayersInMyCellGreaterThan",
+                    "CmdPlayersInMyCellLessThan",
+                    "CmdPlayersLessThan",
+                    "CmdProvoke",
+                    "CmdQuestAvailable",
+                    "CmdQuestCompleted",
+                    "CmdQuestHunt",
+                    "CmdQuestInProgress",
+                    "CmdQuestNotAvailable",
+                    "CmdQuestNotCompleted",
+                    "CmdQuestNotInProgress",
+                    "CmdQuestlist",
+                    "CmdRemoveQuestList",
+                    "CmdRest",
+                    "CmdRestart",
+                    "CmdReturn",
+                    "CmdSell",
+                    "CmdSetClientLevel",
+                    "CmdSetFPS",
+                    "CmdSetSpawn",
+                    "CmdSetVar",
+                    "CmdShortHunt",
+                    "CmdSkillIsAvailable",
+                    "CmdSkillIsNotAvailable",
+                    "CmdSkillSet",
+                    "CmdSpecialAnims",
+                    "CmdSpecialHandler",
+                    "CmdStop",
+                    "CmdStopBotWithMessage",
+                    "CmdTargetAuraDuration",
+                    "CmdTargetAuraEquals",
+                    "CmdTargetAuraGreaterThan",
+                    "CmdTargetAuraIsActive",
+                    "CmdTargetAuraIsNotActive",
+                    "CmdTargetAuraLessThan",
+                    "CmdTargetAuraStringValIs",
+                    "CmdTargetAuraStringValIsNot",
+                    "CmdTargetAuraValIs",
+                    "CmdTargetAuraValIsGreaterThan",
+                    "CmdTargetAuraValIsLessThan",
+                    "CmdTargetAuraValIsNot",
+                    "CmdTargetHealthBetween",
+                    "CmdTargetHealthGreaterThan",
+                    "CmdTargetHealthLessThan",
+                    "CmdTauntcycle",
+                    "CmdToggleProvoke",
+                    "CmdToggleProvokeInMap",
+                    "CmdTravel",
+                    "CmdUpdateVar",
+                    "CmdUseBoost",
+                    "CmdUseSkill",
+                    "CmdUseSkill2",
+                    "CmdVarEqualVar",
+                    "CmdVarNotEqualVar",
+                    "CmdVisibleMonstersGreaterThan",
+                    "CmdVisibleMonstersLessThan",
+                    "CmdWalk",
+                    "CmdWhitelist",
+                    "CmdYulgar",
+        ];
+        assert_eq!(TYPES.len(), 206);
+        let commands: Vec<String> = TYPES
+            .iter()
+            .map(|t| format!(
+                "{{ \"$type\": \"Grimoire.Botting.Commands.Misc.{t}, Grimoire\", \"Value1\": \"1\", \"Value2\": \"2\", \"Monster\": \"*\", \"ItemName\": \"Item\", \"Map\": \"yulgar\", \"Cell\": \"Enter\", \"Pad\": \"Spawn\", \"Packet\": \"%xt%\", \"Delay\": 500, \"Name\": \"x\", \"Text\": \"x\", \"Label\": \"x\", \"QuestID\": \"1\", \"ShopId\": \"1\", \"ItemId\": \"1\" }}"
+            ))
+            .collect();
+        let sample = format!(
+            "{{ \"Commands\": {{ \"$values\": [{}] }} }}",
+            commands.join(",")
+        );
+        let analysis = BotConfig::analyze_gbot_json(&sample).expect("parse all types");
+        assert_eq!(analysis.total, TYPES.len());
+        assert_eq!(analysis.unknown, 0, "unknown: {:?}", analysis.unknown_types);
+        // Round-trip through the serializer must stay parseable/known.
+        let cfg = BotConfig::from_gbot_json(&sample).expect("parse");
+        let exported = cfg.to_gbot_json().expect("serialize");
+        let re = BotConfig::analyze_gbot_json(&exported).expect("reparse");
+        assert_eq!(re.unknown, 0, "round-trip unknown: {:?}", re.unknown_types);
+    }
+
+    #[test]
+    fn parses_cross_version_root_field_types() {
+        // Li serializes RelogUponItemBuyFailure as string; older scripts
+        // use numeric strings / 0-1 booleans. None may reject the script.
+        let sample = r#"{
+            "Commands": { "$values": [
+                { "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire", "Map": "yulgar", "Room": "12345" }
+            ] },
+            "BotDelay": "250",
+            "EnablePickup": 1,
+            "AutoRelogin": "true",
+            "RelogUponItemBuyFailure": "true",
+            "EnableRejectAll": true,
+            "RestHp": "30",
+            "Server": "Yorumi"
+        }"#;
+        let cfg = BotConfig::from_gbot_json(sample).expect("parse cross-version root");
+        assert_eq!(cfg.bot_delay, 250);
+        assert!(cfg.enable_pickup);
+        assert!(cfg.auto_relogin);
+        assert!(cfg.relog_upon_item_buy_failure);
+        assert!(cfg.enable_reject_all);
+        assert_eq!(cfg.rest_hp, 30);
+        assert_eq!(cfg.server, "Yorumi");
+        let analysis = BotConfig::analyze_gbot_json(sample).expect("analyze");
+        assert_eq!(analysis.version, "Grimlite Rev");
+        assert_eq!(analysis.unknown, 0);
+    }
+
+    fn collect_gbot_files(dir: &Path, out: &mut Vec<PathBuf>) {
+        let Ok(entries) = std::fs::read_dir(dir) else {
+            return;
+        };
+        for entry in entries.flatten() {
+            let path = entry.path();
+            if path.is_dir() {
+                collect_gbot_files(&path, out);
+            } else if path.extension().and_then(|e| e.to_str()) == Some("gbot") {
+                out.push(path);
+            }
+        }
     }
 
     #[test]

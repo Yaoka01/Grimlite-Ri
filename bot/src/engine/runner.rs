@@ -231,6 +231,27 @@ impl BotRunner {
         *self.config.write() = config;
     }
 
+    /// Applies a runtime bot-delay change (`CmdBotDelay2`) to the live config.
+    /// The runner loop re-syncs its local `bot_delay` from here every iteration,
+    /// so writing only the execution-local copy would be overwritten.
+    pub fn set_bot_delay(&self, ms: u64) {
+        self.config.write().bot_delay = ms;
+    }
+
+    /// Publishes whitelist/pickup changes (`CmdWhitelist`) to the live config
+    /// read by the background drops thread.
+    pub fn sync_pickup(&self, drops: &[String], enable_pickup: bool) {
+        let mut cfg = self.config.write();
+        cfg.drops = drops.to_vec();
+        cfg.enable_pickup = enable_pickup;
+    }
+
+    /// Shared running flag for background tasks that must die with the bot
+    /// (e.g. `CmdBackgroundPacket` repeaters).
+    pub fn running_flag(&self) -> Arc<AtomicBool> {
+        self.running.clone()
+    }
+
     pub fn set_quests(&self, quests: Vec<crate::gbot::QuestEntry>) {
         self.config.write().quests = quests;
     }
@@ -593,9 +614,13 @@ impl BotRunner {
                                 | crate::gbot::BotCommand::GotoLabel { .. }
                                 | crate::gbot::BotCommand::Blank { .. }
                                 | crate::gbot::BotCommand::SkillSet { .. }
+                                | crate::gbot::BotCommand::SetVar { .. }
+                                | crate::gbot::BotCommand::BotDelay { .. }
                         );
                     if !skip_delay {
-                        let delay = config.bot_delay.max(50);
+                        // Honor small script-set delays (`CmdBotDelay2` = 10 ms in
+                        // classic scripts); only guard against a literal 0 busy-loop.
+                        let delay = config.bot_delay.max(1);
                         sleep_interruptible(delay, &run_flag);
                     }
                 }

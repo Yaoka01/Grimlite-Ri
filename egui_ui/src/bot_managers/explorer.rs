@@ -820,6 +820,8 @@ fn command_color(cmd: &BotCommand) -> Color32 {
         BotCommand::Statement { kind, .. } => statement_color(kind),
 
         BotCommand::Unknown { .. } => theme::Palette::TEXT_MUTED,
+        // Cross-version commands (Grimoire/Rev/Li compat) share a neutral color.
+        _ => theme::Palette::TEXT_MUTED,
     }
 }
 
@@ -908,6 +910,8 @@ fn statement_color(kind: &StatementKind) -> Color32 {
         StatementKind::VarEqualVar => 0x90B396,
         StatementKind::VarNotEqualVar => 0xF9F9E1,
         StatementKind::UpdateVar => 0xAED6F1,
+        // Cross-version statements (Rev compat).
+        _ => 0xB4BDCE,
     };
     Color32::from_rgb(
         ((hex >> 16) & 0xFF) as u8,

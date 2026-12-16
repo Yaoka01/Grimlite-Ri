@@ -10,6 +10,22 @@ pub fn execute(ctx: &mut CommandContext<'_>, cmd: &BotCommand) -> usize {
         BotCommand::Join { map, cell, pad } => {
             ensure_in_map_and_cell(ctx, map, cell, pad);
         }
+        BotCommand::Join2 {
+            map,
+            room,
+            cell,
+            pad,
+        } => {
+            let resolved_map = ctx.resolve(map);
+            let resolved_room = ctx.resolve(room);
+            let target = compose_join2_map(&resolved_map, &resolved_room);
+            if !room.trim().is_empty() && target == resolved_map.trim() {
+                ctx.bot.logs.push_debug(format!(
+                    "[Join2] Room `{room}` unresolved/empty; joining `{target}` without private room"
+                ));
+            }
+            ensure_in_map_and_cell(ctx, &target, cell, pad);
+        }
         BotCommand::MoveToCell { cell, pad } => {
             let c = ctx.resolve(cell);
             let p = ctx.resolve(pad);
@@ -108,6 +124,24 @@ fn join_map_wait(ctx: &CommandContext<'_>, map: &str, cell: &str, pad: &str, tri
     }
 }
 
+/// Composes the classic `CmdJoin2` target: `Map` + `-` + `Room` (private room),
+/// e.g. `[MapName]`=`sevencircles`, `[Room No.]`=`1e99` -> `sevencircles-1e99`
+/// (non-numeric rooms are later normalized by [`normalize_join_map`]).
+/// An empty or still-unresolved (`[var]`) room yields the plain map name, and a
+/// room suffix already present on `map` is replaced rather than duplicated.
+pub fn compose_join2_map(map: &str, room: &str) -> String {
+    let map = map.trim();
+    let room = room.trim();
+    if room.is_empty() || room.contains('[') || room.contains(']') {
+        return map.to_string();
+    }
+    let base = map.split('-').next().unwrap_or(map).trim();
+    if base.is_empty() {
+        return map.to_string();
+    }
+    format!("{base}-{room}")
+}
+
 fn pseudo_rand_u32() -> u32 {
     std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
@@ -125,4 +159,20 @@ pub fn normalize_join_map(map: &str) -> String {
         return format!("{name}-{room_num}");
     }
     map.to_string()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::compose_join2_map;
+
+    #[test]
+    fn join2_composes_private_room() {
+        assert_eq!(compose_join2_map("sevencircles", "1e99"), "sevencircles-1e99");
+        assert_eq!(compose_join2_map("yulgar", "12345"), "yulgar-12345");
+        // Existing room suffix is replaced, not duplicated.
+        assert_eq!(compose_join2_map("yulgar-9999", "12345"), "yulgar-12345");
+        // Empty / unresolved room -> plain map.
+        assert_eq!(compose_join2_map("yulgar", ""), "yulgar");
+        assert_eq!(compose_join2_map("yulgar", "[Room No.]"), "yulgar");
+    }
 }

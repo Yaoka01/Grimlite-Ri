@@ -199,10 +199,218 @@ pub fn execute(ctx: &mut CommandContext<'_>, cmd: &BotCommand) -> usize {
                     .drops
                     .retain(|d| !d.eq_ignore_ascii_case(trimmed));
             }
+            // The background drops thread reads the runner config, not this
+            // execution-local copy; publish whitelist changes to it.
+            ctx.bot
+                .runner
+                .sync_pickup(&ctx.config.drops, ctx.config.enable_pickup);
+        }
+        BotCommand::BankSwap {
+            bank_item,
+            inventory_item,
+        } => {
+            let bank_name = ctx.resolve(bank_item);
+            let inv_name = ctx.resolve(inventory_item);
+            ctx.exit_combat_in_place(500);
+            let in_bank = ctx
+                .flash
+                .call_bool("hasBankItem", &[FlashArg::from(bank_name.as_str()), FlashArg::from(1)])
+                .unwrap_or(false);
+            let in_inv = ctx
+                .flash
+                .call_bool("hasItem", &[FlashArg::from(inv_name.as_str()), FlashArg::from(1)])
+                .unwrap_or(false);
+            if in_bank && in_inv {
+                let _ = ctx
+                    .flash
+                    .call_bool("transferToBank", &[FlashArg::from(inv_name.as_str())]);
+                ctx.sleep(600);
+                let _ = ctx
+                    .flash
+                    .call_bool("transferToInv", &[FlashArg::from(bank_name.as_str())]);
+                ctx.sleep(600);
+            }
+        }
+        BotCommand::BuyById {
+            item_id,
+            shop_id,
+            shop_item_id,
+            fast,
+        } => {
+            let item = ctx.resolve(item_id).trim().parse::<i32>().unwrap_or(0);
+            let shop = ctx.resolve(shop_id).trim().parse::<i32>().unwrap_or(0);
+            let shop_item = ctx.resolve(shop_item_id).trim().parse::<i32>().unwrap_or(0);
+            if item > 0 && shop_item > 0 {
+                ctx.exit_combat_in_place(500);
+                if !*fast && shop > 0
+                    && !ctx
+                        .flash
+                        .call_bool("isShopLoaded", &[FlashArg::from(shop)])
+                        .unwrap_or(false)
+                {
+                    let _ = ctx.flash.call_bool("loadShop", &[FlashArg::from(shop)]);
+                    ctx.wait_until(3000, 150, || {
+                        ctx.flash
+                            .call_bool("isShopLoaded", &[FlashArg::from(shop)])
+                            .unwrap_or(false)
+                    });
+                }
+                if ctx.is_running() {
+                    let _ = ctx.flash.call_bool(
+                        "buyItemQtyById",
+                        &[
+                            FlashArg::from(1),
+                            FlashArg::from(item),
+                            FlashArg::from(shop_item),
+                        ],
+                    );
+                    ctx.sleep(600);
+                }
+            } else {
+                ctx.bot.logs.push_debug(format!(
+                    "[BuyByID] skipped: invalid ids item=`{item_id}` shop=`{shop_id}` shopItem=`{shop_item_id}`"
+                ));
+            }
+        }
+        BotCommand::EquipSet { set_name } => {
+            let name = ctx.resolve(set_name);
+            match load_equip_set_names(&name) {
+                Some(items) => {
+                    ctx.exit_combat_in_place(500);
+                    for item in items {
+                        if !ctx.is_running() {
+                            break;
+                        }
+                        if ctx
+                            .flash
+                            .call_bool("isEquipped", &[FlashArg::from(item.as_str())])
+                            .unwrap_or(false)
+                        {
+                            continue;
+                        }
+                        let _ = ctx
+                            .flash
+                            .call_bool("equipItem", &[FlashArg::from(item.as_str())]);
+                        ctx.sleep(500);
+                    }
+                }
+                None => ctx.bot.logs.push_debug(format!(
+                    "[EquipSet] set file not found: `{name}` (looked in Sets/ next to the app and in app data)"
+                )),
+            }
+        }
+        BotCommand::UseBoost { item_name } => {
+            let name = ctx.resolve(item_name);
+            if is_boost_active(ctx.flash, &name) {
+                // Rev: do nothing while the boost is already active.
+            } else if let Some(inv_item) = find_inventory_item(ctx.flash, &name)
+                && let Some(id) = extract_item_id(&inv_item)
+            {
+                ctx.exit_combat_in_place(500);
+                let room_id = ctx.bot.state.room_id();
+                let _ = ctx
+                    .bot
+                    .capture
+                    .send_to_server(&format!("%xt%zm%serverUseItem%{room_id}%+%{id}%"));
+                ctx.sleep(600);
+            } else {
+                ctx.bot
+                    .logs
+                    .push_debug(format!("[UseBoost] item not in inventory: `{name}`"));
+            }
+        }
+        BotCommand::LoadShop2 { shop_id } => {
+            let shop = ctx.resolve(shop_id).trim().parse::<i32>().unwrap_or(0);
+            if shop > 0 {
+                ctx.exit_combat_in_place(500);
+                let _ = ctx.flash.call_bool("loadShop", &[FlashArg::from(shop)]);
+                ctx.wait_until(3000, 150, || {
+                    ctx.flash
+                        .call_bool("isShopLoaded", &[FlashArg::from(shop)])
+                        .unwrap_or(false)
+                });
+            } else {
+                ctx.bot
+                    .logs
+                    .push_debug(format!("[LoadShop] skipped: invalid shop id `{shop_id}`"));
+            }
+        }
+        BotCommand::MapItem2 { item_id } => {
+            let resolved = ctx.resolve(item_id);
+            let id = resolved.trim().parse::<i32>().unwrap_or(0);
+            if id > 0 {
+                let _ = ctx.flash.call_bool("getMapItem", &[FlashArg::from(id)]);
+                ctx.sleep(1500);
+            } else {
+                ctx.bot
+                    .logs
+                    .push_debug(format!("[MapItem] skipped: invalid item id `{item_id}`"));
+            }
+        }
+        BotCommand::BuyBack { item_name, .. } => {
+            // No buyback automation in this engine; parse-compatible and
+            // logged honestly instead of silently pretending it ran.
+            let name = ctx.resolve(item_name);
+            ctx.bot.logs.push_debug(format!(
+                "[BuyBack] not supported by this engine, skipped: `{name}`"
+            ));
         }
         _ => {}
     }
     ctx.idx + 1
+}
+
+/// Loads item names from a classic `.gset` equip-set file. Accepts an
+/// absolute/relative path, a name under `Sets/` next to the executable or
+/// in the app-data dir, with or without the `.gset` extension.
+fn load_equip_set_names(name: &str) -> Option<Vec<String>> {
+    let trimmed = name.trim().trim_start_matches(['\\', '/']);
+    if trimmed.is_empty() {
+        return None;
+    }
+    let mut candidates: Vec<std::path::PathBuf> = vec![std::path::PathBuf::from(trimmed)];
+    if !trimmed.to_ascii_lowercase().ends_with(".gset") {
+        candidates.push(std::path::PathBuf::from(format!("{trimmed}.gset")));
+    }
+    let mut roots: Vec<std::path::PathBuf> = Vec::new();
+    if let Ok(exe) = std::env::current_exe()
+        && let Some(dir) = exe.parent()
+    {
+        roots.push(dir.to_path_buf());
+    }
+    roots.push(crate::options::app_data_dir());
+    roots.push(std::path::PathBuf::from("."));
+    for root in &roots {
+        candidates.push(root.join("Sets").join(trimmed));
+        if !trimmed.to_ascii_lowercase().ends_with(".gset") {
+            candidates.push(root.join("Sets").join(format!("{trimmed}.gset")));
+        }
+        candidates.push(root.join(trimmed));
+    }
+    let raw = candidates
+        .iter()
+        .find_map(|path| std::fs::read_to_string(path).ok())?;
+    let value: serde_json::Value = serde_json::from_str(raw.trim_start_matches('\u{feff}')).ok()?;
+    let set = value.get("Set").unwrap_or(&value);
+    let arr = match set {
+        serde_json::Value::Array(a) => a.clone(),
+        serde_json::Value::Object(map) => match map.get("$values") {
+            Some(serde_json::Value::Array(a)) => a.clone(),
+            _ => Vec::new(),
+        },
+        _ => Vec::new(),
+    };
+    let names: Vec<String> = arr
+        .iter()
+        .filter_map(|it| {
+            it.get("Name")
+                .or_else(|| it.get("sName"))
+                .and_then(|v| v.as_str())
+                .map(|s| s.trim().to_string())
+                .filter(|s| !s.is_empty())
+        })
+        .collect();
+    (!names.is_empty()).then_some(names)
 }
 
 fn find_inventory_item(flash: &crate::flash::Flash, item_name: &str) -> Option<serde_json::Value> {

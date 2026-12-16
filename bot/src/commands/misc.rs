@@ -291,6 +291,232 @@ pub fn execute(ctx: &mut CommandContext<'_>, cmd: &BotCommand) -> usize {
                 }
             }
         }
+        BotCommand::Packet2 { packet, delay_ms } => {
+            let resolved = resolve_packet_placeholders(ctx, packet);
+            if let Err(e) = ctx.bot.capture.send_to_server(&resolved) {
+                ctx.bot.logs.push_debug(format!("[Packet2 Cmd] {e}"));
+            }
+            if *delay_ms > 0 {
+                ctx.sleep(*delay_ms);
+            }
+        }
+        BotCommand::BackgroundPacket {
+            label,
+            packet,
+            delay_ms,
+            stop,
+        } => {
+            let key = ctx.resolve(label);
+            if *stop {
+                ctx.bot.background_packets.stop(&key);
+                ctx.bot
+                    .logs
+                    .push_debug(format!("[BackgroundPacket] Stopped [{key}]"));
+            } else {
+                // `[var]` placeholders resolve once here; `{ROOM_ID}`-style
+                // placeholders re-resolve on every send inside the task.
+                let resolved = ctx.resolve(packet);
+                ctx.bot.background_packets.start(
+                    &key,
+                    resolved,
+                    *delay_ms,
+                    ctx.bot.capture.clone(),
+                    ctx.bot.state.clone(),
+                    ctx.bot.logs.clone(),
+                    ctx.bot.runner.running_flag(),
+                );
+                ctx.bot.logs.push_debug(format!(
+                    "[BackgroundPacket] Started [{key}] every {} ms",
+                    (*delay_ms).max(50)
+                ));
+            }
+        }
+        BotCommand::BotDelay { delay } => {
+            let resolved = ctx.resolve(delay);
+            match parse_bot_delay_ms(&resolved) {
+                Some(ms) => {
+                    ctx.config.bot_delay = ms;
+                    ctx.bot.runner.set_bot_delay(ms);
+                }
+                None => ctx.bot.logs.push_debug(format!(
+                    "[Bot] BotDelay2 skipped: invalid delay `{resolved}` (raw `{delay}`)"
+                )),
+            }
+        }
+        BotCommand::StopWithMessage { message } => {
+            let msg = ctx.resolve(message);
+            ctx.bot.logs.push_script(&msg);
+            ctx.bot
+                .logs
+                .push_debug(format!("[Bot] Stopped by script: {msg}"));
+            ctx.running.store(false, Ordering::Release);
+            return ctx.idx;
+        }
+        BotCommand::Follow { player_name } => {
+            // Li's follow loop (goto + kill) bounded to one goto + one
+            // attack pass so the script keeps control of its own loop.
+            let target = ctx.resolve(player_name);
+            let target = target.trim();
+            if !target.is_empty() {
+                let in_map = ctx
+                    .flash
+                    .call_json::<Vec<String>>("playersInMap", &[])
+                    .unwrap_or_default()
+                    .iter()
+                    .any(|p| p.eq_ignore_ascii_case(target));
+                if !in_map {
+                    let _ = ctx.flash.call_bool("goTo", &[FlashArg::from(target)]);
+                    ctx.sleep(500);
+                    ctx.wait_until(40_000, 250, || {
+                        !ctx.flash.call_bool("isMapLoading", &[]).unwrap_or(false)
+                    });
+                }
+                let _ = ctx.flash.call_bool("attackMonster", &[FlashArg::from("*")]);
+            }
+        }
+        BotCommand::ChangeCosmetic { guild, text } => {
+            let value = ctx.resolve(text);
+            let value = value.trim();
+            if *guild {
+                let formatted = if value.is_empty() {
+                    String::new()
+                } else {
+                    format!("< {value} >")
+                };
+                let _ = ctx.flash.call_bool(
+                    "setGameObject",
+                    &[
+                        FlashArg::from("world.myAvatar.pMC.pname.tg.text"),
+                        FlashArg::from(formatted.as_str()),
+                    ],
+                );
+            } else if !value.is_empty() {
+                let _ = ctx.flash.call_bool(
+                    "setGameObject",
+                    &[
+                        FlashArg::from("world.myAvatar.pMC.pname.ti.text"),
+                        FlashArg::from(value),
+                    ],
+                );
+                let _ = ctx.flash.call_bool(
+                    "setGameObject",
+                    &[
+                        FlashArg::from("ui.mcPortrait.strName.text"),
+                        FlashArg::from(value),
+                    ],
+                );
+            }
+        }
+        BotCommand::PacketDelay {
+            packet,
+            to_client,
+            delay_ms,
+        } => {
+            if *delay_ms > 0 {
+                ctx.sleep(*delay_ms);
+            }
+            let resolved = resolve_packet_placeholders(ctx, packet);
+            let res = if *to_client {
+                ctx.bot.capture.send_to_client(&resolved)
+            } else {
+                ctx.bot.capture.send_to_server(&resolved)
+            };
+            if let Err(e) = res {
+                ctx.bot.logs.push_debug(format!("[PacketDelay Cmd] {e}"));
+            }
+        }
+        BotCommand::PacketSpamToggle {
+            enabled,
+            packet,
+            delay_ms,
+        } => {
+            let resolved = resolve_packet_placeholders(ctx, packet);
+            let on = enabled.unwrap_or_else(|| !ctx.bot.spammer.is_running());
+            if on {
+                if !resolved.trim().is_empty() {
+                    ctx.bot.spammer.set_packets(vec![resolved]);
+                }
+                if *delay_ms > 0 {
+                    ctx.bot.spammer.set_delay_ms(*delay_ms);
+                }
+                ctx.bot
+                    .spammer
+                    .start(ctx.bot.capture.clone(), ctx.bot.logs.clone());
+            } else {
+                ctx.bot.spammer.stop();
+            }
+        }
+        BotCommand::Int2 { name, value } => {
+            let resolved = ctx.resolve(value);
+            match resolved.trim().parse::<i32>() {
+                Ok(n) => {
+                    ctx.vars.ints.insert(name.clone(), n);
+                }
+                Err(_) => ctx.bot.logs.push_debug(format!(
+                    "[Int2] skipped: value `{resolved}` for [{name}] is not an int"
+                )),
+            }
+        }
+        BotCommand::MoveToCell2 {
+            cell,
+            pad,
+            target,
+            stop,
+            max_cell,
+        } => {
+            if *stop {
+                ctx.bot
+                    .logs
+                    .push_debug("[MoveToCell2] cell jump stopped".to_string());
+            } else {
+                // Bounded version of Li's background cell-jump: rotate the
+                // listed cells until a monster is available (or one full
+                // rotation), so the script regains control afterwards.
+                let cells: Vec<String> = ctx
+                    .resolve(cell)
+                    .split(',')
+                    .map(|c| c.trim().to_string())
+                    .filter(|c| !c.is_empty())
+                    .collect();
+                let pads: Vec<String> = ctx
+                    .resolve(pad)
+                    .split(',')
+                    .map(|c| c.trim().to_string())
+                    .collect();
+                let monster = ctx.resolve(target);
+                let monster = if monster.trim().is_empty() {
+                    "*".to_string()
+                } else {
+                    monster.trim().to_string()
+                };
+                let limit = (*max_cell).max(1) as usize;
+                for (i, c) in cells.iter().take(limit).enumerate() {
+                    if !ctx.is_running() {
+                        break;
+                    }
+                    if ctx
+                        .flash
+                        .call_bool("isMonsterAvailable", &[FlashArg::from(monster.as_str())])
+                        .unwrap_or(false)
+                    {
+                        break;
+                    }
+                    let p = pads.get(i).map(String::as_str).unwrap_or("Left");
+                    let _ = ctx
+                        .flash
+                        .call_bool("moveToCell", &[FlashArg::from(c.as_str()), FlashArg::from(p)]);
+                    ctx.sleep(ctx.config.bot_delay.max(50));
+                }
+            }
+        }
+        BotCommand::TauntCycle { start, .. } => {
+            // No taunt-cycle subsystem in this engine; parse-compatible
+            // and logged honestly instead of pretending it ran.
+            ctx.bot.logs.push_debug(format!(
+                "[TauntCycle] not supported by this engine, skipped ({} requested)",
+                if *start { "start" } else { "stop" }
+            ));
+        }
         BotCommand::Unknown { type_name, .. } => {
             ctx.bot
                 .logs
@@ -520,11 +746,30 @@ fn play_wav_cpal(wav_bytes: &[u8]) -> bool {
     true
 }
 
+/// Parses a runtime-resolved `CmdBotDelay2` delay in milliseconds.
+/// Accepts integer or float strings (`"10"`, `"500"`); rejects empty,
+/// unresolved (`[var]`), negative, and absurd (> 60 s) values.
+pub fn parse_bot_delay_ms(resolved: &str) -> Option<u64> {
+    let value: f64 = resolved.trim().parse().ok()?;
+    if !value.is_finite() || !(0.0..=60_000.0).contains(&value) {
+        return None;
+    }
+    Some(value.round() as u64)
+}
+
+/// Removes literal `\n` / `\r` escape sequences (and real CR/LF) embedded in
+/// classic script packets, e.g. `%xt%zm%getMapItem%474870%5592%\n`.
+pub fn clean_packet_text(raw: &str) -> String {
+    raw.replace("\\n", "")
+        .replace("\\r", "")
+        .replace(['\n', '\r'], "")
+}
+
 /// Resolves Grimlite-Li packet placeholders: `{ROOM_ID}`, `{ROOM_NUMBER}`, `PLAYERNAME`, `{GETMAP}`.
 fn resolve_packet_placeholders(ctx: &CommandContext<'_>, raw: &str) -> String {
     let snap = ctx.bot.player_snapshot();
     let room_id = ctx.bot.state.room_id().to_string();
-    let mut text = ctx.resolve(raw);
+    let mut text = clean_packet_text(&ctx.resolve(raw));
     text = text
         .replace("{ROOM_ID}", &room_id)
         .replace("{ROOM_NUMBER}", &room_id)
@@ -596,6 +841,29 @@ mod tests {
         let merged_pass_skills = merge_sub_bot_config(&caller, sub, false, true);
         assert_eq!(merged_pass_skills.drops.len(), 2);
         assert_eq!(merged_pass_skills.skills[0].index, "1");
+    }
+
+    #[test]
+    fn cleans_literal_newline_escapes_from_packets() {
+        assert_eq!(
+            clean_packet_text(r"%xt%zm%getMapItem%474870%5592%\n"),
+            "%xt%zm%getMapItem%474870%5592%"
+        );
+        assert_eq!(
+            clean_packet_text(r"%xt%zm%getQuests%1%7156%\n7157%"),
+            "%xt%zm%getQuests%1%7156%7157%"
+        );
+        assert_eq!(clean_packet_text("%xt%zm%aggroMon%1%2%"), "%xt%zm%aggroMon%1%2%");
+    }
+
+    #[test]
+    fn parses_bot_delay_values() {
+        assert_eq!(parse_bot_delay_ms("10"), Some(10));
+        assert_eq!(parse_bot_delay_ms(" 500 "), Some(500));
+        assert_eq!(parse_bot_delay_ms("[Delay]"), None);
+        assert_eq!(parse_bot_delay_ms(""), None);
+        assert_eq!(parse_bot_delay_ms("-5"), None);
+        assert_eq!(parse_bot_delay_ms("999999"), None);
     }
 
     #[test]
