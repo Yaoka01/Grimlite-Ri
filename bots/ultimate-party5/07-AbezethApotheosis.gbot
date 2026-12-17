@@ -1,0 +1,2604 @@
+{
+ "$type": "Grimoire.Botting.Configuration, Grimoire",
+ "Commands": {
+  "$type": "System.Collections.Generic.List`1[[Grimoire.Botting.IBotCommand, Grimoire]], mscorlib",
+  "$values": [
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdBlank3, Grimoire",
+    "Text": "=== SETTINGS - isi placeholder di bawah ini ===",
+    "Alpha": 255,
+    "R": 220,
+    "G": 220,
+    "B": 220
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdSetVar, Grimoire",
+    "Tag": "Misc",
+    "Text": "Set Temporary Variable",
+    "Value1": "Room No.",
+    "Value2": "1e99"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdSetVar, Grimoire",
+    "Tag": "Misc",
+    "Text": "Set Temporary Variable",
+    "Value1": "PlayerClass1",
+    "Value2": "Type Farming Class Here"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdSetVar, Grimoire",
+    "Tag": "Misc",
+    "Text": "Set Temporary Variable",
+    "Value1": "PlayerClass2",
+    "Value2": "Type Soloing Class Here"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdBlank3, Grimoire",
+    "Text": "PlayerClass1 = class farming AoE, PlayerClass2 = class soloing. Room No. = nomor room privat.",
+    "Alpha": 255,
+    "R": 220,
+    "G": 220,
+    "B": 220
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "START"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Item.CmdEquip, Grimoire",
+    "ItemName": "[PlayerClass2]",
+    "Safe": true
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdLevelLessThan, Grimoire",
+    "Tag": "",
+    "Text": "CmdLevelLessThan",
+    "Value1": "80",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "BELUM80"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdInInventory, Grimoire",
+    "Tag": "",
+    "Text": "CmdInInventory",
+    "Value1": "Burning Blade of Abezeth",
+    "Value2": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "APOTHEOSIS"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdBlank3, Grimoire",
+    "Text": "Celestial Arena quest 6013-6042, lalu merge Burning Blade of Abezeth +30%.",
+    "Alpha": 255,
+    "R": 220,
+    "G": 220,
+    "B": 220
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "celestialarena",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "celestialarena",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6013",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6013"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6014",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6014"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6015",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6015"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6016",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6016"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6017",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6017"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6018",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6018"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6019",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6019"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6020",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6020"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6021",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6021"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6022",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6022"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6023",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6023"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6024",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6024"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6025",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6025"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6026",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6026"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6027",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6027"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6028",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6028"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6029",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6029"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6030",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6030"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6031",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6031"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6032",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6032"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6033",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6033"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6034",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6034"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6035",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6035"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6036",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6036"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6037",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6037"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6038",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6038"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6039",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6039"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6040",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6040"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6041",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6041"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6042",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6042"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "APOTHEOSIS"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6013"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6013"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6013-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "6013",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6013-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6013"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6014"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6014"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6014-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "6014",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6014-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6014"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6015"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6015"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6015-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "6015",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6015-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6015"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6016"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6016"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6016-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "6016",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6016-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6016"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6017"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6017"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6017-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "6017",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6017-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6017"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6018"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6018"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6018-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "6018",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6018-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6018"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6019"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6019"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6019-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "6019",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6019-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6019"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6020"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6020"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6020-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "6020",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6020-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6020"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6021"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6021"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6021-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "6021",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6021-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6021"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6022"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6022"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6022-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "6022",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6022-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6022"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6023"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6023"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6023-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "6023",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6023-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6023"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6024"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6024"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6024-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "6024",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6024-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6024"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6025"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6025"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6025-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "6025",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6025-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6025"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6026"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6026"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6026-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "6026",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6026-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6026"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6027"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6027"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6027-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "6027",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6027-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6027"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6028"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6028"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6028-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "6028",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6028-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6028"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6029"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6029"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6029-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "6029",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6029-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6029"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6030"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6030"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6030-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "6030",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6030-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6030"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6031"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6031"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6031-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "6031",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6031-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6031"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6032"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6032"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6032-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "6032",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6032-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6032"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6033"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6033"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6033-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "6033",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6033-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6033"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6034"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6034"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6034-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "6034",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6034-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6034"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6035"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6035"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6035-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "6035",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6035-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6035"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6036"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6036"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6036-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "6036",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6036-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6036"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6037"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6037"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6037-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "6037",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6037-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6037"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6038"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6038"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6038-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "6038",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6038-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6038"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6039"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6039"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6039-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "6039",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6039-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6039"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6040"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6040"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6040-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "6040",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6040-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6040"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6041"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6041"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6041-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "6041",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6041-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6041"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6042"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6042"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARENA-6042-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "6042",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA-6042-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6042"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARENA"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "APOTHEOSIS"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdClientMessage, Grimoire",
+    "Messages": "[Ultimate] Burning Blade of Abezeth merge manual di Celestial Champion shop (Champion Sash x20 + Gold Voucher 500k x3).",
+    "IsWarning": false
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdLevelLessThan, Grimoire",
+    "Tag": "",
+    "Text": "CmdLevelLessThan",
+    "Value1": "95",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "BELUM95"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdInInventory, Grimoire",
+    "Tag": "",
+    "Text": "CmdInInventory",
+    "Value1": "Exalted Apotheosis",
+    "Value2": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdBlank3, Grimoire",
+    "Text": "Exalted Apotheosis +51%: daily Ultra Ezrajal/Warden/Engineer 8152-8154, minimum 24 hari, butuh party.",
+    "Alpha": 255,
+    "R": 220,
+    "G": 220,
+    "B": 220
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "8152",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "8152"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "8153",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "8153"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "8154",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "8154"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdClientMessage, Grimoire",
+    "Messages": "[Ultimate] Daily ultra Exalted Apotheosis diterima (8152-8154). Kerjakan dengan party di ultraezrajal/ultrawarden/ultraengineer, lalu turn-in.",
+    "IsWarning": false
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "BELUM80"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdClientMessage, Grimoire",
+    "Messages": "[Ultimate] Fase Abezeth mulai level 80.",
+    "IsWarning": false
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "BELUM95"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdClientMessage, Grimoire",
+    "Messages": "[Ultimate] Exalted Apotheosis mulai level 95.",
+    "IsWarning": false
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdReturn, Grimoire"
+   }
+  ]
+ },
+ "Skills": {
+  "$type": "System.Collections.Generic.List`1[[Grimoire.Game.Data.Skill, Grimoire]], mscorlib",
+  "$values": []
+ },
+ "Quests": {
+  "$type": "System.Collections.Generic.List`1[[Grimoire.Game.Data.Quest, Grimoire]], mscorlib",
+  "$values": []
+ },
+ "Author": "Mas Mus (ultimate fresh F2P)",
+ "Description": "Fase 7 Celestial Arena 6013-6042, Burning Blade of Abezeth, daily ultra Exalted Apotheosis 8152-8154 (party).",
+ "Boosts": {
+  "$type": "System.Collections.Generic.List`1[[Grimoire.Game.Data.InventoryItem, Grimoire]], mscorlib",
+  "$values": []
+ },
+ "Drops": {
+  "$type": "System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib",
+  "$values": [
+   "Burning Blade of Abezeth",
+   "Exalted Apotheosis",
+   "Champion Sash"
+  ]
+ },
+ "Server": {
+  "$type": "Grimoire.Game.Data.Server, Grimoire",
+  "sName": "Artix",
+  "iPort": 5588,
+  "sIP": "socket.aq.com"
+ },
+ "SkillDelay": 500,
+ "ExitCombatBeforeRest": true,
+ "ExitCombatBeforeQuest": true,
+ "EnablePickup": true,
+ "EnableRejection": true,
+ "AutoRelogin": true,
+ "RelogDelay": 5000,
+ "BotDelay": 200,
+ "SkipDelayIndexIf": true,
+ "InfiniteAttackRange": true,
+ "SkipCutscenes": true,
+ "WalkSpeed": 20,
+ "RestMp": 40,
+ "RestHp": 40,
+ "RestartUponDeath": true,
+ "Items": {
+  "$type": "System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib",
+  "$values": []
+ },
+ "AFK": true
+}

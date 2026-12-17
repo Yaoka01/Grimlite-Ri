@@ -1,0 +1,517 @@
+{
+ "$type": "Grimoire.Botting.Configuration, Grimoire",
+ "Commands": {
+  "$type": "System.Collections.Generic.List`1[[Grimoire.Botting.IBotCommand, Grimoire]], mscorlib",
+  "$values": [
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdBlank3, Grimoire",
+    "Text": "=== SETTINGS - isi placeholder di bawah ini ===",
+    "Alpha": 255,
+    "R": 220,
+    "G": 220,
+    "B": 220
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdSetVar, Grimoire",
+    "Tag": "Misc",
+    "Text": "Set Temporary Variable",
+    "Value1": "Room No.",
+    "Value2": "1e99"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdSetVar, Grimoire",
+    "Tag": "Misc",
+    "Text": "Set Temporary Variable",
+    "Value1": "PlayerClass1",
+    "Value2": "Type Farming Class Here"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdSetVar, Grimoire",
+    "Tag": "Misc",
+    "Text": "Set Temporary Variable",
+    "Value1": "PlayerClass2",
+    "Value2": "Type Soloing Class Here"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdBlank3, Grimoire",
+    "Text": "PlayerClass1 = class farming AoE, PlayerClass2 = class soloing. Room No. = nomor room privat.",
+    "Alpha": 255,
+    "R": 220,
+    "G": 220,
+    "B": 220
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "START"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Item.CmdEquip, Grimoire",
+    "ItemName": "[PlayerClass1]",
+    "Safe": true
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdBlank3, Grimoire",
+    "Text": "Fase 1: leveling party. Semua akun bareng shadowbattleon sampai 75 dengan quest medal 9421+9422 dan Early Autopsy 9423, barrier, lalu bareng icestormarena sampai 100.",
+    "Alpha": 255,
+    "R": 220,
+    "G": 220,
+    "B": 220
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "LEVEL-CHECK"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdLevelLessThan, Grimoire",
+    "Tag": "",
+    "Text": "CmdLevelLessThan",
+    "Value1": "75",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "SHADOWBATTLEON"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "BARRIER-75"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "SHADOWBATTLEON"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdClientMessage, Grimoire",
+    "Messages": "[Ultimate] Party leveling <75: shadowbattleon quest medal 9421 (4.000 XP) + 9422 (8.000 XP) + Early Autopsy 9423, semua akun bareng",
+    "IsWarning": false
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "shadowbattleon",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "shadowbattleon",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "Enter",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "9421",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "9421"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestCompleted",
+    "Value1": "9421",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "9421"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "9422",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "9422"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestCompleted",
+    "Value1": "9422",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "9422"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "9423",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "9423"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestCompleted",
+    "Value1": "9423",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "9423"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdLevelLessThan, Grimoire",
+    "Tag": "",
+    "Text": "CmdLevelLessThan",
+    "Value1": "75",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "SHADOWBATTLEON"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "BARRIER-75"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdClientMessage, Grimoire",
+    "Messages": "[Ultimate] Level 75 tercapai / sudah 75+: menunggu party di barrier leveling-75, yang selesai join membantu yang tertinggal",
+    "IsWarning": false
+   },
+   {
+    "$type": "GrimliteRi.Botting.Commands.Misc.CmdPartySync, GrimliteRi",
+    "Group": "ultimate",
+    "Barrier": "leveling-75",
+    "PartySize": 5,
+    "RequireSameMapCell": false,
+    "TimeoutSeconds": 1800
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ICESTORM-CHECK"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdLevelLessThan, Grimoire",
+    "Tag": "",
+    "Text": "CmdLevelLessThan",
+    "Value1": "100",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ICESTORM"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ICESTORM"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdClientMessage, Grimoire",
+    "Messages": "[Ultimate] Party leveling 75+: semua akun bareng icestormarena r3c + quest Warlord Icewing 6628-6632",
+    "IsWarning": false
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "icestormarena",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "icestormarena",
+    "Room": "[Room No.]",
+    "Cell": "r3c",
+    "Pad": "Top"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "r3c",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "r3c",
+    "Pad": "Top"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6628",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6628"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestCompleted",
+    "Value1": "6628",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6628"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6629",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6629"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestCompleted",
+    "Value1": "6629",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6629"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6630",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6630"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestCompleted",
+    "Value1": "6630",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6630"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6631",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6631"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestCompleted",
+    "Value1": "6631",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6631"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "6632",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6632"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestCompleted",
+    "Value1": "6632",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6632"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdLevelLessThan, Grimoire",
+    "Tag": "",
+    "Text": "CmdLevelLessThan",
+    "Value1": "100",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ICESTORM"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdClientMessage, Grimoire",
+    "Messages": "[Ultimate] Leveling selesai / level 100",
+    "IsWarning": false
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdReturn, Grimoire"
+   }
+  ]
+ },
+ "Skills": {
+  "$type": "System.Collections.Generic.List`1[[Grimoire.Game.Data.Skill, Grimoire]], mscorlib",
+  "$values": []
+ },
+ "Quests": {
+  "$type": "System.Collections.Generic.List`1[[Grimoire.Game.Data.Quest, Grimoire]], mscorlib",
+  "$values": []
+ },
+ "Author": "Mas Mus (ultimate fresh F2P)",
+ "Description": "Fase 1 leveling fresh F2P. Shadowbattleon quest medal 9421 (4.000 XP), 9422 (8.000 XP), Early Autopsy 9423 (ID terverifikasi packet pengguna 2026-12-18), icestormarena r3c, Warlord Icewing 6628-6632.",
+ "Boosts": {
+  "$type": "System.Collections.Generic.List`1[[Grimoire.Game.Data.InventoryItem, Grimoire]], mscorlib",
+  "$values": []
+ },
+ "Drops": {
+  "$type": "System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib",
+  "$values": [
+   "Shadow Hunt Medal",
+   "Mega Shadow Hunt Medal",
+   "Infested Flesh"
+  ]
+ },
+ "Server": {
+  "$type": "Grimoire.Game.Data.Server, Grimoire",
+  "sName": "Artix",
+  "iPort": 5588,
+  "sIP": "socket.aq.com"
+ },
+ "SkillDelay": 500,
+ "ExitCombatBeforeRest": true,
+ "ExitCombatBeforeQuest": true,
+ "EnablePickup": true,
+ "EnableRejection": true,
+ "AutoRelogin": true,
+ "RelogDelay": 5000,
+ "BotDelay": 200,
+ "SkipDelayIndexIf": true,
+ "InfiniteAttackRange": true,
+ "SkipCutscenes": true,
+ "WalkSpeed": 20,
+ "RestMp": 40,
+ "RestHp": 40,
+ "RestartUponDeath": true,
+ "Items": {
+  "$type": "System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib",
+  "$values": []
+ },
+ "AFK": true
+}

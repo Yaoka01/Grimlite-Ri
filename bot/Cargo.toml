@@ -8,14 +8,27 @@ version.workspace = true
 [lints]
 workspace = true
 
+[features]
+default = []
+# Lua plugin system (mlua vendored). Off by default: server/headless builds
+# compile a no-op stub instead. Even when enabled, GRIMLITE_DISABLE_PLUGINS=1
+# blocks loading at runtime.
+lua-plugins = ["dep:mlua"]
+# GitHub self-updater (reqwest). Off by default so server builds never self-update.
+# Even when enabled, GRIMLITE_DISABLE_UPDATER=1 blocks check/install at runtime.
+self-updater = ["dep:reqwest"]
+# Audio alert beep via cpal/ALSA. Off by default: server/headless and
+# cross-compiled builds fall back to terminal bell, no ALSA dependency.
+audio-alert = ["dep:cpal"]
+
 [dependencies]
 anyhow = { workspace = true }
 chrono = { workspace = true, features = ["clock"] }
-cpal = { workspace = true }
+cpal = { workspace = true, optional = true }
 dirs = "6.0"
 flate2 = { workspace = true }
 image = { workspace = true, features = ["png", "jpeg", "webp"] }
-mlua = { version = "0.10", features = ["lua54", "vendored", "send"] }
+mlua = { version = "0.10", features = ["lua54", "vendored", "send"], optional = true }
 parking_lot = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
@@ -24,7 +37,7 @@ tracing = { workspace = true }
 zip = { workspace = true, features = ["deflate"] }
 
 [target.'cfg(not(target_os = "android"))'.dependencies]
-reqwest = { workspace = true, features = ["blocking", "native-tls"] }
+reqwest = { workspace = true, features = ["blocking", "native-tls"], optional = true }
 
 [target.'cfg(target_os = "android")'.dependencies]
-reqwest = { workspace = true, features = ["blocking", "rustls-no-provider"] }
+reqwest = { workspace = true, features = ["blocking", "rustls-no-provider"], optional = true }

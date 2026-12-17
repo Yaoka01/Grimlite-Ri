@@ -56,17 +56,33 @@ pub fn move_to_cell_loop(ctx: &CommandContext<'_>, cell: &str, pad: &str) {
     if cell.is_empty() {
         return;
     }
-    for _ in 0..6 {
+    // Moving cells is rejected while in combat / map still loading; leave
+    // combat first and retry longer than the old 6x500ms, which left
+    // accounts stuck on the spawn cell (e.g. icestormarena/Enter instead
+    // of r3c) with no visible error.
+    if ctx.is_in_combat() {
+        ctx.exit_combat_in_place(500);
+    }
+    for _ in 0..16 {
         if !ctx.is_running() {
             break;
         }
         if ctx.bot.player_snapshot().cell.eq_ignore_ascii_case(cell) {
-            break;
+            return;
         }
         let _ = ctx
             .flash
             .call_bool("moveToCell", &[FlashArg::from(cell), FlashArg::from(pad)]);
-        ctx.sleep(500);
+        ctx.sleep(600);
+    }
+    let snap = ctx.bot.player_snapshot();
+    if !snap.cell.eq_ignore_ascii_case(cell) {
+        let msg = format!(
+            "gagal pindah cell ke {cell}/{pad}, masih di {}/{}",
+            snap.map, snap.cell
+        );
+        ctx.bot.logs.push_debug(format!("[Map] {msg}"));
+        crate::party::set_member_note(&ctx.username, &msg);
     }
 }
 
@@ -142,20 +158,22 @@ pub fn compose_join2_map(map: &str, room: &str) -> String {
     format!("{base}-{room}")
 }
 
-fn pseudo_rand_u32() -> u32 {
-    std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.subsec_nanos())
-        .unwrap_or(42424)
-}
-
-/// Converts non-numeric private room suffixes (e.g. `spellcraft-a`) into random private room numbers.
+/// Converts non-numeric private room suffixes (e.g. `1e99`, `spellcraft-a`)
+/// into a private room number. The number is a deterministic hash of the
+/// room label, NOT random: five party accounts using the same Room No.
+/// placeholder must land in the same private room. The previous random
+/// normalization silently split every account into its own room.
 pub fn normalize_join_map(map: &str) -> String {
     if let Some((name, room)) = map.split_once('-')
         && !room.is_empty()
         && room.parse::<u32>().is_err()
     {
-        let room_num = 10000 + (pseudo_rand_u32() % 89999);
+        let mut hash: u32 = 0x811c9dc5;
+        for b in room.bytes() {
+            hash ^= b as u32;
+            hash = hash.wrapping_mul(0x01000193);
+        }
+        let room_num = 10000 + (hash % 89999);
         return format!("{name}-{room_num}");
     }
     map.to_string()
@@ -163,7 +181,7 @@ pub fn normalize_join_map(map: &str) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::compose_join2_map;
+    use super::{compose_join2_map, normalize_join_map};
 
     #[test]
     fn join2_composes_private_room() {
@@ -171,6 +189,11 @@ mod tests {
         assert_eq!(compose_join2_map("yulgar", "12345"), "yulgar-12345");
         // Existing room suffix is replaced, not duplicated.
         assert_eq!(compose_join2_map("yulgar-9999", "12345"), "yulgar-12345");
+        // Same non-numeric room label -> same room number on every
+        // account (party members must share one private room).
+        assert_eq!(normalize_join_map("icestormarena-1e99"), normalize_join_map("icestormarena-1e99"));
+        assert_ne!(normalize_join_map("icestormarena-1e99"), "icestormarena-1e99");
+        assert_eq!(normalize_join_map("yulgar-12345"), "yulgar-12345");
         // Empty / unresolved room -> plain map.
         assert_eq!(compose_join2_map("yulgar", ""), "yulgar");
         assert_eq!(compose_join2_map("yulgar", "[Room No.]"), "yulgar");

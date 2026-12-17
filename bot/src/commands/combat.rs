@@ -15,6 +15,25 @@ pub fn execute(ctx: &mut CommandContext<'_>, cmd: &BotCommand) -> usize {
     match cmd {
         BotCommand::Attack { monster } => {
             let m = ctx.resolve(monster);
+            // No monster in this cell: surface it in the Party window
+            // instead of looping silently (spawn/cutscene cells such as
+            // shadowbattleon/Cut1 have nothing to attack).
+            if (m.trim() == "*" || m.trim().is_empty())
+                && !ctx.flash.call_bool("hasTarget", &[]).unwrap_or(false)
+                && !ctx
+                    .flash
+                    .call_bool("isMonsterAvailable", &[FlashArg::from("*")])
+                    .unwrap_or(false)
+            {
+                let snap = ctx.bot.player_snapshot();
+                crate::party::set_member_note(
+                    &ctx.username,
+                    &format!(
+                        "tidak ada monster/target di {}/{} (Attack *)",
+                        snap.map, snap.cell
+                    ),
+                );
+            }
             find_target(ctx, &m);
         }
         BotCommand::UseSkill {

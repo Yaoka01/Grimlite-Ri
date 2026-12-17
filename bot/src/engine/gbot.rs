@@ -931,6 +931,24 @@ pub enum BotCommand {
         second: i32,
         order: i32,
     },
+    /// Grimlite Ri party synchronization barrier (`CmdPartySync`): block until
+    /// every member of `group` (up to 5 accounts in one GUI process) reaches
+    /// the same `barrier`, optionally on the same map/cell. `timeout_secs`
+    /// only escalates the waiting status/log; it never releases silently.
+    /// Grimlite Ri automatic bank/bag management (`CmdAutoBank`): before a
+    /// phase, pull keep-list items from bank to bag when present, and when
+    /// the bag is full move non-keep, non-equipped, non-AC items to bank.
+    AutoBank {
+        items: String,
+        bag_capacity: i32,
+    },
+    PartySync {
+        group: String,
+        barrier: String,
+        party_size: i32,
+        require_same_map_cell: bool,
+        timeout_secs: i32,
+    },
 
     // Unrecognized command preserved without failing `.gbot` load
     Unknown {
@@ -1409,6 +1427,19 @@ impl BotCommand {
                 "second": second,
                 "order": order,
             }),
+            Self::AutoBank { items, bag_capacity } => json!({
+                "$type": "GrimliteRi.Botting.Commands.Item.CmdAutoBank, GrimliteRi",
+                "Items": items,
+                "BagCapacity": bag_capacity,
+            }),
+            Self::PartySync { group, barrier, party_size, require_same_map_cell, timeout_secs } => json!({
+                "$type": "GrimliteRi.Botting.Commands.Misc.CmdPartySync, GrimliteRi",
+                "Group": group,
+                "Barrier": barrier,
+                "PartySize": party_size,
+                "RequireSameMapCell": require_same_map_cell,
+                "TimeoutSeconds": timeout_secs,
+            }),
             Self::Unknown { raw, .. } => raw.clone(),
         }
     }
@@ -1714,6 +1745,10 @@ impl fmt::Display for BotCommand {
                 } else {
                     write!(f, "Stop taunt cycle")
                 }
+            }
+            Self::AutoBank { items, .. } => write!(f, "Auto bank/bag: {items}"),
+            Self::PartySync { group, barrier, party_size, .. } => {
+                write!(f, "Party sync [{group}] tunggu {party_size} akun di {barrier}")
             }
             Self::Unknown { type_name, .. } => write!(f, "[Unsupported: {type_name}]"),
         }
@@ -2250,6 +2285,27 @@ impl<'de> Deserialize<'de> for BotCommand {
                 },
                 second: int_field(&v, &["second", "Second"], 14),
                 order: int_field(&v, &["order", "Order"], -1),
+            },
+            "CmdAutoBank" => Self::AutoBank {
+                items: str_field(&v, &["Items", "KeepItems", "ItemNames"]),
+                bag_capacity: int_field(&v, &["BagCapacity", "Capacity"], 0).max(0),
+            },
+            "CmdPartySync" => Self::PartySync {
+                group: {
+                    let g = str_field(&v, &["Group", "Party", "PartyName"]);
+                    if g.trim().is_empty() { "party".to_string() } else { g }
+                },
+                barrier: {
+                    let b = str_field(&v, &["Barrier", "Phase", "Name", "Label"]);
+                    if b.trim().is_empty() { "sync".to_string() } else { b }
+                },
+                party_size: int_field(&v, &["PartySize", "Size", "Members"], 5).clamp(1, 5),
+                require_same_map_cell: bool_field(
+                    &v,
+                    &["RequireSameMapCell", "SameMapCell"],
+                    false,
+                ),
+                timeout_secs: int_field(&v, &["TimeoutSeconds", "Timeout"], 0).max(0),
             },
             "CmdToggleProvokeInMap" => Self::Provoke {
                 enabled: int_field(&v, &["Type"], 1) != 0,
@@ -2959,7 +3015,7 @@ mod tests {
         let mut files = Vec::new();
         collect_gbot_files(&bots_dir, &mut files);
         files.sort();
-        assert_eq!(files.len(), 68, "expected 68 bundled .gbot scripts");
+        assert_eq!(files.len(), 77, "expected 68 bundled + 9 ultimate-party5 .gbot scripts");
         let mut total = 0usize;
         for file in &files {
             let raw = std::fs::read_to_string(file)
@@ -2981,7 +3037,7 @@ mod tests {
                 file.display()
             );
         }
-        assert_eq!(total, 1317);
+        assert_eq!(total, 3137);
     }
 
     #[test]

@@ -1,0 +1,668 @@
+{
+ "$type": "Grimoire.Botting.Configuration, Grimoire",
+ "Commands": {
+  "$type": "System.Collections.Generic.List`1[[Grimoire.Botting.IBotCommand, Grimoire]], mscorlib",
+  "$values": [
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdBlank3, Grimoire",
+    "Text": "=== SETTINGS - isi placeholder di bawah ini ===",
+    "Alpha": 255,
+    "R": 220,
+    "G": 220,
+    "B": 220
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdSetVar, Grimoire",
+    "Tag": "Misc",
+    "Text": "Set Temporary Variable",
+    "Value1": "Room No.",
+    "Value2": "1e99"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdSetVar, Grimoire",
+    "Tag": "Misc",
+    "Text": "Set Temporary Variable",
+    "Value1": "PlayerClass1",
+    "Value2": "Type Farming Class Here"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdSetVar, Grimoire",
+    "Tag": "Misc",
+    "Text": "Set Temporary Variable",
+    "Value1": "PlayerClass2",
+    "Value2": "Type Soloing Class Here"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdBlank3, Grimoire",
+    "Text": "PlayerClass1 = class farming AoE, PlayerClass2 = class soloing. Room No. = nomor room privat.",
+    "Alpha": 255,
+    "R": 220,
+    "G": 220,
+    "B": 220
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "START"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Item.CmdEquip, Grimoire",
+    "ItemName": "[PlayerClass1]",
+    "Safe": true
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdInInventory, Grimoire",
+    "Tag": "",
+    "Text": "CmdInInventory",
+    "Value1": "StoneCrusher",
+    "Value2": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdBlank3, Grimoire",
+    "Text": "StoneCrusher: Rank 10 Arcangrove + Mythsong + Brightoak.",
+    "Alpha": 255,
+    "R": 220,
+    "G": 220,
+    "B": 220
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARCANGROVE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdFactionRankGreaterThan, Grimoire",
+    "Tag": "",
+    "Text": "CmdFactionRankGreaterThan",
+    "Value1": "Arcangrove",
+    "Value2": "9"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "SHAMAN"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "arcangrove",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "arcangrove",
+    "Room": "[Room No.]",
+    "Cell": "Back",
+    "Pad": "Right"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "794",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "794"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "795",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "795"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "797",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "797"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "798",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "798"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "799",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "799"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "800",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "800"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "801",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "801"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARCA-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestCompleted",
+    "Value1": "800",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARCA-TURN"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestCompleted",
+    "Value1": "794",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARCA-TURN"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARCA-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "ARCA-TURN"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestCompleted",
+    "Value1": "794",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "794"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestCompleted",
+    "Value1": "795",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "795"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestCompleted",
+    "Value1": "797",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "797"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestCompleted",
+    "Value1": "798",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "798"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestCompleted",
+    "Value1": "799",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "799"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestCompleted",
+    "Value1": "800",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "800"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestCompleted",
+    "Value1": "801",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "801"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "ARCANGROVE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "SHAMAN"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdInInventory, Grimoire",
+    "Tag": "",
+    "Text": "CmdInInventory",
+    "Value1": "Shaman Armor",
+    "Value2": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "MYTHSONG"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "arcangrove",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "arcangrove",
+    "Room": "[Room No.]",
+    "Cell": "Blank",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Item.CmdLoad, Grimoire",
+    "ShopId": 214
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Item.CmdBuy, Grimoire",
+    "ShopId": 214,
+    "ItemName": "Shaman Armor"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "MYTHSONG"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdFactionRankGreaterThan, Grimoire",
+    "Tag": "",
+    "Text": "CmdFactionRankGreaterThan",
+    "Value1": "Mythsong",
+    "Value2": "9"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "SONGTOKEN"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "beehive",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "beehive",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "4829",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "4829"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "BEE-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "4829",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "BEE-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "4829"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "MYTHSONG"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "SONGTOKEN"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdInInventory, Grimoire",
+    "Tag": "",
+    "Text": "CmdInInventory",
+    "Value1": "Earth's Song Token",
+    "Value2": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "BRIGHTOAK"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "mythsong",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "mythsong",
+    "Room": "[Room No.]",
+    "Cell": "Blank",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Item.CmdLoad, Grimoire",
+    "ShopId": 186
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Item.CmdBuy, Grimoire",
+    "ShopId": 186,
+    "ItemName": "Earth's Song Token"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "BRIGHTOAK"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdFactionRankGreaterThan, Grimoire",
+    "Tag": "",
+    "Text": "CmdFactionRankGreaterThan",
+    "Value1": "Brightoak",
+    "Value2": "9"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "MERGE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "brightoak",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "brightoak",
+    "Room": "[Room No.]",
+    "Cell": "r7",
+    "Pad": "Left"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "4472",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "4472"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "BRIGHT-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "4472",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "BRIGHT-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "4472"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "BRIGHTOAK"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "MERGE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdClientMessage, Grimoire",
+    "Messages": "[Ultimate] Rank 10 tiga faction beres. Merge StoneCrusher di gaiazor manual (Earth Song Token + Shaman Armor).",
+    "IsWarning": false
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdReturn, Grimoire"
+   }
+  ]
+ },
+ "Skills": {
+  "$type": "System.Collections.Generic.List`1[[Grimoire.Game.Data.Skill, Grimoire]], mscorlib",
+  "$values": []
+ },
+ "Quests": {
+  "$type": "System.Collections.Generic.List`1[[Grimoire.Game.Data.Quest, Grimoire]], mscorlib",
+  "$values": []
+ },
+ "Author": "Mas Mus (ultimate fresh F2P)",
+ "Description": "Fase 5 StoneCrusher: rep Arcangrove 794-801, Mythsong beehive 4829, Brightoak 4472, beli Shaman Armor dan Earth Song Token, merge manual.",
+ "Boosts": {
+  "$type": "System.Collections.Generic.List`1[[Grimoire.Game.Data.InventoryItem, Grimoire]], mscorlib",
+  "$values": []
+ },
+ "Drops": {
+  "$type": "System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib",
+  "$values": [
+   "Shaman Armor",
+   "Earth's Song Token",
+   "StoneCrusher"
+  ]
+ },
+ "Server": {
+  "$type": "Grimoire.Game.Data.Server, Grimoire",
+  "sName": "Artix",
+  "iPort": 5588,
+  "sIP": "socket.aq.com"
+ },
+ "SkillDelay": 500,
+ "ExitCombatBeforeRest": true,
+ "ExitCombatBeforeQuest": true,
+ "EnablePickup": true,
+ "EnableRejection": true,
+ "AutoRelogin": true,
+ "RelogDelay": 5000,
+ "BotDelay": 200,
+ "SkipDelayIndexIf": true,
+ "InfiniteAttackRange": true,
+ "SkipCutscenes": true,
+ "WalkSpeed": 20,
+ "RestMp": 40,
+ "RestHp": 40,
+ "RestartUponDeath": true,
+ "Items": {
+  "$type": "System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib",
+  "$values": []
+ },
+ "AFK": true
+}

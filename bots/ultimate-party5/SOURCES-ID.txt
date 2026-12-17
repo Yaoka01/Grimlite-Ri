@@ -1,0 +1,41 @@
+RESOURCE YANG DIPAKAI PER BAGIAN
+=================================
+
+Riset urutan progres dan koreksi daftar AI Google:
+- Wiki AQW aqwwiki.wikidot.com (oracle, blade-of-awe-faction,
+  awethur-s-accoutrements, shadow-blade-of-despair, blood-sorceress,
+  thief-of-hearts-quests, gravelyn-s-quests, icewing,
+  mirror-drakath-s-quests, stonecrusher-merge, archpaladin-0-ac,
+  scroll-of-enrage, burning-blade-of-abezeth, lightcaster-class,
+  parallel-chaos-amulet, boosted-items-sorted-by-boost)
+- Design Notes resmi aq.com (Dragon of Time, Legion Revenant, Frostval)
+- Guide komunitas yang ditandai sebagai guide (AQWG Exalted Apotheosis,
+  AQW Hub Arcana Invoker / ArchFiend / Forge)
+
+Verifikasi ID quest:
+- Koleksi lokal ~/workspace/grimlite-ri/bots (LOO 1-10: 7156-7165)
+  dan file Lord of Order v2 pengguna.
+- Daftar Quest ID publik aqwworld.com, epicalyx.org,
+  aqw-information.blogspot.com (bukan sumber resmi).
+- File .gbot referensi unduhan di ~/workspace/gbot-reference
+  (koleksi https://someonlyclub.pages.dev/aqw/collection/,
+  lisensi tidak dinyatakan, referensi pribadi, TIDAK didistribusikan ulang;
+  yang dipakai hanya data fakta ID quest/map/cell/item, alur script
+  paket ini ditulis sendiri):
+  * Akino-Weeb_Blade_of_Awe_Grimlite_Rev_v.1.1.gbot -> 2933-2937, map/cell
+  * Arts_Scarlet_Sorceress.gbot -> story 5298-5332, 6236, map/cell/mob
+  * Ganku_-_ArchPaladin_Class_Non-Member.gbot -> 5463-5470, farm item
+  * AnderSkrrtt_StoneCrusherNoReq_fixed_1.gbot -> 794-801, 4829, 4472,
+    shop 214/186
+  * Bluu_Icestormarena_Aggromon_FastestEXP.gbot,
+    Arts_Level100_Provoke_Bot.gbot, Weeb_EXP_Bot_REV_ONLY.gbot
+    -> icestormarena cell r3c/r4
+
+Parser validasi:
+- ~/workspace/grimlite-ri-windows, crate grimlite_bot, contoh parse_gbot
+  (kompatibilitas 206 tipe command Grimoire/Li/Rev/Ri).
+
+ID yang SENGAJA tidak dipakai karena belum terverifikasi / salah:
+- shadowbattleon 9424-9426 (belum terverifikasi packet)
+- shadowbattleon 9421/9422/9423 terverifikasi packet tryQuestComplete pengguna 2026-12-18
+- river 2140-2142 dan Scarlet 5222 (salah menurut daftar publik)

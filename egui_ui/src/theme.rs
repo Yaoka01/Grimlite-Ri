@@ -1136,6 +1136,20 @@ pub fn player_telemetry(ui: &mut Ui, snap: &grimlite_bot::state::PlayerSnapshot)
         });
     });
 
+    if !snap.class_name.is_empty() {
+        ui.add_space(2.0);
+        let class_line = if snap.class_points > 0 {
+            format!("{} · {} CP", snap.class_name, snap.class_points)
+        } else {
+            snap.class_name.clone()
+        };
+        ui.label(
+            RichText::new(class_line)
+                .small()
+                .color(Palette::TEXT_MUTED),
+        );
+    }
+
     ui.add_space(4.0);
     let hp_frac = if snap.max_hp > 0 {
         snap.hp as f32 / snap.max_hp as f32
@@ -1163,6 +1177,25 @@ pub fn player_telemetry(ui: &mut Ui, snap: &grimlite_bot::state::PlayerSnapshot)
         mp_frac,
         Color32::from_rgb(38, 108, 206),
     );
+
+    ui.add_space(3.0);
+    if snap.exp_to_level > 0 {
+        let exp_frac = snap.exp as f32 / snap.exp_to_level as f32;
+        stat_bar(
+            ui,
+            "EXP",
+            &format!(
+                "{} / {} ({:.1}%)",
+                snap.exp,
+                snap.exp_to_level,
+                exp_frac.clamp(0.0, 1.0) * 100.0
+            ),
+            exp_frac,
+            Color32::from_rgb(46, 160, 84),
+        );
+    } else {
+        stat_bar(ui, "EXP", "menunggu data server", 0.0, Color32::from_rgb(46, 160, 84));
+    }
 
     if !snap.target_name.is_empty() {
         ui.add_space(4.0);

@@ -1,0 +1,703 @@
+{
+ "$type": "Grimoire.Botting.Configuration, Grimoire",
+ "Commands": {
+  "$type": "System.Collections.Generic.List`1[[Grimoire.Botting.IBotCommand, Grimoire]], mscorlib",
+  "$values": [
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdBlank3, Grimoire",
+    "Text": "=== SETTINGS - isi placeholder di bawah ini ===",
+    "Alpha": 255,
+    "R": 220,
+    "G": 220,
+    "B": 220
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdSetVar, Grimoire",
+    "Tag": "Misc",
+    "Text": "Set Temporary Variable",
+    "Value1": "Room No.",
+    "Value2": "1e99"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdSetVar, Grimoire",
+    "Tag": "Misc",
+    "Text": "Set Temporary Variable",
+    "Value1": "PlayerClass1",
+    "Value2": "Type Farming Class Here"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdSetVar, Grimoire",
+    "Tag": "Misc",
+    "Text": "Set Temporary Variable",
+    "Value1": "PlayerClass2",
+    "Value2": "Type Soloing Class Here"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdBlank3, Grimoire",
+    "Text": "PlayerClass1 = class farming AoE, PlayerClass2 = class soloing. Room No. = nomor room privat.",
+    "Alpha": 255,
+    "R": 220,
+    "G": 220,
+    "B": 220
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "START"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Item.CmdEquip, Grimoire",
+    "ItemName": "[PlayerClass2]",
+    "Safe": true
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdInInventory, Grimoire",
+    "Tag": "",
+    "Text": "CmdInInventory",
+    "Value1": "Blade of Awe",
+    "Value2": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "BOA-2933"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdInInventory, Grimoire",
+    "Tag": "",
+    "Text": "CmdInInventory",
+    "Value1": "Legendary Stonewrit",
+    "Value2": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "BOA-2933-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotInProgress, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotInProgress",
+    "Value1": "2933",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "2933"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "j6",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "j6",
+    "Room": "[Room No.]",
+    "Cell": "R4",
+    "Pad": "Left"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "R4",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "R4",
+    "Pad": "Left"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "BOA-2933-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "2933",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "BOA-2933-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "2933"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1500
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "BOA-2933-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "BOA-2934"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdInInventory, Grimoire",
+    "Tag": "",
+    "Text": "CmdInInventory",
+    "Value1": "Legendary Handle",
+    "Value2": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "BOA-2934-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotInProgress, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotInProgress",
+    "Value1": "2934",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "2934"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "gilead",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "gilead",
+    "Room": "[Room No.]",
+    "Cell": "r3",
+    "Pad": "Right"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "r3",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "r3",
+    "Pad": "Right"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "BOA-2934-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "2934",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "BOA-2934-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "2934"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1500
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "BOA-2934-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "BOA-2935"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdInInventory, Grimoire",
+    "Tag": "",
+    "Text": "CmdInInventory",
+    "Value1": "Legendary Hilt",
+    "Value2": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "BOA-2935-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotInProgress, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotInProgress",
+    "Value1": "2935",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "2935"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "castleundead",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "castleundead",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "Enter",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "BOA-2935-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "2935",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "BOA-2935-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "2935"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1500
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "BOA-2935-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "BOA-2936"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdInInventory, Grimoire",
+    "Tag": "",
+    "Text": "CmdInInventory",
+    "Value1": "Legendary Blade",
+    "Value2": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "BOA-2936-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotInProgress, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotInProgress",
+    "Value1": "2936",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "2936"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "hydra",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "hydra",
+    "Room": "[Room No.]",
+    "Cell": "Boss",
+    "Pad": "Left"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "Boss",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "Boss",
+    "Pad": "Left"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "BOA-2936-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "2936",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "BOA-2936-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "2936"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1500
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "BOA-2936-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "BOA-2937"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdInInventory, Grimoire",
+    "Tag": "",
+    "Text": "CmdInInventory",
+    "Value1": "Legendary Runes",
+    "Value2": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "BOA-2937-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotInProgress, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotInProgress",
+    "Value1": "2937",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "2937"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "escherion",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "escherion",
+    "Room": "[Room No.]",
+    "Cell": "Boss",
+    "Pad": "Left"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "Boss",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "Boss",
+    "Pad": "Left"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "BOA-2937-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotCompleted",
+    "Value1": "2937",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "BOA-2937-KILL"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "2937"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1500
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "BOA-2937-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdClientMessage, Grimoire",
+    "Messages": "[Ultimate] Lima bahan Blade of Awe terkumpul. Merge di museum (Valencia) manual, lalu rank 6 untuk Mana/Health Vamp.",
+    "IsWarning": false
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdReturn, Grimoire"
+   }
+  ]
+ },
+ "Skills": {
+  "$type": "System.Collections.Generic.List`1[[Grimoire.Game.Data.Skill, Grimoire]], mscorlib",
+  "$values": []
+ },
+ "Quests": {
+  "$type": "System.Collections.Generic.List`1[[Grimoire.Game.Data.Quest, Grimoire]], mscorlib",
+  "$values": []
+ },
+ "Author": "Mas Mus (ultimate fresh F2P)",
+ "Description": "Fase 2 Blade of Awe quest 2933-2937. Merge dan rank Awe manual di museum.",
+ "Boosts": {
+  "$type": "System.Collections.Generic.List`1[[Grimoire.Game.Data.InventoryItem, Grimoire]], mscorlib",
+  "$values": []
+ },
+ "Drops": {
+  "$type": "System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib",
+  "$values": [
+   "Legendary Stonewrit",
+   "Legendary Handle",
+   "Legendary Hilt",
+   "Legendary Blade",
+   "Legendary Runes",
+   "Blade of Awe"
+  ]
+ },
+ "Server": {
+  "$type": "Grimoire.Game.Data.Server, Grimoire",
+  "sName": "Artix",
+  "iPort": 5588,
+  "sIP": "socket.aq.com"
+ },
+ "SkillDelay": 500,
+ "ExitCombatBeforeRest": true,
+ "ExitCombatBeforeQuest": true,
+ "EnablePickup": true,
+ "EnableRejection": true,
+ "AutoRelogin": true,
+ "RelogDelay": 5000,
+ "BotDelay": 200,
+ "SkipDelayIndexIf": true,
+ "InfiniteAttackRange": true,
+ "SkipCutscenes": true,
+ "WalkSpeed": 20,
+ "RestMp": 40,
+ "RestHp": 40,
+ "RestartUponDeath": true,
+ "Items": {
+  "$type": "System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib",
+  "$values": []
+ },
+ "AFK": true
+}

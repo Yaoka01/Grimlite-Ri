@@ -18,6 +18,14 @@ pub struct PlayerSnapshot {
     pub mp: i32,
     pub max_mp: i32,
     pub level: i32,
+    /// Current EXP toward the next level (`intExp`), 0 until the server sends it.
+    pub exp: i64,
+    /// EXP required for the next level (`intExpToLevel`), 0 when unknown/max level.
+    pub exp_to_level: i64,
+    /// Equipped class name (`strClassName`), empty until known.
+    pub class_name: String,
+    /// Class points of the equipped class (`intCP`), 0 until known.
+    pub class_points: i64,
     pub gold: i64,
     pub map: String,
     pub cell: String,
@@ -47,6 +55,10 @@ pub struct SimpleItem {
     pub category: String,
     pub is_ac: bool,
     pub equipped: bool,
+    /// Enhancement level from the server (`EnhLvl`), 0 when none/unknown.
+    pub enh_level: i32,
+    /// Enhancement name when the server sends one (`sEnhName`), empty otherwise.
+    pub enh_name: String,
 }
 
 #[derive(Clone, Debug)]
@@ -156,6 +168,25 @@ impl GameState {
 
     pub fn bank_list(&self) -> Vec<SimpleItem> {
         self.bank.read().clone()
+    }
+
+    /// Currently equipped items, one per slot group, in display order
+    /// (class, weapon, armor, helm, cape, pet, amulet, ground).
+    pub fn equipped_gear(&self) -> Vec<SimpleItem> {
+        const ORDER: [&str; 8] = [
+            "class", "weapon", "armor", "helm", "cape", "pet", "amulet", "ground",
+        ];
+        let inv = self.inventory.read();
+        let mut gear: Vec<SimpleItem> = Vec::new();
+        for slot in ORDER {
+            if let Some(item) = inv
+                .iter()
+                .find(|i| i.equipped && equip_slot_group(&i.category) == slot)
+            {
+                gear.push(item.clone());
+            }
+        }
+        gear
     }
 
     pub fn quest_list(&self) -> Vec<QuestInfo> {
@@ -378,6 +409,7 @@ impl StatePacketInterceptor {
                             if let Some(pad) = uo.get("strPad").and_then(|s| s.as_str()) {
                                 p.pad = pad.to_string();
                             }
+                            apply_exp_class_fields(&mut p, uo);
                         }
                     }
                 }
@@ -475,6 +507,7 @@ impl StatePacketInterceptor {
                     if let Some(pad) = obj.get("strPad").and_then(|s| s.as_str()) {
                         p.pad = pad.to_string();
                     }
+                    apply_exp_class_fields(&mut p, obj);
                 }
             }
             "sAct" => {
@@ -527,6 +560,7 @@ impl StatePacketInterceptor {
                     if let Some(lvl) = json_i64(sta.get("intLevel")) {
                         p.level = lvl as i32;
                     }
+                    apply_exp_class_fields(&mut p, sta);
                     if let Some(tha) = sta.get("$tha").and_then(|v| {
                         v.as_f64()
                             .or_else(|| v.as_str().and_then(|s| s.parse::<f64>().ok()))
@@ -569,6 +603,7 @@ impl StatePacketInterceptor {
                         if let Some(gold) = json_i64(data.get("intGold")) {
                             p.gold = gold;
                         }
+                        apply_exp_class_fields(&mut p, data);
                         drop(p);
                         if let Some(eqp) = data.get("eqp").and_then(|e| e.as_object()) {
                             let mut eq_set = self.state.equipped_ids.write();
@@ -734,6 +769,8 @@ impl StatePacketInterceptor {
                                 is_ac: json_bool(item.get("bCoins")),
                                 equipped: json_bool(item.get("bEquip"))
                                     || json_bool(item.get("bEquipped")),
+                                enh_level: enh_level_of(item),
+                                enh_name: enh_name_of(item),
                             });
                             si.qty = final_qty;
                             target.push(si);
@@ -1031,10 +1068,19 @@ impl StatePacketInterceptor {
                                 category,
                                 is_ac,
                                 equipped: false,
+                                enh_level: enh_level_of(o),
+                                enh_name: enh_name_of(o),
                             });
                         }
                     }
                 }
+            }
+            "levelUp" => {
+                let mut p = self.state.player.write();
+                if let Some(lvl) = json_i64(o.get("intLevel")) {
+                    p.level = lvl as i32;
+                }
+                apply_exp_class_fields(&mut p, o);
             }
             "ct" => {
                 // Update player HP/MP from combat ticks
@@ -1171,6 +1217,46 @@ impl StatePacketInterceptor {
     }
 }
 
+/// Enhancement level from an AQW item object. The server field is `EnhLvl`;
+/// accept the long spellings too so a rename does not silently blank the panel.
+fn enh_level_of(v: &serde_json::Value) -> i32 {
+    json_i64(v.get("EnhLvl"))
+        .or_else(|| json_i64(v.get("iEnhLvl")))
+        .or_else(|| json_i64(v.get("EnhLevel")))
+        .unwrap_or(0) as i32
+}
+
+/// Enhancement name when the server sends one; empty otherwise (never invented).
+fn enh_name_of(v: &serde_json::Value) -> String {
+    v.get("sEnhName")
+        .or_else(|| v.get("strEnhName"))
+        .and_then(|x| x.as_str())
+        .unwrap_or("")
+        .trim()
+        .to_string()
+}
+
+/// Applies EXP/class fields from any AQW player object (`uoBranch`, `uotls`,
+/// `initUserData(s)` data, `stu` sta) onto the snapshot. Only fields actually
+/// present are written, so partial packets never blank known values.
+fn apply_exp_class_fields(p: &mut PlayerSnapshot, obj: &serde_json::Value) {
+    if let Some(exp) = json_i64(obj.get("intExp")) {
+        p.exp = exp;
+    }
+    if let Some(to_level) = json_i64(obj.get("intExpToLevel")) {
+        p.exp_to_level = to_level;
+    }
+    if let Some(cp) = json_i64(obj.get("intCP")).or_else(|| json_i64(obj.get("intClassPoints"))) {
+        p.class_points = cp;
+    }
+    if let Some(class) = obj.get("strClassName").and_then(|c| c.as_str()) {
+        let class = class.trim();
+        if !class.is_empty() && !class.eq_ignore_ascii_case("null") {
+            p.class_name = class.to_string();
+        }
+    }
+}
+
 fn json_i64(v: Option<&serde_json::Value>) -> Option<i64> {
     match v? {
         serde_json::Value::Number(n) => n.as_i64(),
@@ -1223,6 +1309,8 @@ pub fn parse_simple_item(v: &serde_json::Value) -> Option<SimpleItem> {
         category,
         is_ac,
         equipped,
+        enh_level: enh_level_of(v),
+        enh_name: enh_name_of(v),
     })
 }
 
@@ -1274,5 +1362,49 @@ mod tests {
         );
         interceptor.intercept(&mut abs_msg, false);
         assert_eq!(state.inventory_list()[0].qty, 8);
+    }
+
+    #[test]
+    fn parses_exp_class_and_equipped_gear() {
+        let state = Arc::new(GameState::default());
+        let logs = Arc::new(LogBuffer::default());
+        let interceptor = StatePacketInterceptor::new(state.clone(), logs);
+
+        let mut login = MessageInfo::new("%xt%loginResponse%-1%true%777%Tester%");
+        interceptor.intercept(&mut login, false);
+
+        let mut init = MessageInfo::new(
+            r#"{"t":"xt","b":{"r":-1,"o":{"cmd":"initUserData","uid":777,"data":{"strUsername":"Tester","intLevel":50,"intExp":123456,"intExpToLevel":200000,"strClassName":"Scarlet Sorceress","intCP":42000,"intGold":999}}}}"#,
+        );
+        interceptor.intercept(&mut init, false);
+        let snap = state.snapshot();
+        assert_eq!(snap.exp, 123456);
+        assert_eq!(snap.exp_to_level, 200000);
+        assert_eq!(snap.class_name, "Scarlet Sorceress");
+        assert_eq!(snap.class_points, 42000);
+
+        // Partial packet must not blank known EXP/class.
+        let mut stu = MessageInfo::new(
+            r#"{"t":"xt","b":{"r":-1,"o":{"cmd":"stu","sta":{"intGold":1000,"intLevel":50}}}}"#,
+        );
+        interceptor.intercept(&mut stu, false);
+        assert_eq!(state.snapshot().exp, 123456);
+        assert_eq!(state.snapshot().class_name, "Scarlet Sorceress");
+
+        let mut inv = MessageInfo::new(
+            r#"{"t":"xt","b":{"r":-1,"o":{"cmd":"loadInventoryBig","items":[
+                {"ItemID":1,"sName":"Scarlet Sorceress","sType":"Class","bEquip":1,"EnhLvl":50},
+                {"ItemID":2,"sName":"Burning Blade","sType":"Sword","bEquip":1,"EnhLvl":100,"sEnhName":"Valiance"},
+                {"ItemID":3,"sName":"Plain Cape","sType":"Cape","bEquip":0},
+                {"ItemID":4,"sName":"Cool Pet","sType":"Pet","bEquip":1}
+            ]}}}"#,
+        );
+        interceptor.intercept(&mut inv, false);
+        let gear = state.equipped_gear();
+        let names: Vec<&str> = gear.iter().map(|i| i.name.as_str()).collect();
+        assert_eq!(names, ["Scarlet Sorceress", "Burning Blade", "Cool Pet"]);
+        assert_eq!(gear[1].enh_level, 100);
+        assert_eq!(gear[1].enh_name, "Valiance");
+        assert_eq!(gear[2].enh_level, 0);
     }
 }
