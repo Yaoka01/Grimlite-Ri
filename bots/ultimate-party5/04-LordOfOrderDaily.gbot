@@ -1,0 +1,538 @@
+{
+ "$type": "Grimoire.Botting.Configuration, Grimoire",
+ "Commands": {
+  "$type": "System.Collections.Generic.List`1[[Grimoire.Botting.IBotCommand, Grimoire]], mscorlib",
+  "$values": [
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdBlank3, Grimoire",
+    "Text": "=== SETTINGS - isi placeholder di bawah ini ===",
+    "Alpha": 255,
+    "R": 220,
+    "G": 220,
+    "B": 220
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdSetVar, Grimoire",
+    "Tag": "Misc",
+    "Text": "Set Temporary Variable",
+    "Value1": "Room No.",
+    "Value2": "1e99"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdSetVar, Grimoire",
+    "Tag": "Misc",
+    "Text": "Set Temporary Variable",
+    "Value1": "PlayerClass1",
+    "Value2": "Type Farming Class Here"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdSetVar, Grimoire",
+    "Tag": "Misc",
+    "Text": "Set Temporary Variable",
+    "Value1": "PlayerClass2",
+    "Value2": "Type Soloing Class Here"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdBlank3, Grimoire",
+    "Text": "PlayerClass1 = class farming AoE, PlayerClass2 = class soloing. Room No. = nomor room privat.",
+    "Alpha": 255,
+    "R": 220,
+    "G": 220,
+    "B": 220
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "START"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdBlank3, Grimoire",
+    "Text": "Daily Lord of Order 7156-7165, mulai level 50, minimum 10 hari. Tidak bisa dipercepat.",
+    "Alpha": 255,
+    "R": 220,
+    "G": 220,
+    "B": 220
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdLevelLessThan, Grimoire",
+    "Tag": "",
+    "Text": "CmdLevelLessThan",
+    "Value1": "50",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "BELUM"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdInInventory, Grimoire",
+    "Tag": "",
+    "Text": "CmdInInventory",
+    "Value1": "Lord of Order",
+    "Value2": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "7156",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "LOO-7156"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "7157",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "LOO-7157"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "7158",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "LOO-7158"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "7159",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "LOO-7159"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "7160",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "LOO-7160"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "7161",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "LOO-7161"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "7162",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "LOO-7162"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "7163",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "LOO-7163"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "7164",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "LOO-7164"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestAvailable",
+    "Value1": "7165",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "LOO-7165"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdClientMessage, Grimoire",
+    "Messages": "[Ultimate] Tidak ada daily Lord of Order tersedia hari ini (sudah dikerjakan / menunggu reset).",
+    "IsWarning": false
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "LOO-7156"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "7156"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdClientMessage, Grimoire",
+    "Messages": "[Ultimate] Daily Lord of Order quest 7156 diterima. Jalankan script LOO bawaan Grimlite untuk quest hari ini, atau selesaikan manual.",
+    "IsWarning": false
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestCompleted",
+    "Value1": "7156",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "7156"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "LOO-7157"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "7157"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdClientMessage, Grimoire",
+    "Messages": "[Ultimate] Daily Lord of Order quest 7157 diterima. Jalankan script LOO bawaan Grimlite untuk quest hari ini, atau selesaikan manual.",
+    "IsWarning": false
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestCompleted",
+    "Value1": "7157",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "7157"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "LOO-7158"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "7158"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdClientMessage, Grimoire",
+    "Messages": "[Ultimate] Daily Lord of Order quest 7158 diterima. Jalankan script LOO bawaan Grimlite untuk quest hari ini, atau selesaikan manual.",
+    "IsWarning": false
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestCompleted",
+    "Value1": "7158",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "7158"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "LOO-7159"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "7159"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdClientMessage, Grimoire",
+    "Messages": "[Ultimate] Daily Lord of Order quest 7159 diterima. Jalankan script LOO bawaan Grimlite untuk quest hari ini, atau selesaikan manual.",
+    "IsWarning": false
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestCompleted",
+    "Value1": "7159",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "7159"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "LOO-7160"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "7160"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdClientMessage, Grimoire",
+    "Messages": "[Ultimate] Daily Lord of Order quest 7160 diterima. Jalankan script LOO bawaan Grimlite untuk quest hari ini, atau selesaikan manual.",
+    "IsWarning": false
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestCompleted",
+    "Value1": "7160",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "7160"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "LOO-7161"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "7161"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdClientMessage, Grimoire",
+    "Messages": "[Ultimate] Daily Lord of Order quest 7161 diterima. Jalankan script LOO bawaan Grimlite untuk quest hari ini, atau selesaikan manual.",
+    "IsWarning": false
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestCompleted",
+    "Value1": "7161",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "7161"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "LOO-7162"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "7162"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdClientMessage, Grimoire",
+    "Messages": "[Ultimate] Daily Lord of Order quest 7162 diterima. Jalankan script LOO bawaan Grimlite untuk quest hari ini, atau selesaikan manual.",
+    "IsWarning": false
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestCompleted",
+    "Value1": "7162",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "7162"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "LOO-7163"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "7163"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdClientMessage, Grimoire",
+    "Messages": "[Ultimate] Daily Lord of Order quest 7163 diterima. Jalankan script LOO bawaan Grimlite untuk quest hari ini, atau selesaikan manual.",
+    "IsWarning": false
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestCompleted",
+    "Value1": "7163",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "7163"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "LOO-7164"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "7164"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdClientMessage, Grimoire",
+    "Messages": "[Ultimate] Daily Lord of Order quest 7164 diterima. Jalankan script LOO bawaan Grimlite untuk quest hari ini, atau selesaikan manual.",
+    "IsWarning": false
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestCompleted",
+    "Value1": "7164",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "7164"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "LOO-7165"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "7165"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdClientMessage, Grimoire",
+    "Messages": "[Ultimate] Daily Lord of Order quest 7165 diterima. Jalankan script LOO bawaan Grimlite untuk quest hari ini, atau selesaikan manual.",
+    "IsWarning": false
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestCompleted, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestCompleted",
+    "Value1": "7165",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "7165"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "BELUM"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdClientMessage, Grimoire",
+    "Messages": "[Ultimate] Daily Lord of Order mulai level 50.",
+    "IsWarning": false
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdReturn, Grimoire"
+   }
+  ]
+ },
+ "Skills": {
+  "$type": "System.Collections.Generic.List`1[[Grimoire.Game.Data.Skill, Grimoire]], mscorlib",
+  "$values": []
+ },
+ "Quests": {
+  "$type": "System.Collections.Generic.List`1[[Grimoire.Game.Data.Quest, Grimoire]], mscorlib",
+  "$values": []
+ },
+ "Author": "Mas Mus (ultimate fresh F2P)",
+ "Description": "Fase 4 daily Lord of Order 7156-7165. Accept quest hari ini; pengerjaan quest memakai script LOO bawaan/manual.",
+ "Boosts": {
+  "$type": "System.Collections.Generic.List`1[[Grimoire.Game.Data.InventoryItem, Grimoire]], mscorlib",
+  "$values": []
+ },
+ "Drops": {
+  "$type": "System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib",
+  "$values": []
+ },
+ "Server": {
+  "$type": "Grimoire.Game.Data.Server, Grimoire",
+  "sName": "Artix",
+  "iPort": 5588,
+  "sIP": "socket.aq.com"
+ },
+ "SkillDelay": 500,
+ "ExitCombatBeforeRest": true,
+ "ExitCombatBeforeQuest": true,
+ "EnablePickup": true,
+ "EnableRejection": true,
+ "AutoRelogin": true,
+ "RelogDelay": 5000,
+ "BotDelay": 200,
+ "SkipDelayIndexIf": true,
+ "InfiniteAttackRange": true,
+ "SkipCutscenes": true,
+ "WalkSpeed": 20,
+ "RestMp": 40,
+ "RestHp": 40,
+ "RestartUponDeath": true,
+ "Items": {
+  "$type": "System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib",
+  "$values": []
+ },
+ "AFK": true
+}

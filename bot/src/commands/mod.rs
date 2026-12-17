@@ -148,6 +148,12 @@ pub fn handle_drops(bot: &Bot, config: &BotConfig) {
     }
     let room_id = bot.state.room_id();
     for drop in bot.state.drop_list() {
+        // Blank-named drops (seen as "blank item" stuck in shadowbattleon)
+        // must never be picked up/rejected in a loop.
+        if drop.name.trim().is_empty() {
+            bot.state.remove_drop(drop.id);
+            continue;
+        }
         let in_whitelist = config
             .drops
             .iter()

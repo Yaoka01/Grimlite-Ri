@@ -1,0 +1,318 @@
+{
+  "$type": "Grimoire.Botting.Configuration, Grimoire",
+  "Commands": {
+    "$type": "System.Collections.Generic.List`1[[Grimoire.Botting.IBotCommand, Grimoire]], mscorlib",
+    "$values": [
+      {
+        "$type": "Grimoire.Botting.Commands.Misc.CmdBlank3, Grimoire",
+        "Text": "=== SETTINGS - isi placeholder di bawah ini ===",
+        "Alpha": 255,
+        "R": 220,
+        "G": 220,
+        "B": 220
+      },
+      {
+        "$type": "Grimoire.Botting.Commands.Misc.CmdSetVar, Grimoire",
+        "Tag": "Misc",
+        "Text": "Set Temporary Variable",
+        "Value1": "Room No.",
+        "Value2": "1e99"
+      },
+      {
+        "$type": "Grimoire.Botting.Commands.Misc.CmdSetVar, Grimoire",
+        "Tag": "Misc",
+        "Text": "Set Temporary Variable",
+        "Value1": "PlayerClass1",
+        "Value2": "Type Farming Class Here"
+      },
+      {
+        "$type": "Grimoire.Botting.Commands.Misc.CmdSetVar, Grimoire",
+        "Tag": "Misc",
+        "Text": "Set Temporary Variable",
+        "Value1": "PlayerClass2",
+        "Value2": "Type Soloing Class Here"
+      },
+      {
+        "$type": "Grimoire.Botting.Commands.Misc.CmdBlank3, Grimoire",
+        "Text": "PlayerClass1 = class farming AoE, PlayerClass2 = class soloing. Room No. = nomor room privat.",
+        "Alpha": 255,
+        "R": 220,
+        "G": 220,
+        "B": 220
+      },
+      {
+        "$type": "Grimoire.Botting.Commands.Misc.CmdBlank3, Grimoire",
+        "Text": "ULTIMATE fresh F2P: menjalankan fase 01-08 berurutan lewat CmdLoadBot. Semua file fase harus satu folder dengan file ini.",
+        "Alpha": 255,
+        "R": 220,
+        "G": 220,
+        "B": 220
+      },
+      {
+        "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+        "Name": "START"
+      },
+      {
+        "$type": "Grimoire.Botting.Commands.Misc.CmdClientMessage, Grimoire",
+        "Messages": "[Ultimate] Mulai progres fresh F2P. Daily Lord of Order dan timer ultra tidak bisa dipercepat.",
+        "IsWarning": false
+      },
+      {
+        "$type": "Grimoire.Botting.Commands.Misc.CmdClientMessage, Grimoire",
+        "Messages": "[Ultimate] Fase: Leveling",
+        "IsWarning": false
+      },
+      {
+        "$type": "GrimliteRi.Botting.Commands.Misc.CmdPartySync, GrimliteRi",
+        "Group": "ultimate",
+        "Barrier": "sebelum-fase-01",
+        "PartySize": 5,
+        "RequireSameMapCell": false,
+        "TimeoutSeconds": 1800
+      },
+      {
+        "$type": "GrimliteRi.Botting.Commands.Item.CmdAutoBank, GrimliteRi",
+        "Items": "Oracle, Blood Sorceress, Scarlet Sorceress, Shadow Blade of Despair, Awethur's Accoutrements",
+        "BagCapacity": 60
+      },
+      {
+        "$type": "Grimoire.Botting.Commands.Misc.CmdLoadBot, Grimoire",
+        "BotFileName": "01-Leveling.gbot",
+        "BotFilePath": "01-Leveling.gbot",
+        "PassDropList": true,
+        "PassSkillPreset": false
+      },
+      {
+        "$type": "Grimoire.Botting.Commands.Misc.CmdClientMessage, Grimoire",
+        "Messages": "[Ultimate] Fase: Blade of Awe",
+        "IsWarning": false
+      },
+      {
+        "$type": "GrimliteRi.Botting.Commands.Misc.CmdPartySync, GrimliteRi",
+        "Group": "ultimate",
+        "Barrier": "sebelum-fase-02",
+        "PartySize": 5,
+        "RequireSameMapCell": false,
+        "TimeoutSeconds": 1800
+      },
+      {
+        "$type": "GrimliteRi.Botting.Commands.Item.CmdAutoBank, GrimliteRi",
+        "Items": "Blade of Awe, Awethur's Accoutrements",
+        "BagCapacity": 60
+      },
+      {
+        "$type": "Grimoire.Botting.Commands.Misc.CmdLoadBot, Grimoire",
+        "BotFileName": "02-BladeOfAwe.gbot",
+        "BotFilePath": "02-BladeOfAwe.gbot",
+        "PassDropList": true,
+        "PassSkillPreset": false
+      },
+      {
+        "$type": "Grimoire.Botting.Commands.Misc.CmdClientMessage, Grimoire",
+        "Messages": "[Ultimate] Fase: Scarlet Sorceress",
+        "IsWarning": false
+      },
+      {
+        "$type": "GrimliteRi.Botting.Commands.Misc.CmdPartySync, GrimliteRi",
+        "Group": "ultimate",
+        "Barrier": "sebelum-fase-03",
+        "PartySize": 5,
+        "RequireSameMapCell": false,
+        "TimeoutSeconds": 1800
+      },
+      {
+        "$type": "GrimliteRi.Botting.Commands.Item.CmdAutoBank, GrimliteRi",
+        "Items": "Blood Sorceress, Scarlet Sorceress",
+        "BagCapacity": 60
+      },
+      {
+        "$type": "Grimoire.Botting.Commands.Misc.CmdLoadBot, Grimoire",
+        "BotFileName": "03-ScarletSorceress.gbot",
+        "BotFilePath": "03-ScarletSorceress.gbot",
+        "PassDropList": true,
+        "PassSkillPreset": false
+      },
+      {
+        "$type": "Grimoire.Botting.Commands.Misc.CmdClientMessage, Grimoire",
+        "Messages": "[Ultimate] Fase: Daily Lord of Order",
+        "IsWarning": false
+      },
+      {
+        "$type": "GrimliteRi.Botting.Commands.Misc.CmdPartySync, GrimliteRi",
+        "Group": "ultimate",
+        "Barrier": "sebelum-fase-04",
+        "PartySize": 5,
+        "RequireSameMapCell": false,
+        "TimeoutSeconds": 1800
+      },
+      {
+        "$type": "GrimliteRi.Botting.Commands.Item.CmdAutoBank, GrimliteRi",
+        "Items": "Lord of Order",
+        "BagCapacity": 60
+      },
+      {
+        "$type": "Grimoire.Botting.Commands.Misc.CmdLoadBot, Grimoire",
+        "BotFileName": "04-LordOfOrderDaily.gbot",
+        "BotFilePath": "04-LordOfOrderDaily.gbot",
+        "PassDropList": true,
+        "PassSkillPreset": false
+      },
+      {
+        "$type": "Grimoire.Botting.Commands.Misc.CmdClientMessage, Grimoire",
+        "Messages": "[Ultimate] Fase: StoneCrusher",
+        "IsWarning": false
+      },
+      {
+        "$type": "GrimliteRi.Botting.Commands.Misc.CmdPartySync, GrimliteRi",
+        "Group": "ultimate",
+        "Barrier": "sebelum-fase-05",
+        "PartySize": 5,
+        "RequireSameMapCell": false,
+        "TimeoutSeconds": 1800
+      },
+      {
+        "$type": "GrimliteRi.Botting.Commands.Item.CmdAutoBank, GrimliteRi",
+        "Items": "StoneCrusher, Shaman Armor, Earth's Song Token",
+        "BagCapacity": 60
+      },
+      {
+        "$type": "Grimoire.Botting.Commands.Misc.CmdLoadBot, Grimoire",
+        "BotFileName": "05-StoneCrusher.gbot",
+        "BotFilePath": "05-StoneCrusher.gbot",
+        "PassDropList": true,
+        "PassSkillPreset": false
+      },
+      {
+        "$type": "Grimoire.Botting.Commands.Misc.CmdClientMessage, Grimoire",
+        "Messages": "[Ultimate] Fase: ArchPaladin",
+        "IsWarning": false
+      },
+      {
+        "$type": "GrimliteRi.Botting.Commands.Misc.CmdPartySync, GrimliteRi",
+        "Group": "ultimate",
+        "Barrier": "sebelum-fase-06",
+        "PartySize": 5,
+        "RequireSameMapCell": false,
+        "TimeoutSeconds": 1800
+      },
+      {
+        "$type": "GrimliteRi.Botting.Commands.Item.CmdAutoBank, GrimliteRi",
+        "Items": "ArchPaladin",
+        "BagCapacity": 60
+      },
+      {
+        "$type": "Grimoire.Botting.Commands.Misc.CmdLoadBot, Grimoire",
+        "BotFileName": "06-ArchPaladin.gbot",
+        "BotFilePath": "06-ArchPaladin.gbot",
+        "PassDropList": true,
+        "PassSkillPreset": false
+      },
+      {
+        "$type": "Grimoire.Botting.Commands.Misc.CmdClientMessage, Grimoire",
+        "Messages": "[Ultimate] Fase: Abezeth dan Apotheosis",
+        "IsWarning": false
+      },
+      {
+        "$type": "GrimliteRi.Botting.Commands.Misc.CmdPartySync, GrimliteRi",
+        "Group": "ultimate",
+        "Barrier": "sebelum-fase-07",
+        "PartySize": 5,
+        "RequireSameMapCell": false,
+        "TimeoutSeconds": 1800
+      },
+      {
+        "$type": "GrimliteRi.Botting.Commands.Item.CmdAutoBank, GrimliteRi",
+        "Items": "Burning Blade of Abezeth, Exalted Apotheosis",
+        "BagCapacity": 60
+      },
+      {
+        "$type": "Grimoire.Botting.Commands.Misc.CmdLoadBot, Grimoire",
+        "BotFileName": "07-AbezethApotheosis.gbot",
+        "BotFilePath": "07-AbezethApotheosis.gbot",
+        "PassDropList": true,
+        "PassSkillPreset": false
+      },
+      {
+        "$type": "Grimoire.Botting.Commands.Misc.CmdClientMessage, Grimoire",
+        "Messages": "[Ultimate] Fase: Endgame timers",
+        "IsWarning": false
+      },
+      {
+        "$type": "GrimliteRi.Botting.Commands.Misc.CmdPartySync, GrimliteRi",
+        "Group": "ultimate",
+        "Barrier": "sebelum-fase-08",
+        "PartySize": 5,
+        "RequireSameMapCell": false,
+        "TimeoutSeconds": 1800
+      },
+      {
+        "$type": "GrimliteRi.Botting.Commands.Item.CmdAutoBank, GrimliteRi",
+        "Items": "Legion Revenant, ArchPaladin, LightCaster, Lord of Order, Void Highlord, Stone Crusher, Dragon of Time, Chaos Avenger, Exalted Apotheosis, Burning Blade of Abezeth, Scroll of Enrage",
+        "BagCapacity": 60
+      },
+      {
+        "$type": "Grimoire.Botting.Commands.Misc.CmdLoadBot, Grimoire",
+        "BotFileName": "08-EndgameTimers.gbot",
+        "BotFilePath": "08-EndgameTimers.gbot",
+        "PassDropList": true,
+        "PassSkillPreset": false
+      },
+      {
+        "$type": "GrimliteRi.Botting.Commands.Misc.CmdPartySync, GrimliteRi",
+        "Group": "ultimate",
+        "Barrier": "selesai-putaran",
+        "PartySize": 5,
+        "RequireSameMapCell": false,
+        "TimeoutSeconds": 1800
+      },
+      {
+        "$type": "Grimoire.Botting.Commands.Misc.CmdStopBotWithMessage, Grimoire",
+        "Message": "Ultimate selesai satu putaran. Ulangi harian untuk daily/weekly, fase yang sudah beres akan dilewati oleh pengondisiannya."
+      }
+    ]
+  },
+  "Skills": {
+    "$type": "System.Collections.Generic.List`1[[Grimoire.Game.Data.Skill, Grimoire]], mscorlib",
+    "$values": []
+  },
+  "Quests": {
+    "$type": "System.Collections.Generic.List`1[[Grimoire.Game.Data.Quest, Grimoire]], mscorlib",
+    "$values": []
+  },
+  "Author": "Mas Mus (ultimate fresh F2P)",
+  "Description": "Master ultimate progres fresh F2P: merantai fase 01-08. Isi placeholder class dan room dulu. Varian party 5 akun: CmdPartySync sebelum tiap fase, 5 tab akun dalam satu aplikasi Grimlite GUI.",
+  "Boosts": {
+    "$type": "System.Collections.Generic.List`1[[Grimoire.Game.Data.InventoryItem, Grimoire]], mscorlib",
+    "$values": []
+  },
+  "Drops": {
+    "$type": "System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib",
+    "$values": []
+  },
+  "Server": {
+    "$type": "Grimoire.Game.Data.Server, Grimoire",
+    "sName": "Artix",
+    "iPort": 5588,
+    "sIP": "socket.aq.com"
+  },
+  "SkillDelay": 500,
+  "ExitCombatBeforeRest": true,
+  "ExitCombatBeforeQuest": true,
+  "EnablePickup": true,
+  "EnableRejection": true,
+  "AutoRelogin": true,
+  "RelogDelay": 5000,
+  "BotDelay": 200,
+  "SkipDelayIndexIf": true,
+  "InfiniteAttackRange": true,
+  "SkipCutscenes": true,
+  "WalkSpeed": 20,
+  "RestMp": 40,
+  "RestHp": 40,
+  "RestartUponDeath": true,
+  "Items": {
+    "$type": "System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib",
+    "$values": []
+  },
+  "AFK": true
+}

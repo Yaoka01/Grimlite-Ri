@@ -1,4 +1,4 @@
-//! Lua API bindings exposed to every Grimlite-Ri plugin (`player`, `options`, `packet`, `flash`, `ui_state`, `storage`, `log`, `sleep`).
+//! Lua API bindings exposed to every Grimlite-Ri plugin (`player`, `party`, `options`, `packet`, `flash`, `ui_state`, `storage`, `log`, `sleep`).
 
 use crate::Bot;
 use crate::host::FlashArg;
@@ -542,7 +542,159 @@ pub(super) fn register_api(
             )?,
         )?;
     }
+    {
+        let b = bot.clone();
+        player.set("bot_pause", lua.create_function(move |_, paused: bool| {
+            b.set_bot_paused(paused); Ok(())
+        })?)?;
+    }
+    {
+        let b = bot.clone();
+        player.set("bot_running", lua.create_function(move |_, ()| Ok(b.runner.is_running()))?)?;
+    }
+    {
+        let b = bot.clone();
+        player.set("bot_paused", lua.create_function(move |_, ()| Ok(b.runner.is_paused()))?)?;
+    }
     g.set("player", player)?;
+
+    // ---- party table: cross-tab party synchronization registry ----
+    // Wraps crate::party (the same in-process registry CmdPartySync and
+    // the GUI Party window use), so plugin logic can be updated by
+    // replacing the .lua file without rebuilding the app. The barrier
+    // itself still blocks inside the script runner via CmdPartySync;
+    // a plugin runs on its own thread and cannot block the runner.
+    {
+        use crate::party::{self, PollOutcome};
+        let party_tbl = lua.create_table()?;
+        {
+            let b = bot.clone();
+            party_tbl.set("register", lua.create_function(move |_, (group, size): (String, Option<usize>)| {
+                let snap = b.player_snapshot();
+                party::register_member(&group, &snap.username, size.unwrap_or(5), &snap.map, &snap.cell, snap.level);
+                Ok(())
+            })?)?;
+        }
+        {
+            let b = bot.clone();
+            party_tbl.set("publish", lua.create_function(move |_, ()| {
+                let snap = b.player_snapshot();
+                party::publish_progress(&snap.username, &snap.map, &snap.cell, b.is_logged_in(), snap.level, snap.hp, snap.mp, snap.gold);
+                Ok(())
+            })?)?;
+        }
+        {
+            let b = bot.clone();
+            party_tbl.set("arrive", lua.create_function(move |_, (group, barrier, size): (String, String, Option<usize>)| {
+                let snap = b.player_snapshot();
+                Ok(party::arrive(&group, &barrier, &snap.username, size.unwrap_or(5), &snap.map, &snap.cell))
+            })?)?;
+        }
+        {
+            let b = bot.clone();
+            party_tbl.set("poll", lua.create_function(move |lua, (group, barrier, generation, same): (String, String, u64, Option<bool>)| {
+                let snap = b.player_snapshot();
+                let out = lua.create_table()?;
+                match party::poll(&group, &barrier, &snap.username, generation, 5, &snap.map, &snap.cell, b.is_logged_in(), same.unwrap_or(false)) {
+                    PollOutcome::Released => { out.set("released", true)?; }
+                    PollOutcome::Waiting { arrived, expected, mismatched } => {
+                        out.set("released", false)?;
+                        out.set("arrived", arrived)?;
+                        out.set("expected", expected)?;
+                        let mm = lua.create_table()?;
+                        for (i, name) in mismatched.iter().enumerate() { mm.set(i + 1, name.clone())?; }
+                        out.set("mismatched", mm)?;
+                    }
+                }
+                Ok(out)
+            })?)?;
+        }
+        party_tbl.set("snapshot", lua.create_function(move |lua, ()| {
+            let groups = lua.create_table()?;
+            for (gi, g) in party::snapshot().iter().enumerate() {
+                let gt = lua.create_table()?;
+                gt.set("name", g.name.clone())?;
+                gt.set("party_size", g.party_size)?;
+                let members = lua.create_table()?;
+                for (mi, m) in g.members.iter().enumerate() {
+                    let mt = lua.create_table()?;
+                    mt.set("name", m.name.clone())?;
+                    mt.set("barrier", m.barrier.clone())?;
+                    mt.set("state", m.state.label())?;
+                    mt.set("map", m.map.clone())?;
+                    mt.set("cell", m.cell.clone())?;
+                    mt.set("level", m.level)?;
+                    mt.set("waiting_secs", m.waiting_secs)?;
+                    mt.set("last_error", m.last_error.clone())?;
+                    members.set(mi + 1, mt)?;
+                }
+                gt.set("members", members)?;
+                let barriers = lua.create_table()?;
+                for (bi, bar) in g.barriers.iter().enumerate() {
+                    let bt = lua.create_table()?;
+                    bt.set("name", bar.name.clone())?;
+                    bt.set("generation", bar.generation)?;
+                    bt.set("arrived", bar.arrived)?;
+                    bt.set("expected", bar.expected)?;
+                    barriers.set(bi + 1, bt)?;
+                }
+                gt.set("barriers", barriers)?;
+                groups.set(gi + 1, gt)?;
+            }
+            Ok(groups)
+        })?)?;
+        {
+            let b = bot.clone();
+            party_tbl.set("lagging", lua.create_function(move |lua, (group, barrier): (String, String)| {
+                let me = b.player_snapshot().username;
+                match party::lagging_member_location(&group, &barrier, &me) {
+                    Some((name, map, cell)) => {
+                        let t = lua.create_table()?;
+                        t.set("name", name)?; t.set("map", map)?; t.set("cell", cell)?;
+                        Ok(mlua::Value::Table(t))
+                    }
+                    None => Ok(mlua::Value::Nil),
+                }
+            })?)?;
+        }
+        party_tbl.set("set_delays", lua.create_function(move |_, (c, r, j): (u64, u64, u64)| {
+            party::set_delays(c, r, j); Ok(())
+        })?)?;
+        party_tbl.set("delays", lua.create_function(move |lua, ()| {
+            let t = lua.create_table()?;
+            t.set("command_ms", party::command_delay_ms())?;
+            t.set("request_ms", party::request_delay_ms())?;
+            t.set("jitter_ms", party::jitter_ms())?;
+            Ok(t)
+        })?)?;
+        party_tbl.set("force_release", lua.create_function(move |_, (group, barrier): (String, String)| {
+            party::force_release(&group, &barrier); Ok(())
+        })?)?;
+        party_tbl.set("reset", lua.create_function(move |_, group: String| {
+            party::reset_group(&group); Ok(())
+        })?)?;
+        {
+            let b = bot.clone();
+            party_tbl.set("withdraw", lua.create_function(move |_, (group, barrier, reason): (String, String, Option<String>)| {
+                party::withdraw(&group, &barrier, &b.player_snapshot().username, reason.as_deref().unwrap_or("plugin withdraw"));
+                Ok(())
+            })?)?;
+        }
+        {
+            let b = bot.clone();
+            party_tbl.set("set_error", lua.create_function(move |_, (group, msg): (String, String)| {
+                party::set_error(&group, &b.player_snapshot().username, &msg); Ok(())
+            })?)?;
+        }
+        {
+            let b = bot.clone();
+            party_tbl.set("is_member", lua.create_function(move |_, ()| {
+                Ok(party::is_member(&b.player_snapshot().username))
+            })?)?;
+        }
+        g.set("party", party_tbl)?;
+    }
+
 
     // ---- options table ----
     let options = lua.create_table()?;
@@ -597,7 +749,7 @@ pub(super) fn register_api(
         options.set(
             "set_low_resource",
             lua.create_function(move |_, enabled: bool| {
-                b.set_low_resource_mode(enabled);
+                b.options.set_low_resource_mode(enabled);
                 Ok(())
             })?,
         )?;
@@ -918,4 +1070,60 @@ mod tests {
 
         let _ = std::fs::remove_file(&storage_path);
     }
+    #[test]
+    fn party_api_five_dummy_vms_help_fresh_first() {
+        // Five dummy tabs, mixed levels from the field report.
+        crate::party::reset_group("ultimate");
+        let src = include_str!("../../../plugins/party_sync.lua");
+        let mut vms = Vec::new();
+        for (name, level) in [("fresh", 20), ("mid", 50), ("a78", 78), ("b78", 78), ("end", 90)] {
+            let bot = Bot::new();
+            {
+                let mut p = bot.state.player.write();
+                p.username = name.into();
+                p.level = level;
+                p.map = if level >= 75 { "icestormarena".into() } else { "shadowbattleon".into() };
+                p.cell = "Enter".into();
+                p.logged_in = true;
+            }
+            let lua = Lua::new();
+            register_api(&lua, bot, "party_sync".into(),
+                Arc::new(AtomicBool::new(true)),
+                Arc::new(RwLock::new(PluginSharedState::default())), None)
+                .expect("register lua api");
+            lua.load(src).exec().expect("load party_sync.lua");
+            vms.push((name, lua));
+        }
+        // Tick 1: everyone registers. Tick 2: decisions from full snapshot.
+        for _ in 0..2 {
+            for (_, lua) in &vms {
+                let tick: mlua::Function = lua.globals().get("on_tick").unwrap();
+                tick.call::<()>(()).expect("on_tick");
+            }
+        }
+        let snap = crate::party::snapshot();
+        let g = snap.iter().find(|g| g.name == "ultimate").expect("group ultimate");
+        assert_eq!(g.members.len(), 5);
+        assert_eq!(g.members.iter().map(|m| m.level).min(), Some(20));
+        // Pure decision in the endgame VM picks fresh (20) over mid (50).
+        let end_lua = &vms[4].1;
+        let picked: String = end_lua.load(
+            "local ms = {} for _,g in ipairs(party.snapshot()) do if g.name=='ultimate' then ms=g.members end end \
+             local t = lagging_member(ms, 'end', 90, 5) \
+             return t and t.name or 'none'").eval().unwrap();
+        assert_eq!(picked, "fresh");
+        // Fresh VM helps nobody; delays were applied by the plugin.
+        let fresh_lua = &vms[0].1;
+        let none: String = fresh_lua.load(
+            "local ms = {} for _,g in ipairs(party.snapshot()) do if g.name=='ultimate' then ms=g.members end end \
+             local t = lagging_member(ms, 'fresh', 20, 5) \
+             return t and t.name or 'none'").eval().unwrap();
+        assert_eq!(none, "none");
+        let cmd_ms: u64 = end_lua.load("return party.delays().command_ms").eval().unwrap();
+        assert_eq!(cmd_ms, 700);
+        let running: bool = end_lua.load("return player.bot_running()").eval().unwrap();
+        assert!(!running);
+        crate::party::reset_group("ultimate");
+    }
+
 }

@@ -8,6 +8,16 @@
 
 mod api;
 
+/// `true` when the real Lua plugin system is compiled in (`lua-plugins` feature).
+pub const ENABLED: bool = true;
+
+/// Runtime kill-switch: `GRIMLITE_DISABLE_PLUGINS=1` (any value except `0`/`false`)
+/// blocks plugin loading even in builds with the `lua-plugins` feature.
+pub fn env_disabled() -> bool {
+    std::env::var("GRIMLITE_DISABLE_PLUGINS")
+        .is_ok_and(|v| !matches!(v.trim().to_ascii_lowercase().as_str(), "" | "0" | "false"))
+}
+
 use crate::Bot;
 use crate::network::capture::{Interceptor, MessageInfo};
 use mlua::{Function, Lua, Table, Value};
@@ -261,6 +271,11 @@ impl PluginManager {
     /// Seeds defaults on first run and auto-loads every `.lua` plugin in `plugins/`
     /// (with their windows initially closed so they are ready under the `Plugins` menu).
     pub fn load_all_installed(&self, bot: Arc<Bot>) {
+        if env_disabled() {
+            bot.logs
+                .push_debug("[Plugins] Disabled via GRIMLITE_DISABLE_PLUGINS");
+            return;
+        }
         Self::seed_default_plugins();
         let dir = Self::plugins_dir();
         let Ok(read) = std::fs::read_dir(&dir) else {
@@ -339,6 +354,9 @@ impl PluginManager {
 
     /// Loads (or reloads) a `.lua` plugin file onto its own worker thread and opens its UI window.
     pub fn load_plugin(&self, bot: Arc<Bot>, path: PathBuf) -> Result<String, String> {
+        if env_disabled() {
+            return Err("Plugins disabled via GRIMLITE_DISABLE_PLUGINS".to_string());
+        }
         self.load_plugin_with_window(bot, path, true)
     }
 

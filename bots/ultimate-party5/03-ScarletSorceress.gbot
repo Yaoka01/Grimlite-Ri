@@ -1,0 +1,2799 @@
+{
+ "$type": "Grimoire.Botting.Configuration, Grimoire",
+ "Commands": {
+  "$type": "System.Collections.Generic.List`1[[Grimoire.Botting.IBotCommand, Grimoire]], mscorlib",
+  "$values": [
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdBlank3, Grimoire",
+    "Text": "=== SETTINGS - isi placeholder di bawah ini ===",
+    "Alpha": 255,
+    "R": 220,
+    "G": 220,
+    "B": 220
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdSetVar, Grimoire",
+    "Tag": "Misc",
+    "Text": "Set Temporary Variable",
+    "Value1": "Room No.",
+    "Value2": "1e99"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdSetVar, Grimoire",
+    "Tag": "Misc",
+    "Text": "Set Temporary Variable",
+    "Value1": "PlayerClass1",
+    "Value2": "Type Farming Class Here"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdSetVar, Grimoire",
+    "Tag": "Misc",
+    "Text": "Set Temporary Variable",
+    "Value1": "PlayerClass2",
+    "Value2": "Type Soloing Class Here"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdBlank3, Grimoire",
+    "Text": "PlayerClass1 = class farming AoE, PlayerClass2 = class soloing. Room No. = nomor room privat.",
+    "Alpha": 255,
+    "R": 220,
+    "G": 220,
+    "B": 220
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "START"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Item.CmdEquip, Grimoire",
+    "ItemName": "[PlayerClass1]",
+    "Safe": true
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdInInventory, Grimoire",
+    "Tag": "",
+    "Text": "CmdInInventory",
+    "Value1": "Scarlet Sorceress",
+    "Value2": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdBlank3, Grimoire",
+    "Text": "Story hedgemaze + towerofmirrors, lalu farm Blood Sorceress, tukar di level 50.",
+    "Alpha": 255,
+    "R": 220,
+    "G": 220,
+    "B": 220
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5298"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5298",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5298-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5298"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "hedgemaze",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "hedgemaze",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "r2a",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "r2a",
+    "Pad": "Bottom"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdKillFor, Grimoire",
+    "Monster": "Knight's Reflection",
+    "ItemName": "Knight's Reflection dispersed",
+    "Quantity": "1"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5298"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5298-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5299"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5299",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5299-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5299"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "hedgemaze",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "hedgemaze",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "r19",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "r19",
+    "Pad": "Left"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdKillFor, Grimoire",
+    "Monster": "Mirrored Shard",
+    "ItemName": "Mirror Shard Slain",
+    "Quantity": "4"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdKillFor, Grimoire",
+    "Monster": "Hedge Goblin",
+    "ItemName": "Hedge Goblin Slain",
+    "Quantity": "4"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdKillFor, Grimoire",
+    "Monster": "Minotaur",
+    "ItemName": "Minotaur Slain",
+    "Quantity": "3"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5299"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5299-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5300"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5300",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5300-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5300"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "hedgemaze",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "hedgemaze",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "r10a",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "r10a",
+    "Pad": "Right"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdKillFor, Grimoire",
+    "Monster": "Knight's Reflection",
+    "ItemName": "Knights \"Questioned\"",
+    "Quantity": "5"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5300"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5300-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5301"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5301",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5301-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5301"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "hedgemaze",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "hedgemaze",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5301"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5301-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5302"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5302",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5302-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5302"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "hedgemaze",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "hedgemaze",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "r22",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "r22",
+    "Pad": "Right"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdKillFor, Grimoire",
+    "Monster": "Hedge Goblin",
+    "ItemName": "Goblin Torch",
+    "Quantity": "12"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5302"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5302-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5303"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5303",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5303-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5303"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "hedgemaze",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "hedgemaze",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5303"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5303-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5304"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5304",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5304-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5304"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "hedgemaze",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "hedgemaze",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "r3",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "r3",
+    "Pad": "Bottom"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdKillFor, Grimoire",
+    "Monster": "Mirrored Shard",
+    "ItemName": "Shard of Mirrored Glass",
+    "Quantity": "9"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5304"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5304-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5305"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5305",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5305-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5305"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "hedgemaze",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "hedgemaze",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5305"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5305-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5306"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5306",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5306-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5306"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "hedgemaze",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "hedgemaze",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "r11a",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "r11a",
+    "Pad": "Bottom"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdKillFor, Grimoire",
+    "Monster": "Minotaur Prime",
+    "ItemName": "Minotaur Prime Defeated",
+    "Quantity": "1"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5306"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5306-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5307"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5307",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5307-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5307"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "hedgemaze",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "hedgemaze",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5307"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5307-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5308"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5308",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5308-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5308"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "hedgemaze",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "hedgemaze",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5308"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5308-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5309"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5309",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5309-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5309"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "hedgemaze",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "hedgemaze",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5309"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5309-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5310"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5310",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5310-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5310"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "hedgemaze",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "hedgemaze",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "r21",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "r21",
+    "Pad": "Right"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdKillFor, Grimoire",
+    "Monster": "*",
+    "ItemName": "Maze Monster Killed",
+    "Quantity": "8"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5310"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5310-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5311"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5311",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5311-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5311"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "hedgemaze",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "hedgemaze",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5311"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5311-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5312"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5312",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5312-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5312"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "hedgemaze",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "hedgemaze",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "r23a",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "r23a",
+    "Pad": "Right"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdKillFor, Grimoire",
+    "Monster": "Shattered Knight",
+    "ItemName": "Shattered Knight Defeated",
+    "Quantity": "1"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5312"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5312-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5313"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5313",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5313-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5313"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "hedgemaze",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "hedgemaze",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "r24",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "r24",
+    "Pad": "Up"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdKillFor, Grimoire",
+    "Monster": "Resurrected Minotaur",
+    "ItemName": "Resurrected Minotaur Prime Defeated",
+    "Quantity": "1"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5313"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5313-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5314"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5314",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5314-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5314"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "towerofmirrors",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "towerofmirrors",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "r6",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "r6",
+    "Pad": "Bottom"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdKillFor, Grimoire",
+    "Monster": "*",
+    "ItemName": "Glass Powder",
+    "Quantity": "8"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdKillFor, Grimoire",
+    "Monster": "Glass Serpent",
+    "ItemName": "Reflective Venom",
+    "Quantity": "4"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5314"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5314-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5315"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5315",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5315-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5315"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "towerofmirrors",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "towerofmirrors",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "r3",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "r3",
+    "Pad": "Bottom"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdKillFor, Grimoire",
+    "Monster": "Silver Elemental",
+    "ItemName": "Mirror Key",
+    "Quantity": "1"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5315"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5315-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5316"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5316",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5316-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5316"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "towerofmirrors",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "towerofmirrors",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "r17",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "r17",
+    "Pad": "Left"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdKillFor, Grimoire",
+    "Monster": "Phans",
+    "ItemName": "Mosh Past the Phans",
+    "Quantity": "8"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5316"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5316-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5317"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5317",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5317-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5317"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "towerofmirrors",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "towerofmirrors",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "r18",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "r18",
+    "Pad": "Left"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdKillFor, Grimoire",
+    "Monster": "Lothahnos The Revers",
+    "ItemName": "Lathannos the Reversed Defeated",
+    "Quantity": "1"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5317"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5317-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5318"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5318",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5318-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5318"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "towerofmirrors",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "towerofmirrors",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "r3",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "r3",
+    "Pad": "Bottom"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdKillFor, Grimoire",
+    "Monster": "Silver Elemental",
+    "ItemName": "Andres' Mirror Key",
+    "Quantity": "1"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5318"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5318-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5319"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5319",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5319-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5319"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "towerofmirrors",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "towerofmirrors",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "r19",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "r19",
+    "Pad": "Left"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5319"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5319-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5320"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5320",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5320-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5320"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "towerofmirrors",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "towerofmirrors",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "r20",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "r20",
+    "Pad": "Right"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdKillFor, Grimoire",
+    "Monster": "Lukcrisio the buffed",
+    "ItemName": "Lukrisio the Buffed Defeated",
+    "Quantity": "1"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5320"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5320-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5321"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5321",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5321-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5321"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "towerofmirrors",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "towerofmirrors",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "r3",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "r3",
+    "Pad": "Bottom"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdKillFor, Grimoire",
+    "Monster": "Silver Elemental",
+    "ItemName": "Gisele's Mirror Key",
+    "Quantity": "1"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5321"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5321-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5322"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5322",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5322-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5322"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "towerofmirrors",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "towerofmirrors",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "r21",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "r21",
+    "Pad": "Right"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5322"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5322-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5323"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5323",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5323-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5323"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "towerofmirrors",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "towerofmirrors",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "r22",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "r22",
+    "Pad": "Left"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdKillFor, Grimoire",
+    "Monster": "Medeskar The Smudged",
+    "ItemName": "Mendeskar the Smudged Defeated",
+    "Quantity": "1"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5323"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5323-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5324"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5324",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5324-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5324"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "towerofmirrors",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "towerofmirrors",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "r3",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "r3",
+    "Pad": "Bottom"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdKillFor, Grimoire",
+    "Monster": "Silver Elemental",
+    "ItemName": "Emilia's Mirror Key",
+    "Quantity": "1"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5324"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5324-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5325"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5325",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5325-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5325"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "towerofmirrors",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "towerofmirrors",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "r23",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "r23",
+    "Pad": "Left"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5325"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5325-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5326"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5326",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5326-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5326"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "towerofmirrors",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "towerofmirrors",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "r24",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "r24",
+    "Pad": "Left"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdKillFor, Grimoire",
+    "Monster": "Atticus the warped",
+    "ItemName": "Atticus the warped defeated",
+    "Quantity": "1"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5326"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5326-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5327"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5327",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5327-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5327"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "towerofmirrors",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "towerofmirrors",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "r3",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "r3",
+    "Pad": "Left"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdKillFor, Grimoire",
+    "Monster": "Silver Elemental",
+    "ItemName": "Dora's Mirror Key",
+    "Quantity": "1"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5327"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5327-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5328"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5328",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5328-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5328"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "towerofmirrors",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "towerofmirrors",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "r25",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "r25",
+    "Pad": "Left"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5328"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5328-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5329"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5329",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5329-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5329"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "towerofmirrors",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "towerofmirrors",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "r26",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "r26",
+    "Pad": "Left"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdKillFor, Grimoire",
+    "Monster": "Leofire the Shattered",
+    "ItemName": "Leofire the shattered defeated",
+    "Quantity": "1"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5329"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5329-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5330"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5330",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5330-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5330"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "towerofmirrors",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "towerofmirrors",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "r11",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "r11",
+    "Pad": "Bottom"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5330"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5330-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5331"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5331",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5331-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5331"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "towerofmirrors",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "towerofmirrors",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5331"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5331-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5332"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdQuestNotAvailable, Grimoire",
+    "Tag": "",
+    "Text": "CmdQuestNotAvailable",
+    "Value1": "5332",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "Q5332-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "5332"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "towerofmirrors",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "towerofmirrors",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "r16",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "r16",
+    "Pad": "Top"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdAttack, Grimoire",
+    "Monster": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "3: ",
+    "Index": "3",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "4: ",
+    "Index": "4",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "2: ",
+    "Index": "2",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdUseSkill2, Grimoire",
+    "Monster": "*",
+    "Skill": "1: ",
+    "Index": "1",
+    "SafeHp": 100,
+    "SafeMp": 100
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "5332"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1200
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "Q5332-DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "BLOOD-FARM"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdInInventory, Grimoire",
+    "Tag": "",
+    "Text": "CmdInInventory",
+    "Value1": "Blood Sorceress",
+    "Value2": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "SCARLET"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "towerofmirrors",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "towerofmirrors",
+    "Room": "[Room No.]",
+    "Cell": "r16",
+    "Pad": "Top"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdCellIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdCellIsNot",
+    "Value1": "r16",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdMoveToCell, Grimoire",
+    "Cell": "r16",
+    "Pad": "Top"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Combat.CmdKillFor, Grimoire",
+    "Monster": "Scarletta",
+    "ItemName": "Blood Sorceress",
+    "Quantity": "1"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "SCARLET"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdLevelLessThan, Grimoire",
+    "Tag": "",
+    "Text": "CmdLevelLessThan",
+    "Value1": "50",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "LEVEL50"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdInInventory, Grimoire",
+    "Tag": "",
+    "Text": "CmdInInventory",
+    "Value1": "Blood Sorceress",
+    "Value2": "*"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "TUKAR"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "LEVEL50"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdClientMessage, Grimoire",
+    "Messages": "[Ultimate] Blood Sorceress dapat, tukar Scarlet menunggu level 50. Jangan accept quest 6236 sebelum Blood di inventory.",
+    "IsWarning": false
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdGotoLabel, Grimoire",
+    "Label": "DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "TUKAR"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Item.CmdEquip, Grimoire",
+    "ItemName": "[PlayerClass2]",
+    "Safe": true
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapIsNot, Grimoire",
+    "Tag": "",
+    "Text": "CmdMapIsNot",
+    "Value1": "towerofmirrors",
+    "Value2": ""
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Map.CmdJoin2, Grimoire",
+    "Map": "towerofmirrors",
+    "Room": "[Room No.]",
+    "Cell": "Enter",
+    "Pad": "Spawn"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdAcceptQuest2, Grimoire",
+    "QuestID": "6236"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Quest.CmdCompleteQuest2, Grimoire",
+    "QuestID": "6236"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdDelay, Grimoire",
+    "Delay": 1500
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdLabel, Grimoire",
+    "Name": "DONE"
+   },
+   {
+    "$type": "Grimoire.Botting.Commands.Misc.CmdReturn, Grimoire"
+   }
+  ]
+ },
+ "Skills": {
+  "$type": "System.Collections.Generic.List`1[[Grimoire.Game.Data.Skill, Grimoire]], mscorlib",
+  "$values": []
+ },
+ "Quests": {
+  "$type": "System.Collections.Generic.List`1[[Grimoire.Game.Data.Quest, Grimoire]], mscorlib",
+  "$values": []
+ },
+ "Author": "Mas Mus (ultimate fresh F2P)",
+ "Description": "Fase 3 story hedgemaze/towerofmirrors 5298-5332, farm Blood Sorceress, tukar Scarlet Sorceress quest 6236 di level 50.",
+ "Boosts": {
+  "$type": "System.Collections.Generic.List`1[[Grimoire.Game.Data.InventoryItem, Grimoire]], mscorlib",
+  "$values": []
+ },
+ "Drops": {
+  "$type": "System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib",
+  "$values": [
+   "Blood Sorceress",
+   "Scarlet Sorceress"
+  ]
+ },
+ "Server": {
+  "$type": "Grimoire.Game.Data.Server, Grimoire",
+  "sName": "Artix",
+  "iPort": 5588,
+  "sIP": "socket.aq.com"
+ },
+ "SkillDelay": 500,
+ "ExitCombatBeforeRest": true,
+ "ExitCombatBeforeQuest": true,
+ "EnablePickup": true,
+ "EnableRejection": true,
+ "AutoRelogin": true,
+ "RelogDelay": 5000,
+ "BotDelay": 200,
+ "SkipDelayIndexIf": true,
+ "InfiniteAttackRange": true,
+ "SkipCutscenes": true,
+ "WalkSpeed": 20,
+ "RestMp": 40,
+ "RestHp": 40,
+ "RestartUponDeath": true,
+ "Items": {
+  "$type": "System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib",
+  "$values": []
+ },
+ "AFK": true
+}

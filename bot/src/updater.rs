@@ -9,6 +9,16 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
+/// `true` when the real self-updater is compiled in (`self-updater` feature).
+pub const ENABLED: bool = true;
+
+/// Runtime kill-switch: `GRIMLITE_DISABLE_UPDATER=1` (any value except `0`/`false`)
+/// blocks update checks/installs even in builds with the `self-updater` feature.
+pub fn env_disabled() -> bool {
+    std::env::var("GRIMLITE_DISABLE_UPDATER")
+        .is_ok_and(|v| !matches!(v.trim().to_ascii_lowercase().as_str(), "" | "0" | "false"))
+}
+
 pub const GITHUB_RELEASES_API: &str =
     "https://api.github.com/repos/Froztt13/Grimlite-Ri/releases/latest";
 pub const GITHUB_RELEASES_PAGE: &str =
@@ -149,6 +159,9 @@ impl AppUpdater {
     /// Queries GitHub Releases in a background thread. When `interactive` is `false` (startup
     /// auto-check), it runs at most once per calendar day and stays quiet on errors or up-to-date.
     pub fn check_now(&self, interactive: bool) {
+        if env_disabled() {
+            return;
+        }
         if !interactive && !should_auto_check_today() {
             return;
         }
@@ -204,6 +217,13 @@ impl AppUpdater {
 
     /// Downloads and installs the given release artifact on Desktop (Windows/macOS/Linux).
     pub fn install_update(&self, release: ReleaseInfo) {
+        if env_disabled() {
+            *self.status.lock() = UpdateStatus::Failed {
+                message: "Self-updater disabled via GRIMLITE_DISABLE_UPDATER.".into(),
+                interactive: true,
+            };
+            return;
+        }
         let Some(asset_url) = release.asset_url.clone() else {
             *self.status.lock() = UpdateStatus::Failed {
                 message: "No downloadable package found for this platform.".into(),

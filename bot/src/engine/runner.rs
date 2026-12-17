@@ -177,6 +177,11 @@ pub struct BotRunner {
     active_run: Mutex<Option<Arc<AtomicBool>>>,
     paused: Arc<AtomicBool>,
     index: Arc<AtomicUsize>,
+    /// Party groups named by `CmdPartySync` in the loaded script. The
+    /// heartbeat registers this account in them while the bot runs, so a
+    /// lagging account is visible (and help-joinable) before it ever
+    /// reaches a barrier instead of being absent from the group log.
+    party_groups: RwLock<Vec<(String, usize)>>,
 }
 
 impl Default for BotRunner {
@@ -191,12 +196,28 @@ impl Default for BotRunner {
             active_run: Mutex::new(None),
             paused: Arc::new(AtomicBool::new(false)),
             index: Arc::new(AtomicUsize::new(0)),
+            party_groups: RwLock::new(Vec::new()),
         }
     }
 }
 
+fn scan_party_groups(config: &BotConfig) -> Vec<(String, usize)> {
+    let mut out: Vec<(String, usize)> = Vec::new();
+    for cmd in &config.commands {
+        if let crate::gbot::BotCommand::PartySync { group, party_size, .. } = cmd {
+            let group = if group.trim().is_empty() { "party".to_string() } else { group.trim().to_string() };
+            let size = (*party_size).clamp(1, crate::party::MAX_PARTY_SIZE as i32) as usize;
+            if !out.iter().any(|(g, _)| g == &group) {
+                out.push((group, size));
+            }
+        }
+    }
+    out
+}
+
 impl BotRunner {
     pub fn load_config(&self, name: String, config: BotConfig) {
+        *self.party_groups.write() = scan_party_groups(&config);
         self.stop();
         *self.loaded_name.write() = name;
         *self.config.write() = config;
@@ -204,6 +225,7 @@ impl BotRunner {
     }
 
     pub fn update_config(&self, config: BotConfig) {
+        *self.party_groups.write() = scan_party_groups(&config);
         *self.config.write() = config;
     }
 
@@ -227,8 +249,21 @@ impl BotRunner {
     /// Updates the live loaded bot name & config in-place during `CmdLoadBot` / `CmdReturn`
     /// without stopping execution.
     pub fn sync_active_sub_bot(&self, name: String, config: BotConfig) {
+        // Sub-bot (phase file) may name the same party group; keep the
+        // union so heartbeat registration never drops the master group.
+        let mut groups = self.party_groups.write();
+        for entry in scan_party_groups(&config) {
+            if !groups.iter().any(|(g, _)| g == &entry.0) {
+                groups.push(entry);
+            }
+        }
+        drop(groups);
         *self.loaded_name.write() = name;
         *self.config.write() = config;
+    }
+
+    pub fn party_groups(&self) -> Vec<(String, usize)> {
+        self.party_groups.read().clone()
     }
 
     /// Applies a runtime bot-delay change (`CmdBotDelay2`) to the live config.
@@ -585,8 +620,58 @@ impl BotRunner {
                     }
 
                     handle_drops(&bot, &config);
+                    {
+                        let snap = bot.player_snapshot();
+                        for (group, size) in bot.runner.party_groups() {
+                            crate::party::register_member(
+                                &group,
+                                &snap.username,
+                                size,
+                                &snap.map,
+                                &snap.cell,
+                                snap.level,
+                            );
+                        }
+                        crate::party::publish_progress(
+                            &snap.username,
+                            &snap.map,
+                            &snap.cell,
+                            bot.is_logged_in(),
+                            snap.level,
+                            snap.hp,
+                            snap.mp,
+                            snap.gold,
+                        );
+                    }
 
                     let cmd = config.commands[idx].clone();
+                    // Anti-spam: party accounts stagger quest/join requests
+                    // so five accounts never hit the server simultaneously.
+                    {
+                        let username = bot.player_snapshot().username;
+                        if crate::party::is_member(&username)
+                            && matches!(
+                                cmd,
+                                crate::gbot::BotCommand::AcceptQuest { .. }
+                                    | crate::gbot::BotCommand::AcceptQuest2 { .. }
+                                    | crate::gbot::BotCommand::CompleteQuest { .. }
+                                    | crate::gbot::BotCommand::CompleteQuest2 { .. }
+                                    | crate::gbot::BotCommand::Join { .. }
+                                    | crate::gbot::BotCommand::Join2 { .. }
+                            )
+                        {
+                            let wait = crate::party::staggered_delay(
+                                crate::party::request_delay_ms(),
+                                crate::party::jitter_ms(),
+                                &username,
+                            );
+                            crate::party::set_member_note(
+                                &username,
+                                &format!("menunggu delay anti-spam {wait} ms sebelum request quest/join"),
+                            );
+                            sleep_interruptible(wait, &run_flag);
+                        }
+                    }
                     let next_idx = {
                         let mut ctx = CommandContext {
                             bot: &bot,
@@ -620,7 +705,17 @@ impl BotRunner {
                     if !skip_delay {
                         // Honor small script-set delays (`CmdBotDelay2` = 10 ms in
                         // classic scripts); only guard against a literal 0 busy-loop.
-                        let delay = config.bot_delay.max(1);
+                        // Party accounts additionally respect the anti-spam
+                        // command delay plus jitter.
+                        let mut delay = config.bot_delay.max(1);
+                        let username = bot.player_snapshot().username;
+                        if crate::party::is_member(&username) {
+                            delay = delay.max(crate::party::staggered_delay(
+                                crate::party::command_delay_ms(),
+                                crate::party::jitter_ms(),
+                                &username,
+                            ));
+                        }
                         sleep_interruptible(delay, &run_flag);
                     }
                 }

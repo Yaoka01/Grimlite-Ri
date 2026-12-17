@@ -827,6 +827,7 @@ pub struct GrimliteUi {
 
     show_about: bool,
     show_bot_manager: bool,
+    show_party: bool,
     pub(crate) mobile_flyout: Option<mobile::MobileFlyout>,
     pub(crate) mobile_combo_open: bool,
     pub(crate) mobile_left_inset: f32,
@@ -865,6 +866,7 @@ impl GrimliteUi {
             tools,
             show_about: false,
             show_bot_manager: false,
+            show_party: false,
             mobile_flyout: None,
             mobile_combo_open: false,
             mobile_left_inset: 0.0,
@@ -1079,6 +1081,9 @@ impl GrimliteUi {
             self.bot_manager.show(ctx, &mut open);
             self.show_bot_manager = open;
         }
+        if self.show_party {
+            self.show_party_window(ctx);
+        }
         self.game_options.show(ctx);
         self.show_staff_alert_window(ctx);
         updater::show_update_dialog(ctx, &self.updater);
@@ -1177,6 +1182,153 @@ impl GrimliteUi {
         if !open {
             self.bot.anti_mod.dismiss_alert();
         }
+    }
+
+
+    /// Party synchronization monitor: every account in the group, its phase
+    /// (barrier), who is being waited on, and the last error. Small addition
+    /// next to the Bot menu; reads the in-process party registry.
+    fn show_party_window(&mut self, ctx: &Context) {
+        ctx.request_repaint_after(std::time::Duration::from_millis(500));
+        let mut open = self.show_party;
+        egui::Window::new("Party Sync (5 akun)")
+            .id(egui::Id::new("grimlite_party_window"))
+            .frame(theme::window_frame(ctx))
+            .collapsible(false)
+            .resizable(true)
+            .default_width(420.0)
+            .open(&mut open)
+            .show(ctx, |ui| {
+                // Anti-spam delay settings (default aman, bisa diatur).
+                let mut cmd_delay = grimlite_bot::party::command_delay_ms() as i64;
+                let mut req_delay = grimlite_bot::party::request_delay_ms() as i64;
+                let mut jitter = grimlite_bot::party::jitter_ms() as i64;
+                ui.label(RichText::new("Delay anti-spam (ms)").strong());
+                ui.horizontal(|ui| {
+                    ui.label("Antar command");
+                    ui.add(egui::DragValue::new(&mut cmd_delay).range(0..=10000));
+                    ui.label("Quest/join");
+                    ui.add(egui::DragValue::new(&mut req_delay).range(0..=30000));
+                    ui.label("Jitter");
+                    ui.add(egui::DragValue::new(&mut jitter).range(0..=5000));
+                });
+                grimlite_bot::party::set_delays(
+                    cmd_delay.max(0) as u64,
+                    req_delay.max(0) as u64,
+                    jitter.max(0) as u64,
+                );
+                ui.separator();
+                let groups = grimlite_bot::party::snapshot();
+                if groups.is_empty() {
+                    ui.label("Belum ada grup party. Jalankan script dengan CmdPartySync di tiap tab akun (maksimal 5 akun dalam satu aplikasi).");
+                    return;
+                }
+                for group in &groups {
+                    ui.horizontal(|ui| {
+                        ui.label(
+                            RichText::new(format!("Grup: {} ({} akun)", group.name, group.party_size))
+                                .strong(),
+                        );
+                        if ui.button("Salin log grup").clicked() {
+                            let mut text = format!(
+                                "Party {} ({} akun, terdaftar {}/{}) delay command {} ms, quest/join {} ms, jitter {} ms\n",
+                                group.name,
+                                group.party_size,
+                                group.members.len(),
+                                group.party_size,
+                                grimlite_bot::party::command_delay_ms(),
+                                grimlite_bot::party::request_delay_ms(),
+                                grimlite_bot::party::jitter_ms()
+                            );
+                            for b in &group.barriers {
+                                text += &format!(
+                                    "Barrier {}: {}/{} sampai\n",
+                                    b.name, b.arrived, b.expected
+                                );
+                            }
+                            for m in &group.members {
+                                text += &format!(
+                                    "- {} | level {} | fase {} | {} ({} dtk) | {}/{} | {}\n",
+                                    m.name,
+                                    m.level,
+                                    if m.barrier.is_empty() { "belum sampai barrier" } else { &m.barrier },
+                                    m.state.label(),
+                                    m.waiting_secs,
+                                    m.map,
+                                    m.cell,
+                                    m.last_error
+                                );
+                            }
+                            ui.ctx().copy_text(text);
+                        }
+                        if ui.button("Reset grup").clicked() {
+                            grimlite_bot::party::reset_group(&group.name);
+                        }
+                    });
+                    for barrier in &group.barriers {
+                        ui.horizontal(|ui| {
+                            ui.label(format!(
+                                "Barrier {}: {}/{} sampai",
+                                barrier.name, barrier.arrived, barrier.expected
+                            ));
+                            if barrier.arrived < barrier.expected
+                                && ui.button("Lepas paksa").clicked()
+                            {
+                                grimlite_bot::party::force_release(&group.name, &barrier.name);
+                            }
+                        });
+                    }
+                    egui::Grid::new(format!("party_grid_{}", group.name))
+                        .striped(true)
+                        .num_columns(5)
+                        .show(ui, |ui| {
+                            ui.label(RichText::new("Akun").strong());
+                            ui.label(RichText::new("Fase").strong());
+                            ui.label(RichText::new("Status").strong());
+                            ui.label(RichText::new("Map/Cell").strong());
+                            ui.label(RichText::new("Error terakhir").strong());
+                            ui.end_row();
+                            for member in &group.members {
+                                ui.label(&member.name);
+                                ui.label(&member.barrier);
+                                let status = if member.waiting_secs > 0 {
+                                    format!("{} ({} dtk)", member.state.label(), member.waiting_secs)
+                                } else {
+                                    member.state.label().to_string()
+                                };
+                                let color = match member.state {
+                                    grimlite_bot::party::MemberState::Waiting => {
+                                        Color32::from_rgb(240, 200, 90)
+                                    }
+                                    grimlite_bot::party::MemberState::Released => {
+                                        Color32::from_rgb(120, 220, 140)
+                                    }
+                                    _ => Color32::from_rgb(245, 110, 110),
+                                };
+                                ui.label(RichText::new(status).color(color));
+                                ui.label(format!("{}/{}", member.map, member.cell));
+                                ui.label(&member.last_error);
+                                ui.end_row();
+                            }
+                        });
+                    let waiting: Vec<&str> = group
+                        .members
+                        .iter()
+                        .filter(|m| m.state != grimlite_bot::party::MemberState::Waiting)
+                        .map(|m| m.name.as_str())
+                        .collect();
+                    if group.members.len() < group.party_size {
+                        ui.label(format!(
+                            "Menunggu {} akun lagi masuk grup.",
+                            group.party_size - group.members.len()
+                        ));
+                    } else if !waiting.is_empty() {
+                        ui.label(format!("Ditunggu: {}", waiting.join(", ")));
+                    }
+                    ui.separator();
+                }
+            });
+        self.show_party = open;
     }
 
     fn show_about_window(&mut self, ctx: &Context) {
@@ -1312,6 +1464,14 @@ impl GrimliteUi {
 
         if ui.selectable_label(self.show_bot_manager, "Bot").clicked() {
             self.show_bot_manager = !self.show_bot_manager;
+        }
+
+        if ui
+            .selectable_label(self.show_party, "Party")
+            .on_hover_text("Sinkronisasi party 5 akun: status, fase, siapa ditunggu")
+            .clicked()
+        {
+            self.show_party = !self.show_party;
         }
 
         ui.scope(|ui| {

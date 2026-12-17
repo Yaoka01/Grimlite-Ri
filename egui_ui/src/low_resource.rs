@@ -84,7 +84,7 @@ impl LowResourceOverlay {
                             ui.add_space(2.0);
                             ui.label(
                                 RichText::new(
-                                    "Flash rendering paused | Bot & network remain active",
+                                    "Flash rendering paused — bot & network remain active",
                                 )
                                 .small()
                                 .color(theme::Palette::TEXT_MUTED),
@@ -143,7 +143,7 @@ impl LowResourceOverlay {
                             if theme::primary_button(ui, "Restore Flash Rendering", [190.0, 26.0])
                                 .clicked()
                             {
-                                self.bot.set_low_resource_mode(false);
+                                self.bot.options.set_low_resource_mode(false);
                                 ctx.request_repaint();
                             }
                         });
@@ -178,7 +178,45 @@ impl LowResourceOverlay {
                             .color(theme::Palette::TEXT_MUTED),
                     );
                 }
+                self.show_gear(ui);
             });
+    }
+
+    fn show_gear(&self, ui: &mut Ui) {
+        let gear = self.bot.state.equipped_gear();
+        ui.add_space(6.0);
+        ui.label(
+            RichText::new("Gear")
+                .small()
+                .strong()
+                .color(theme::Palette::TEXT_PRIMARY),
+        );
+        if gear.is_empty() {
+            ui.label(
+                RichText::new("menunggu data inventory")
+                    .small()
+                    .color(theme::Palette::TEXT_MUTED),
+            );
+            return;
+        }
+        for item in &gear {
+            let slot = if item.category.is_empty() {
+                "Item"
+            } else {
+                item.category.as_str()
+            };
+            let enh = match (item.enh_name.is_empty(), item.enh_level > 0) {
+                (false, true) => format!(" · {} +{}", item.enh_name, item.enh_level),
+                (false, false) => format!(" · {}", item.enh_name),
+                (true, true) => format!(" · +{}", item.enh_level),
+                (true, false) => String::new(),
+            };
+            ui.label(
+                RichText::new(format!("{slot}: {}{enh}", item.name))
+                    .small()
+                    .color(theme::Palette::TEXT_MUTED),
+            );
+        }
     }
 
     fn show_quests_card(&self, ui: &mut Ui, active_quests: &[QuestInfo]) {

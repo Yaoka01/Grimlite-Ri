@@ -6,11 +6,23 @@ pub mod game;
 pub mod keys;
 pub mod log;
 pub mod network;
+/// Lua plugins are opt-in (`lua-plugins` feature, off by default in server builds);
+/// without it a no-op stub with the same public API is compiled instead.
+#[cfg(feature = "lua-plugins")]
 pub mod plugins;
+#[cfg(not(feature = "lua-plugins"))]
+#[path = "plugins_stub.rs"]
+pub mod plugins;
+/// The GitHub self-updater is opt-in (`self-updater` feature, off by default in
+/// server builds) so a headless/server binary never updates itself.
+#[cfg(feature = "self-updater")]
+pub mod updater;
+#[cfg(not(feature = "self-updater"))]
+#[path = "updater_stub.rs"]
 pub mod updater;
 
 // Convenience re-exports for clean crate-root imports
-pub use engine::{auto_attack, gbot, maid, options, runner, smart_combat};
+pub use engine::{auto_attack, gbot, inventory, maid, options, party, runner, smart_combat};
 pub use game::{flash, grabber, host, state};
 pub use network::{capture, handlers, spammer, tamper};
 

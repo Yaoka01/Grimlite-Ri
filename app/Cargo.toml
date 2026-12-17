@@ -24,7 +24,7 @@ egui-wgpu = { workspace = true, features = ["winit"] }
 image = { workspace = true, features = ["png"] }
 egui-winit = { workspace = true }
 fontdb = "0.23"
-grimlite_bot = { path = "../bot" }
+grimlite_bot = { path = "../bot", features = ["lua-plugins", "self-updater", "audio-alert"] }
 grimlite_frontend = { path = "../frontend", features = ["wgpu"] }
 grimlite_egui = { path = "../egui_ui" }
 rayon = { workspace = true }

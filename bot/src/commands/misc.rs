@@ -517,6 +517,25 @@ pub fn execute(ctx: &mut CommandContext<'_>, cmd: &BotCommand) -> usize {
                 if *start { "start" } else { "stop" }
             ));
         }
+        BotCommand::AutoBank { items, bag_capacity } => {
+            execute_auto_bank(ctx, items, *bag_capacity);
+        }
+        BotCommand::PartySync {
+            group,
+            barrier,
+            party_size,
+            require_same_map_cell,
+            timeout_secs,
+        } => {
+            execute_party_sync(
+                ctx,
+                group,
+                barrier,
+                *party_size,
+                *require_same_map_cell,
+                *timeout_secs,
+            );
+        }
         BotCommand::Unknown { type_name, .. } => {
             ctx.bot
                 .logs
@@ -525,6 +544,242 @@ pub fn execute(ctx: &mut CommandContext<'_>, cmd: &BotCommand) -> usize {
         _ => {}
     }
     ctx.idx + 1
+}
+
+/// `CmdAutoBank`: before a phase, make sure keep-list items are in the bag.
+/// Item already in bag: skip. Item in bank: pull it, first freeing bag
+/// slots by banking non-keep, non-equipped, non-AC items when the bag is
+/// full. Item in neither: log it, the phase script farms it as usual.
+fn execute_auto_bank(ctx: &mut CommandContext<'_>, items_raw: &str, bag_capacity: i32) {
+    let resolved = ctx.resolve(items_raw);
+    let keep: Vec<String> = resolved
+        .split([',', ';'])
+        .map(|s| s.trim().to_string())
+        .filter(|s| !s.is_empty())
+        .collect();
+    if keep.is_empty() {
+        return;
+    }
+    ctx.exit_combat_in_place(500);
+    let has_item = |ctx: &CommandContext<'_>, name: &str| {
+        ctx.flash
+            .call_bool("hasItem", &[FlashArg::from(name), FlashArg::from(1)])
+            .unwrap_or(false)
+    };
+    let has_bank = |ctx: &CommandContext<'_>, name: &str| {
+        ctx.flash
+            .call_bool("hasBankItem", &[FlashArg::from(name), FlashArg::from(1)])
+            .unwrap_or(false)
+    };
+    let to_pull: Vec<String> = keep
+        .iter()
+        .filter(|name| !has_item(ctx, name) && has_bank(ctx, name))
+        .cloned()
+        .collect();
+    for name in &keep {
+        if has_item(ctx, name) {
+            ctx.bot.logs.push_debug(format!("[AutoBank] {name} sudah di bag."));
+        } else if !has_bank(ctx, name) {
+            ctx.bot
+                .logs
+                .push_debug(format!("[AutoBank] {name} tidak di bag/bank, fase akan farming."));
+        }
+    }
+    if to_pull.is_empty() {
+        return;
+    }
+    let inventory = ctx.bot.state.inventory_list();
+    let free = crate::inventory::slots_to_free(inventory.len(), bag_capacity, to_pull.len());
+    if free > 0 {
+        for name in crate::inventory::plan_bank_cleanup(&inventory, &keep, free) {
+            ctx.bot
+                .logs
+                .push_debug(format!("[AutoBank] Bag penuh, {name} dipindah ke bank."));
+            let _ = ctx
+                .flash
+                .call_bool("transferToBank", &[FlashArg::from(name.as_str())]);
+            ctx.sleep(400);
+        }
+    }
+    for name in &to_pull {
+        ctx.bot
+            .logs
+            .push_debug(format!("[AutoBank] {name} ada di bank, dipindah ke bag."));
+        let _ = ctx
+            .flash
+            .call_bool("transferToInv", &[FlashArg::from(name.as_str())]);
+        ctx.wait_until(3000, 200, || has_item(ctx, name));
+    }
+}
+
+/// `CmdPartySync`: block at a party barrier until every expected account in
+/// the group reaches the same barrier (optionally on the same map/cell).
+/// Disconnect or stop withdraws this member and the group keeps waiting with
+/// a visible status; the timeout only escalates log/status, it never
+/// releases the barrier silently. The GUI Party window can force-release.
+fn execute_party_sync(
+    ctx: &mut CommandContext<'_>,
+    group_raw: &str,
+    barrier_raw: &str,
+    party_size: i32,
+    require_same_map_cell: bool,
+    timeout_secs: i32,
+) {
+    use crate::party::{self, PollOutcome};
+    let group = ctx.resolve(group_raw);
+    let group = if group.trim().is_empty() { "party".to_string() } else { group.trim().to_string() };
+    let barrier = ctx.resolve(barrier_raw);
+    let barrier = if barrier.trim().is_empty() { "sync".to_string() } else { barrier.trim().to_string() };
+    let size = party_size.clamp(1, party::MAX_PARTY_SIZE as i32) as usize;
+    let member = if ctx.username.trim().is_empty() {
+        format!("tab-{:p}", ctx.bot)
+    } else {
+        ctx.username.trim().to_string()
+    };
+    let snap = ctx.bot.player_snapshot();
+    let generation = party::arrive(&group, &barrier, &member, size, &snap.map, &snap.cell);
+    ctx.bot.logs.push_debug(format!(
+        "[Party] {member} sampai di barrier '{barrier}' grup '{group}', menunggu {size} akun..."
+    ));
+    let started = std::time::Instant::now();
+    let mut last_log = std::time::Instant::now();
+    let mut timeout_reported = false;
+    let mut help_target: Option<(String, String, String)> = None;
+    let mut last_help_join = std::time::Instant::now()
+        .checked_sub(std::time::Duration::from_secs(60))
+        .unwrap_or_else(std::time::Instant::now);
+    let mut help_attempts: u32 = 0;
+    let mut last_help_attack = std::time::Instant::now();
+    let mut help_skill: u32 = 1;
+    loop {
+        if !ctx.is_running() {
+            party::withdraw(&group, &barrier, &member, "bot dihentikan saat grup menunggu");
+            ctx.bot.logs.push_debug(format!(
+                "[Party] {member} berhenti di barrier '{barrier}'; grup '{group}' tetap menunggu."
+            ));
+            return;
+        }
+        let snap = ctx.bot.player_snapshot();
+        match party::poll(
+            &group,
+            &barrier,
+            &member,
+            generation,
+            size,
+            &snap.map,
+            &snap.cell,
+            ctx.bot.is_logged_in(),
+            require_same_map_cell,
+        ) {
+            PollOutcome::Released => {
+                ctx.bot.logs.push_debug(format!(
+                    "[Party] Barrier '{barrier}' grup '{group}' lepas, {member} lanjut bareng."
+                ));
+                return;
+            }
+            PollOutcome::Waiting { arrived, expected, mismatched } => {
+                if timeout_secs > 0
+                    && !timeout_reported
+                    && started.elapsed().as_secs() >= timeout_secs as u64
+                {
+                    timeout_reported = true;
+                    let msg = format!(
+                        "barrier '{barrier}' timeout {timeout_secs} dtk: {arrived}/{expected} akun sampai"
+                    );
+                    party::set_error(&group, &member, &msg);
+                    ctx.bot.logs.push_debug(format!("[Party] {msg}; tetap menunggu, lepas manual dari menu Party bila perlu."));
+                }
+                // Help-join is retried, never one-shot: a single goTo can
+                // fail silently (private room, target moved, server busy)
+                // and the helper then stood at buyhouse/Enter forever
+                // while the fresh account duelled alone. Re-evaluate the
+                // lagging member every 5 s and re-join until we actually
+                // stand on their map/cell; the reason is always visible
+                // in the Party window instead of a bare waiting counter.
+                if started.elapsed().as_secs() >= 5
+                    && last_help_join.elapsed().as_secs() >= 5
+                {
+                    last_help_join = std::time::Instant::now();
+                    match party::lagging_member_location(&group, &barrier, &member) {
+                        Some((lagging, map, cell)) => {
+                            let target_changed = help_target
+                                .as_ref()
+                                .is_none_or(|(n, m, c)| n != &lagging || m != &map || c != &cell);
+                            if target_changed {
+                                help_attempts = 0;
+                            }
+                            help_target = Some((lagging.clone(), map.clone(), cell.clone()));
+                            if party::should_help_join(&snap.map, &snap.cell, &map, &cell) {
+                                help_attempts += 1;
+                                party::set_member_note(
+                                    &member,
+                                    &format!(
+                                        "join membantu {lagging} di {map}/{cell} (percobaan {help_attempts})"
+                                    ),
+                                );
+                                ctx.bot.logs.push_debug(format!(
+                                    "[Party] {member} join membantu {lagging} di {map}/{cell} (percobaan {help_attempts}) sambil menunggu barrier '{barrier}'."
+                                ));
+                                let _ = ctx
+                                    .flash
+                                    .call_bool("goTo", &[FlashArg::from(lagging.as_str())]);
+                            } else {
+                                party::set_member_note(
+                                    &member,
+                                    &format!("membantu {lagging} di {map}/{cell}"),
+                                );
+                            }
+                        }
+                        None => {
+                            help_target = None;
+                            if arrived < expected {
+                                party::set_member_note(
+                                    &member,
+                                    &format!(
+                                        "menunggu {} akun belum sampai barrier '{barrier}'; lokasi akun tertinggal belum terbaca, pastikan script jalan di semua tab",
+                                        expected - arrived
+                                    ),
+                                );
+                            }
+                        }
+                    }
+                }
+                // Help-join must actually help: after joining the lagging
+                // member, keep attacking whatever is in that cell instead
+                // of standing idle at the barrier (fresh account was left
+                // duelling alone while helpers waited).
+                if help_target.as_ref().is_some_and(|(_, m, c)| {
+                    !party::should_help_join(&snap.map, &snap.cell, m, c)
+                }) && last_help_attack.elapsed().as_millis() >= 1500 {
+                    last_help_attack = std::time::Instant::now();
+                    if !ctx.flash.call_bool("hasTarget", &[]).unwrap_or(false) {
+                        let _ = ctx
+                            .flash
+                            .call_bool("attackMonster", &[FlashArg::from("*")]);
+                    }
+                    let _ = ctx.flash.call_bool(
+                        "useSkill",
+                        &[FlashArg::from(help_skill.to_string())],
+                    );
+                    help_skill = help_skill % 4 + 1;
+                }
+                if last_log.elapsed().as_secs() >= 30 {
+                    last_log = std::time::Instant::now();
+                    let extra = if mismatched.is_empty() {
+                        String::new()
+                    } else {
+                        format!("; beda map/cell: {}", mismatched.join(", "))
+                    };
+                    ctx.bot.logs.push_debug(format!(
+                        "[Party] Menunggu di '{barrier}': {arrived}/{expected} akun sampai{extra}."
+                    ));
+                }
+            }
+        }
+        // Respect pause without losing the arrival: the group still sees
+        // this member present, it just does not advance.
+        ctx.sleep(250);
+    }
 }
 
 /// Resolves Grimlite-Li `CmdLog` tokens (`{USERNAME}`, `{MAP}`, `{GOLD}`, `{LEVEL}`, `{CELL}`,
@@ -620,6 +875,12 @@ fn play_alert_sound() {
         .ok();
 }
 
+#[cfg(not(feature = "audio-alert"))]
+fn play_wav_cpal(_wav_bytes: &[u8]) -> bool {
+    false
+}
+
+#[cfg(feature = "audio-alert")]
 fn parse_pcm16_mono_wav(bytes: &[u8]) -> Option<(u32, Vec<f32>)> {
     if bytes.len() < 44 || &bytes[0..4] != b"RIFF" || &bytes[8..12] != b"WAVE" {
         return None;
@@ -636,6 +897,7 @@ fn parse_pcm16_mono_wav(bytes: &[u8]) -> Option<(u32, Vec<f32>)> {
     Some((sample_rate, samples))
 }
 
+#[cfg(feature = "audio-alert")]
 fn play_wav_cpal(wav_bytes: &[u8]) -> bool {
     use cpal::SampleFormat;
     use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
